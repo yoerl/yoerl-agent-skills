@@ -1,9 +1,10 @@
 ---
-name: quick-scan
+name: ux-scan
 description: >-
   Shallow UX gate: scan only heuristics #1 #5 #9 #6 #2 on a small UI change;
   output pass/hold/full-eval verdict. No time limit for agents. Use for PR UX
   review, quick heuristic check, "게이트", "빠른 UX 리뷰", merge before UX pass.
+  Legacy invocation: “quick-scan”, “quick-scan 해줘”.
 ---
 
 # Quick Scan (Heuristic Gate)
@@ -12,9 +13,9 @@ description: >-
 에이전트는 **시간 강제 없음** (가능한 빨리; 범위·출력만 고정).
 
 **선행:** 범위 없으면 Product·Task·Device 중 하나만 질문.  
-**후행:** 보류·풀평가 → `heuristic-checklist-nngroup`. 전달 → `handoff-pack`. 근거 회의 → `evidence-brief`. 통합 기록 → `ux-review-dossier`.
+**후행:** 보류·풀평가 → `ux-audit`. 전달 → `ux-handoff`. 근거 회의 → `ux-brief`. 통합 기록 → `ux-report`.
 
-**판정 SSOT:** `ux-review-dossier/references/verdict-rubric.md`
+**판정 SSOT:** `ux-report/references/verdict-rubric.md`
 
 ## 스캔 순서 (고정)
 

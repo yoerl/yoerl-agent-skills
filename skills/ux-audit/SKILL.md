@@ -1,9 +1,10 @@
 ---
-name: heuristic-checklist-nngroup
+name: ux-audit
 description: >-
   NN/G Jakob Nielsen 10 휴리스틱 정본 + 44항 체크리스트로 UI 전문가 휴리스틱
-  분석. heuristic-checklist-nngroup, 닐슨 44항, NNG 10 heuristics, 사용성
+  분석. ux-audit, 닐슨 44항, NNG 10 heuristics, 사용성
   점검표, m4a_ic 체크리스트, 스크린샷·프로토타입 점검.
+  Legacy invocation: “heuristic-checklist-nngroup”, “heuristic-checklist-nngroup 해줘”.
 ---
 
 # Heuristic Checklist — NN/G 10 + 44항
@@ -16,7 +17,7 @@ description: >-
 | [references/nngroup-ten-heuristics.md](references/nngroup-ten-heuristics.md) | **NN/G 정본** — 정의·예시·팁·관련 글 링크 |
 | [references/checklist-44.md](references/checklist-44.md) | 44항 질문 (**문구 변경 금지**) |
 
-**빠른 게이트:** `quick-scan` · **NNG 검색:** `nngroup`
+**빠른 게이트:** `ux-scan` · **NNG 검색:** `ux-evidence-nngroup`
 
 ## 선행
 
@@ -67,14 +68,14 @@ description: >-
 1. **{ID}** — NNG #n … — 권장: …
 
 ### 다음
-[ ] handoff-pack 전달 / [ ] 사용성 테스트
+[ ] ux-handoff 전달 / [ ] 사용성 테스트
 ```
 
 ## 연계
 
 | 스킬 | 용도 |
 |------|------|
-| `nngroup` | 최신 NNG 아티클·근거 검색 |
-| `quick-scan` | 소규모 변경 얕은 검사 |
-| `handoff-pack` | 개발·QA 전달 |
-| `ux-review-dossier` | UXD 통합 기록 |
+| `ux-evidence-nngroup` | 최신 NNG 아티클·근거 검색 |
+| `ux-scan` | 소규모 변경 얕은 검사 |
+| `ux-handoff` | 개발·QA 전달 |
+| `ux-report` | UXD 통합 기록 |

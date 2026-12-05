@@ -31,7 +31,7 @@
 2. …
 3. …
 
-## 2. NNG 배경 (nngroup)
+## 2. NNG 배경 (ux-evidence-nngroup)
 
 | 아티클 | 이 화면과의 관련 |
 |--------|------------------|
@@ -39,7 +39,7 @@
 
 **우리 맥락:** …
 
-## 3. Quick Scan (quick-scan)
+## 3. Quick Scan (ux-scan)
 
 **최초 판정:** 통과 | 보류 | 풀평가
 
@@ -47,7 +47,7 @@
 |----------|------|--------|
 | #1 #5 #9 #6 #2 | … | |
 
-## 4. Heuristic Checklist (heuristic-checklist-nngroup)
+## 4. Heuristic Checklist (ux-audit)
 
 - 예/부분/아니오 요약: …
 - 미충족 상위 ID: …
@@ -57,11 +57,11 @@
 
 **우선 개선 (최대 5):** …
 
-## 5. 결정 기록 (evidence-brief)
+## 5. 결정 기록 (ux-brief)
 
 해당 없음 | 쟁점 / 옵션 A·B / 권고
 
-## 6. Handoff (handoff-pack)
+## 6. Handoff (ux-handoff)
 
 ### → 화면 개발
 ### → QA

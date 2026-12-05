@@ -10,13 +10,26 @@ npx skills add yoerl/yoerl-agent-skills@test-scenario -y
 npx skills add yoerl/yoerl-agent-skills@test-case -y
 npx skills add yoerl/yoerl-agent-skills@test-scenario-full -y
 npx skills add yoerl/yoerl-agent-skills@semantic-html -y
-npx skills add yoerl/yoerl-agent-skills@nngroup -y
-npx skills add yoerl/yoerl-agent-skills@quick-scan -y
-npx skills add yoerl/yoerl-agent-skills@evidence-brief -y
-npx skills add yoerl/yoerl-agent-skills@handoff-pack -y
-npx skills add yoerl/yoerl-agent-skills@ux-review-dossier -y
-npx skills add yoerl/yoerl-agent-skills@heuristic-checklist-nngroup -y
+npx skills add yoerl/yoerl-agent-skills@ux-evidence-nngroup -y
+npx skills add yoerl/yoerl-agent-skills@ux-scan -y
+npx skills add yoerl/yoerl-agent-skills@ux-brief -y
+npx skills add yoerl/yoerl-agent-skills@ux-handoff -y
+npx skills add yoerl/yoerl-agent-skills@ux-report -y
+npx skills add yoerl/yoerl-agent-skills@ux-audit -y
 ```
+
+## 이름 규칙
+
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`).
+
+| 예전 이름 | 새 이름 |
+|----------|---------|
+| `quick-scan` | `ux-scan` |
+| `heuristic-checklist-nngroup` | `ux-audit` |
+| `nngroup` | `ux-evidence-nngroup` |
+| `evidence-brief` | `ux-brief` |
+| `handoff-pack` | `ux-handoff` |
+| `ux-review-dossier` | `ux-report` |
 
 ## 스킬 목록
 
@@ -26,23 +39,23 @@ npx skills add yoerl/yoerl-agent-skills@heuristic-checklist-nngroup -y
 | **test-case** | 10개 항목 고정 양식의 상세 TC. 시나리오 **케이스 표**의 `TC-*` ID와 연동 |
 | **test-scenario-full** | **시나리오 1개 = md 파일 1개.** 그 파일에 시나리오 정보 + 케이스 요약표 + **모든 TC 상세**(목적·유형·우선순위·전제·입력·절차·기대 결과·실행 결과 칸). 단독 설치 가능 |
 | **semantic-html** | WHATWG HTML 카탈로그 + tiered 절차 (A/B/C 참조)로 시맨틱 마크업·리팩터링 |
-| **heuristic-checklist-nngroup** | NN/G 10휴리스틱 정본 + **44항** 체크리스트 — 전문가 휴리스틱 점검
-| **nngroup** | nngroup.com `site:` 검색 + 아티클 fetch·요약·맥락 검증 |
-| **quick-scan** | PR·작은 변경용 5휴리스틱 얕은 스캔 — 통과/보류/풀평가 (에이전트 시간 강제 없음) |
-| **evidence-brief** | 회의용 UX 근거 1페이지 — 쟁점, NNG 찬반, 권고 |
-| **handoff-pack** | 평가 결과를 화면개발·QA·기획 handoff 문구로 분해 |
-| **ux-review-dossier** | **UX 통합 리뷰서 (UXD)** — 5스킬 결과 + 판정 기준을 한 md에 통합 |
+| **ux-audit** | NN/G 10휴리스틱 정본 + **44항** 체크리스트 — 전문가 휴리스틱 점검
+| **ux-evidence-nngroup** | nngroup.com `site:` 검색 + 아티클 fetch·요약·맥락 검증 |
+| **ux-scan** | PR·작은 변경용 5휴리스틱 얕은 스캔 — 통과/보류/풀평가 (에이전트 시간 강제 없음) |
+| **ux-brief** | 회의용 UX 근거 1페이지 — 쟁점, NNG 찬반, 권고 |
+| **ux-handoff** | 평가 결과를 화면개발·QA·기획 handoff 문구로 분해 |
+| **ux-report** | **UX 통합 리뷰서 (UXD)** — 5스킬 결과 + 판정 기준을 한 md에 통합 |
 
 ### UX 스킬 파이프라인
 
 ```
-quick-scan → (보류) → heuristic-checklist-nngroup → handoff-pack
-                ↘ evidence-brief (회의·논쟁 시)
-nngroup (어디서든 근거 검색)
-        ↘ ux-review-dossier (UXD 통합 기록)
+ux-scan → (보류) → ux-audit → ux-handoff
+                ↘ ux-brief (회의·논쟁 시)
+ux-evidence-nngroup (어디서든 근거 검색)
+        ↘ ux-report (UXD 통합 기록)
 ```
 
-**UXD** = UX Review Dossier (UX 통합 리뷰서). 판정: `ux-review-dossier/references/verdict-rubric.md`
+**UXD** = UX Review Dossier (UX 통합 리뷰서). 판정: `ux-report/references/verdict-rubric.md`
 
 NNG·휴리스틱 정본 wiki: `knowledge/wiki/ux-knowledge/` (오너 knowledge 레포, 선택).
 
@@ -64,6 +77,6 @@ MIT License — see [LICENSE](LICENSE).
 
 **Attribution**
 
-- `heuristic-checklist-nngroup`: NN/G [10 heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) + m4a_ic 44항 체크리스트
+- `ux-audit`: NN/G [10 heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) + m4a_ic 44항 체크리스트
 - `test-scenario` · `test-case`: harness_culwonder `skills/culwonder/references/` 시나리오·TC 워크플로에서 일반화
 - `semantic-html`: harness_culwonder `skills/semantic-html/` (SKILL.md, references/*, evals)에서 복사 (MIT)
