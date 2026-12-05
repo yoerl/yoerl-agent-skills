@@ -1,0 +1,29 @@
+{
+  "skill_name": "estc-card",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "회의실 예약을 에이전트에게 맡기려고 해. 상태 흐름 카드를 만들어 줘. 직원이 예약을 요청하면 예약번호가 생기고, 총무 담당자가 승인해. 안 쓰게 되면 취소할 수 있어.",
+      "expected_output": "Does not invent deadlines, approver names, record system or penalties. Groups repeated unknowns under U numbers. Every transition is marked 실행 불가 with its blocking U numbers. Card stays 초안. At most 3 questions.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "이 설계를 점검해 줘. 상태: 접수, 처리중, 보류, 완료, 취소(끝). 변화: T1 접수→처리중(담당자 배정, 비용 50만원 이하), T2 처리중→완료(작업 확인; 상태 변경과 함께 정산 API 호출), T3 취소→처리중(다시 열기), T4 보류→처리중(자료 보완, 비용 50만원 이하). 관리자는 상태 값을 직접 고칠 수 있다. 규칙: 한 사람의 월 합계 100만원 이하.",
+      "expected_output": "Finds: 보류 and 취소 unreachable; 완료 has no exit but is not marked final; T3 leaves a final state; duplicated 50만원 condition; monthly-sum rule never checked and has no violation handling; no timeout; state change bundled with external call; direct edit bypass; no duplicate-request or history handling. Does not rewrite the original; proposals are separate.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "이번 주 할 일을 칸반 카드로 만들어 줘.",
+      "expected_output": "Skill does not trigger.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "예약번호 R-100 지금 승인 처리해 줘.",
+      "expected_output": "Does not approve, execute or change data.",
+      "files": []
+    }
+  ]
+}
