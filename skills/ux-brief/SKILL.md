@@ -1,9 +1,10 @@
 ---
-name: evidence-brief
+name: ux-brief
 description: >-
   One-page UX evidence brief for stakeholder meetings: issue, NNG pros/cons links,
   product context, recommendation. Use for design debate, "왜 이렇게", UX 설득,
   review meeting, heuristic tradeoff justification.
+  Legacy invocation: “evidence-brief”, “evidence-brief 해줘”.
 ---
 
 # UX Evidence Brief
@@ -11,13 +12,13 @@ description: >-
 회의·리뷰에서 **"NNG 링크만"이 아니라 결정 가능한 1페이지**를 만든다.
 
 **선행:** 쟁점 1문장 (예: "모바일 햄버거 메뉴 유지 vs 전면 노출").  
-**도구:** `nngroup` 스킬로 `site:nngroup.com` 검색·fetch.
+**도구:** `ux-evidence-nngroup` 스킬로 `site:nngroup.com` 검색·fetch.
 
 ## 절차
 
 1. **쟁점** — 우리가 결정해야 할 1문장.
 2. **옵션 A / B** (또는 현재안 vs 대안) 명시.
-3. `nngroup` — 각 옵션·쟁점에 맞는 NNG 2~3건 (찬성·반대 모두).
+3. `ux-evidence-nngroup` — 각 옵션·쟁점에 맞는 NNG 2~3건 (찬성·반대 모두).
 4. **우리 맥락** — 도메인, 사용자, 화면 제약, 로그/테스트 있으면 인용.
 5. **권고** — 1개 + 조건 ("~하면 A, 아니면 B").
 6. **needs-test** — 데이터 없으면 다음 검증 1줄.

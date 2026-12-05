@@ -1,9 +1,10 @@
 ---
-name: nngroup
+name: ux-evidence-nngroup
 description: >-
   Search and summarize Nielsen Norman Group (nngroup.com): site search, article
   fetch, UX evidence with context check. Use for NNG, Nielsen Norman, design
   rationale, usability articles, "nngroup에서 찾아줘", UX 근거.
+  Legacy invocation: “nngroup”, “nngroup에서 찾아줘”.
 ---
 
 # Nielsen Norman Group
@@ -11,7 +12,7 @@ description: >-
 NNG 아티클·가이드를 **검색·읽기·요약**한다. 감이 아닌 **근거(제목+URL)** 를 남긴다.
 
 **검색 절차 SSOT:** [references/search.md](references/search.md)  
-**연계:** 평가 `heuristic-checklist-nngroup` · 설득 `evidence-brief`
+**연계:** 평가 `ux-audit` · 설득 `ux-brief`
 
 ## 트리거
 

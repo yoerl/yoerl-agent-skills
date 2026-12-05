@@ -1,9 +1,10 @@
 ---
-name: ux-review-dossier
+name: ux-report
 description: >-
-  Write a UX Review Dossier (UXD, UX 통합 리뷰서) — one file combining nngroup,
-  quick-scan, heuristic-checklist-nngroup, evidence-brief, handoff-pack. Use for UXD,
+  Write a UX Review Dossier (UXD, UX 통합 리뷰서) — one file combining ux-evidence-nngroup,
+  ux-scan, ux-audit, ux-brief, ux-handoff. Use for UXD,
   "도스리에", 통합 리뷰서, ux dossier template.
+  Legacy invocation: “ux-review-dossier”, “ux-review-dossier 해줘”.
 ---
 
 # UX 통합 리뷰서 (UXD)
@@ -32,11 +33,11 @@ Product / Task / Device / User Group (없으면 Task 하나만 질문).
 
 1. §0 메타 + 판정 ([verdict-rubric](references/verdict-rubric.md))
 2. §1 요약 — 판정·심각도·액션 3개
-3. §2 `nngroup` — NNG 2~3건 + 맥락
-4. §3 `quick-scan` — 5H 표 + 판정
-5. §4 `heuristic-checklist-nngroup` — 44항 체크리스트 (또는 보류 건)
-6. §5 `evidence-brief` — 쟁점 있을 때만
-7. §6 `handoff-pack` — 개발·QA·기획
+3. §2 `ux-evidence-nngroup` — NNG 2~3건 + 맥락
+4. §3 `ux-scan` — 5H 표 + 판정
+5. §4 `ux-audit` — 44항 체크리스트 (또는 보류 건)
+6. §5 `ux-brief` — 쟁점 있을 때만
+7. §6 `ux-handoff` — 개발·QA·기획
 8. §7 후속·wiki·재스캔
 
 ## 경로 규칙
@@ -52,4 +53,4 @@ Product / Task / Device / User Group (없으면 Task 하나만 질문).
 
 ## 연계 스킬
 
-`nngroup` · `quick-scan` · `heuristic-checklist-nngroup` · `evidence-brief` · `handoff-pack`
+`ux-evidence-nngroup` · `ux-scan` · `ux-audit` · `ux-brief` · `ux-handoff`

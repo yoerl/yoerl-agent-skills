@@ -1,16 +1,17 @@
 ---
-name: handoff-pack
+name: ux-handoff
 description: >-
   Split heuristic evaluation or UX review results into handoff messages for
   frontend dev, QA tester, and product/planning roles. Use after evaluation,
   "팀에 넘겨줘", "handoff", 개발·QA·기획 전달.
+  Legacy invocation: “handoff-pack”, “handoff-pack 해줘”.
 ---
 
 # Handoff Pack
 
 휴리스틱 평가·리뷰 결과를 **역할별 실행 문구**로 분해한다. 평가 표 1개 → 받는 쪽 3~4종.
 
-**선행:** 이슈 목록 또는 `heuristic-checklist-nngroup` / `quick-scan` 출력.
+**선행:** 이슈 목록 또는 `ux-audit` / `ux-scan` 출력.
 
 ## 분류 규칙
 
