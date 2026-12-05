@@ -1,6 +1,6 @@
 # yoerl-agent-skills
 
-회사·CulWonder 하네스와 **독립**인 에이전트 스킬 모음. 테스트 시나리오·상세 TC·시나리오 풀 문서·시맨틱 HTML 워크플로를 [Cursor Skills](https://cursor.com/docs/agent/skills) 형식으로 제공한다.
+회사·CulWonder 하네스와 **독립**인 에이전트 스킬 모음. 테스트 시나리오·상세 TC·시나리오 풀 문서·시맨틱 HTML·UX 리뷰·사업기획 워크플로를 [Cursor Skills](https://cursor.com/docs/agent/skills) 형식으로 제공한다.
 
 ## 설치
 
@@ -16,11 +16,14 @@ npx skills add yoerl/yoerl-agent-skills@ux-brief -y
 npx skills add yoerl/yoerl-agent-skills@ux-handoff -y
 npx skills add yoerl/yoerl-agent-skills@ux-report -y
 npx skills add yoerl/yoerl-agent-skills@ux-audit -y
+npx skills add yoerl/yoerl-agent-skills@biz-model-check -y
+npx skills add yoerl/yoerl-agent-skills@biz-revenue-design -y
+npx skills add yoerl/yoerl-agent-skills@biz-hypothesis-test -y
 ```
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`).
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다.
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
@@ -45,6 +48,9 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **ux-brief** | 회의용 UX 근거 1페이지 — 쟁점, NNG 찬반, 권고 |
 | **ux-handoff** | 평가 결과를 화면개발·QA·기획 handoff 문구로 분해 |
 | **ux-report** | **UX 통합 리뷰서 (UXD)** — 5스킬 결과 + 판정 기준을 한 md에 통합 |
+| **biz-model-check** | 비즈니스 모델 4칸(핵심제공가치·수익공식·핵심자원·핵심프로세스) 진단 — 1쪽 진단표 |
+| **biz-revenue-design** | 구독·수수료·광고·제휴·무료+유료 비교, 필요한 손님 수 계산 — 비교표·요금안 |
+| **biz-hypothesis-test** | 가장 위험한 가정 선정, 인터뷰 질문·작은 시험·통과 기준 — 검증 계획서 |
 
 ### UX 스킬 파이프라인
 
@@ -58,6 +64,14 @@ ux-evidence-nngroup (어디서든 근거 검색)
 **UXD** = UX Review Dossier (UX 통합 리뷰서). 판정: `ux-report/references/verdict-rubric.md`
 
 NNG·휴리스틱 정본 wiki: `knowledge/wiki/ux-knowledge/` (오너 knowledge 레포, 선택).
+
+### 사업기획 스킬 파이프라인
+
+```
+biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothesis-test (검증)
+```
+
+각 스킬은 단독 설치해도 동작한다. 호출 예: "우리 사업 4칸 진단해줘", "수익모델 비교해줘", "가설 검증 계획 짜줘".
 
 ## harness_culwonder와의 관계
 
