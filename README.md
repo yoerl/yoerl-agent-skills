@@ -19,11 +19,12 @@ npx skills add yoerl/yoerl-agent-skills@ux-audit -y
 npx skills add yoerl/yoerl-agent-skills@biz-model-check -y
 npx skills add yoerl/yoerl-agent-skills@biz-revenue-design -y
 npx skills add yoerl/yoerl-agent-skills@biz-hypothesis-test -y
+npx skills add yoerl/yoerl-agent-skills@estc-card -y
 ```
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다.
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 상태 설계 카드 스킬 이름은 `estc-card`다.
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
@@ -51,6 +52,7 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **biz-model-check** | 비즈니스 모델 4칸(핵심제공가치·수익공식·핵심자원·핵심프로세스) 진단 — 1쪽 진단표 |
 | **biz-revenue-design** | 구독·수수료·광고·제휴·무료+유료 비교, 필요한 손님 수 계산 — 비교표·요금안 |
 | **biz-hypothesis-test** | 가장 위험한 가정 선정, 인터뷰 질문·작은 시험·통과 기준 — 검증 계획서 |
+| **estc-card** | 업무 한 건의 ESTC(Entity·State·Transition·Constraint) 설계 카드 — 상태×사건 표, 항상 지킬 규칙, 미정 목록, 점검. 문서만 만들고 승인·실행은 하지 않음 |
 
 ### UX 스킬 파이프라인
 
