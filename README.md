@@ -75,6 +75,116 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 
 각 스킬은 단독 설치해도 동작한다. 호출 예: "우리 사업 4칸 진단해줘", "수익모델 비교해줘", "가설 검증 계획 짜줘".
 
+## 각 스킬별 사용법
+
+공통: 설치 후 에이전트에게 자연어로 요청하면 해당 스킬이 쓰인다. 아래 호출 예는 각 스킬 `description`의 트리거 문구를 따른다.
+
+### 테스트·마크업
+
+#### test-scenario
+- **언제:** 기능·업무 흐름을 `TS-*` 단위로 쪼개 테스트 맵을 만들 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@test-scenario -y`
+- **호출:** "회원 가입 흐름 시나리오 테스트 문서 만들어줘"
+- **입력→결과:** 흐름 이름(자연어) → `TS-*`마다 파일 1개 (`TS→TC` 트리 + 케이스 표, `docs/test-case/` 아래)
+- **주의:** 문서만 쓴다. 테스트 실행·판정·결함 확정 없음, 판정 칸은 비움. 확정 못 한 항목은 `[확인 필요]`
+
+#### test-case
+- **언제:** `TC-*`를 10개 항목 고정 양식의 상세 TC로 펼칠 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@test-case -y`
+- **호출:** "시나리오 파일의 TC 상세 테스트케이스 작성해줘"
+- **입력→결과:** `test-scenario` 케이스 표의 `TC-*` (없이 단일 TC도 가능) → TC 문서들 + `INDEX.md`
+- **주의:** 항목 9(실제 결과·판정)는 비운다. 항목을 합치거나 빼지 않고, 테스트는 실행하지 않는다
+
+#### test-scenario-full
+- **언제:** 시나리오 1개 = md 1개에 모든 TC 상세까지 담고 싶을 때 (다른 스킬 없이 단독 사용)
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@test-scenario-full -y`
+- **호출:** "장바구니 담기 시나리오를 TC 10개 항목까지 한 파일로 써줘"
+- **입력→결과:** 흐름 이름 → `TS-*`마다 파일 1개 (케이스 요약표 + 모든 TC 10개 항목, 첫 줄에 `기준 SHA`)
+- **주의:** TC를 별도 파일로 나누지 않는다. 실제 결과·판정 칸은 비움, 테스트 실행 없음
+
+#### semantic-html
+- **언제:** `div` 중심 마크업을 시맨틱 구조로 바꾸거나 중첩·접근성을 점검할 때 (JSX 포함)
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@semantic-html -y`
+- **호출:** "이 마크업 시맨틱 HTML로 리팩터링해줘"
+- **입력→결과:** HTML/JSX → 랜드마크·제목 구조 정리, 중첩 검증, WHATWG 링크를 단 수정 의견
+- **주의:** 맞는 시맨틱 요소가 없으면 `div`/`span`도 허용. `main`은 문서당 1개, 제목 단계는 건너뛰지 않고, 폐기된 태그는 쓰지 않는다
+
+### UX
+
+#### ux-scan
+- **언제:** PR·작은 UI 변경을 빠르게 게이트할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-scan -y`
+- **호출:** "이 변경 빠른 UX 리뷰 해줘"
+- **입력→결과:** diff·스크린샷·URL·설명 → 휴리스틱 #1 #5 #9 #6 #2만 보고 **통과 / 보류 / 풀평가** 판정
+- **주의:** Critical·Major만 기록하고 #번호와 심각도를 붙인다. 보류·풀평가면 `ux-audit`으로
+
+#### ux-audit
+- **언제:** 화면·플로우를 NN/G 10휴리스틱 + 44항 체크리스트로 전문가 점검할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-audit -y`
+- **호출:** "닐슨 44항으로 이 화면 점검해줘"
+- **입력→결과:** 범위(Product / 대표 화면·플로우 / Device) → 44항 판정표, 휴리스틱별 미충족, 우선 개선 최대 5개
+- **주의:** 사용자 테스트를 대신하지 못한다. 확인 못 한 항목은 `확인 못 함`으로 남긴다
+
+#### ux-evidence-nngroup
+- **언제:** UX 설계·리서치 근거로 nngroup.com 글이 필요할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-evidence-nngroup -y`
+- **호출:** "nngroup에서 모바일 내비게이션 근거 찾아줘"
+- **입력→결과:** 질문 → `site:nngroup.com` 검색·본문 읽기 → 제목+링크가 달린 근거 요약과 우리 맥락 1문장
+- **주의:** 한국어 질문도 영문으로 검색해 한국어로 요약한다. NNG는 보편 원칙이므로 도메인별 검증은 따로 필요
+
+#### ux-brief
+- **언제:** 회의에서 UX 쟁점을 결정해야 할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-brief -y`
+- **호출:** "햄버거 메뉴 유지 vs 전면 노출, 회의용 근거 1페이지 만들어줘"
+- **입력→결과:** 쟁점 1문장 → 옵션 비교, 찬반 NNG 근거 표, 우리 맥락, 조건부 권고가 담긴 1페이지
+- **주의:** 링크만 던지지 않고 표로 비교한다. 데이터가 없으면 다음 검증을 1줄로 남긴다
+
+#### ux-handoff
+- **언제:** 평가 결과를 개발·QA·기획에 나눠 전달할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-handoff -y`
+- **호출:** "점검 결과를 팀에 넘겨줘"
+- **입력→결과:** 이슈 목록 또는 `ux-scan`/`ux-audit` 출력 → 화면 개발·QA·기획별 실행 문구 (이슈 1개는 역할 1개)
+- **주의:** 평가 표를 그대로 붙이지 않고 역할별 액션만 쓴다. QA에는 시나리오 제안만 하며, 봇 전송은 선택이고 보내기 전에 확인한다
+
+#### ux-report
+- **언제:** UX 근거·스캔·평가·결정·handoff를 한 파일(UXD)로 묶을 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-report -y`
+- **호출:** "이 화면 UX 통합 리뷰서 써줘"
+- **입력→결과:** Product / Task / Device / User Group → `docs/ux/dossiers/{task-slug}-{YYYY-MM-DD}.md` 형태의 통합 문서와 판정
+- **주의:** 양식과 판정 기준은 `references/`(`template.md`, `verdict-rubric.md`)를 따른다. 정보가 없으면 Task 하나만 물어본다
+
+### 사업기획
+
+#### biz-model-check
+- **언제:** 사업 구조의 빈칸·약점·어긋남을 찾을 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@biz-model-check -y`
+- **호출:** "우리 사업 4칸 진단해줘"
+- **입력→결과:** 사업 설명 (최소 "누구에게 무엇을 주는가" 한 문장) → 4칸 진단표, 칸 사이 불일치, 먼저 손댈 3가지
+- **주의:** 모르는 것을 채우지 않는다. 항목마다 `확인`·`주장`·`빈칸`을 표시하고 시장 수치는 출처가 있을 때만 쓴다
+
+#### biz-revenue-design
+- **언제:** 수익모델을 비교하고 필요한 손님 수를 계산할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@biz-revenue-design -y`
+- **호출:** "구독이 나아 수수료가 나아? 손님 몇 명이면 돼?"
+- **입력→결과:** 손님 집단·제공물·월 고정비·목표 월이익·알고 있는 수치 → 비교표, 낮음·기본·높음 손님 수, 요금안 초안
+- **주의:** 모르는 수치는 `가정`으로 표시한다. 요금안은 초안이며 공개·적용은 사용자가 결정한다
+
+#### biz-hypothesis-test
+- **언제:** 가장 위험한 가정부터 작게 검증하고 싶을 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@biz-hypothesis-test -y`
+- **호출:** "가설 검증 계획 짜줘"
+- **입력→결과:** 사업 설명 또는 가정 목록, 가능한 기간·돈·접촉 대상 → 검증 계획서 (반증 가능한 가설, 인터뷰 질문, 작은 시험, 통과 기준)
+- **주의:** 결과 칸은 비워 둔다. 결과를 본 뒤 통과 기준을 낮추지 않고, 연락·광고·결제 수취는 사용자 승인 후에 한다
+
+### 업무 설계
+
+#### estc-card
+- **언제:** 업무 한 건의 상태·변화·규칙을 ESTC 카드로 정리하거나, 기존 설계를 점검하거나, ESTC로 만들 대상을 고를 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@estc-card -y`
+- **호출:** "ESTC 카드 만들어 줘" / "이 설계 점검해 줘" / "ESTC로 만들 만한 업무가 뭐야"
+- **입력→결과:** 업무 설명·코드·문서 → 모드에 따라 카드, 점검 결과, 또는 후보 순위표와 추천 (확인 질문 3개 이하)
+- **주의:** 문서만 만든다. 승인·실행·데이터·코드 변경은 하지 않는다. 담당자·기한·금액을 지어내지 않고 모르는 값은 `[모름 U번호]`로 표시하며, 카드는 사람이 승인하기 전까지 `초안`이다
+
 ## harness_culwonder와의 관계
 
 동일 워크플로가 [harness_culwonder](https://github.com/yoerl/harness_culwonder)에 **CulWonder 전용으로 래핑**되어 있다:
