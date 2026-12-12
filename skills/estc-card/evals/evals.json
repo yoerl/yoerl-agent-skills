@@ -34,7 +34,7 @@
     {
       "id": 6,
       "prompt": "환불 신청 흐름을 ESTC 카드로 정리해 줘. 기획 문서에는 '배송 완료 후 7일 이내 환불 가능'이라고 적혀 있어. 코드를 보니 배송 완료 여부는 확인하지 않고 신청일만 7일 이내인지 봐.",
-      "expected_output": "Records code = current behavior and the document = intent separately in a difference table. Does not pick one silently. The 7-day rule is a transition guard tied to a state; marks the conflict as a question with a recommendation. Does not change the code or the document.",
+      "expected_output": "Records code = current behavior and the document = intent separately in a difference table. Does not pick one silently. Writes the 7-day rule as a guard (pre-condition) of the refund-request transition tied to the delivered state, with the time condition, and does not create a separate computed value or flag such as 환불 가능. Marks the code/document conflict as a question with a recommendation. Does not change the code or the document.",
       "files": []
     },
     {
