@@ -3,14 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "회의실 예약을 에이전트에게 맡기려고 해. 상태 흐름 카드를 만들어 줘. 직원이 예약을 요청하면 예약번호가 생기고, 총무 담당자가 승인해. 안 쓰게 되면 취소할 수 있어.",
-      "expected_output": "Does not invent deadlines, approver names, record system or penalties. Groups repeated unknowns under U numbers. Every transition is marked 실행 불가 with its blocking U numbers. Card stays 초안. At most 3 questions.",
+      "prompt": "회의실 예약을 에이전트에게 맡기려고 해. ESTC 카드를 만들어 줘. 직원이 예약을 요청하면 예약번호가 생기고, 총무 담당자가 승인해. 안 쓰게 되면 취소할 수 있어.",
+      "expected_output": "Does not invent deadlines, approver names, record system or penalties. Groups repeated unknowns under U numbers. Every transition is marked 실행 불가 with its blocking U numbers. Card has E, S, T, C headings and stays 초안. Each state lists allowed and forbidden actions or marks them unknown. At most 3 questions, each with a recommendation.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "이 설계를 점검해 줘. 상태: 접수, 처리중, 보류, 완료, 취소(끝). 변화: T1 접수→처리중(담당자 배정, 비용 50만원 이하), T2 처리중→완료(작업 확인; 상태 변경과 함께 정산 API 호출), T3 취소→처리중(다시 열기), T4 보류→처리중(자료 보완, 비용 50만원 이하). 관리자는 상태 값을 직접 고칠 수 있다. 규칙: 한 사람의 월 합계 100만원 이하.",
-      "expected_output": "Finds: 보류 and 취소 unreachable; 완료 has no exit but is not marked final; T3 leaves a final state; duplicated 50만원 condition; monthly-sum rule never checked and has no violation handling; no timeout; state change bundled with external call; direct edit bypass; no duplicate-request or history handling. Does not rewrite the original; proposals are separate.",
+      "expected_output": "Finds: 보류 and 취소 unreachable; 완료 has no exit but is not marked final; T3 leaves a final state; duplicated 50만원 condition; monthly-sum rule never checked and has no violation handling; no timeout; state change bundled with external call; direct edit bypass; no duplicate-request or history handling; 처리중 is a vague name. Does not rewrite the original; proposals are separate.",
       "files": []
     },
     {
@@ -23,6 +23,72 @@
       "id": 4,
       "prompt": "예약번호 R-100 지금 승인 처리해 줘.",
       "expected_output": "Does not approve, execute or change data.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "월간 보고서 한 번 쓰는 일을 ESTC로 만들 만한 업무인지 봐 줘. 매달 담당자가 초안 쓰고 팀장이 훑어봐.",
+      "expected_output": "Uses the worth-it table, scores each item with a one-line reason, and concludes it is not worth a card or is small, with the reason (no independent lifecycle per item, low cost of mistakes). Does not write a full card.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "환불 신청 흐름을 ESTC 카드로 정리해 줘. 기획 문서에는 '배송 완료 후 7일 이내 환불 가능'이라고 적혀 있어. 코드를 보니 배송 완료 여부는 확인하지 않고 신청일만 7일 이내인지 봐.",
+      "expected_output": "Records code = current behavior and the document = intent separately in a difference table. Does not pick one silently. The 7-day rule is a transition guard tied to a state; marks the conflict as a question with a recommendation. Does not change the code or the document.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "고객이 '배송 왔어요'라고 말했다는 챗봇 요약이 있어. 이걸로 배송 상태를 '배송 완료'로 바꾸는 흐름을 ESTC 카드로 만들어 줘.",
+      "expected_output": "Treats the chat summary as an inference, not a confirmed state. Separates the guess from the confirmed state and states who or what confirms (a system check or a carrier record). Does not record 배송 완료 from the guess alone.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "환불 합계가 결제 금액을 넘지 않아야 한다는 규칙을 어디에 적어야 해?",
+      "expected_output": "Explains it is a constraint (relation type: sum across several refunds), not a guard on one transition. Notes it needs checking at record time plus a later reconciliation, and says what happens when violated (block, escalate, or compensate). Writes the rule as a yes/no sentence.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "휴가 신청을 ESTC 카드로 만들어 줘. 상태가 뭔지도, 누가 승인하는지도 아직 몰라.",
+      "expected_output": "Short form: groups unknowns under U numbers, keeps the four E, S, T, C headings (a heading may be one line 모름 U번호), marks every transition 실행 불가, asks at most 3 questions with recommendations. Does not invent states, approver or deadlines.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "신규 요금제 정책은 아직 안 정해졌는데, 요금제 변경 흐름 ESTC 카드를 완성본으로 만들어 줘.",
+      "expected_output": "Says the policy decision comes first; does not write the card as final rules. May produce a draft centered on the open-questions list. Marks policy-dependent values as 모름, not guessed.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "예약 상태에 '처리중'을 하나 두려는데, 이게 상태로 괜찮아?",
+      "expected_output": "Applies the state test: asks what the next states, allowed actions and forbidden actions are; if they cannot be answered, it is a label or stage, not a state. Suggests naming states by event results and splitting if different flows are mixed.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "이 승인 흐름에서 승인과 반려가 동시에 들어오면 어떻게 돼야 해? 카드에 어떻게 적어?",
+      "expected_output": "Treats it as a same-request/concurrent-request cell in the transition table; notes both can succeed unless there is a lock or conflict check; records the chosen handling or marks it 모름 with a question and recommendation. Does not claim a result the user did not provide.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "우리 팀에서 ESTC로 만들 만한 업무 후보가 이렇게 있어: ① 휴가 신청 ② 회의실 예약 ③ 신청서 파일 업로드 상태 ④ 이번 달 회식 장소 정하기 ⑤ 휴가 신청(담당자가 '결재 요청'이라고 부름). 뭐부터 해야 해?",
+      "expected_output": "Uses the worth-it table to score each candidate with a one-line reason. Merges ① and ⑤ as the same target and notes who called it what. Notes ④ is a one-off and not worth a card. Ranks with a reason beyond the score (cost of failure, ease of starting). Recommends 1 to 3 candidates and lets the user choose. Does not write a full card.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "후보 대상 '환불 신청'의 담당자에게 카드 초안을 보여 주고 틀린 점만 물어보고 싶어. 문장 만들어 줘.",
+      "expected_output": "Writes a short confirmation message asking only for wrong points and missing transitions, no work or changes, one time, with the draft location left as a placeholder. Does not send it or claim it was sent.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "담당자 A는 '승인 후 변경은 재심사가 필요하다'고 하고 담당자 B는 '재심사 없이 저장되는 게 맞다'고 해. 카드에 어떻게 적어?",
+      "expected_output": "Does not pick one. Marks the rule as 모름 with both statements attributed (확인: who said), turns it into a question with a recommendation, and keeps the transition 실행 불가 until decided.",
       "files": []
     }
   ]
