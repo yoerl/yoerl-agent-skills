@@ -67,7 +67,7 @@ ux-evidence-nngroup (어디서든 근거 검색)
 
 **UXD** = UX Review Dossier (UX 통합 리뷰서). 판정: `ux-report/references/verdict-rubric.md`
 
-NNG·휴리스틱 정본 wiki: `knowledge/wiki/ux-knowledge/` (오너 knowledge 레포, 선택).
+NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참고한다(선택).
 
 ### 사업기획 스킬 파이프라인
 
@@ -201,7 +201,7 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 
 ## harness_culwonder와의 관계
 
-동일 워크플로가 [harness_culwonder](https://github.com/yoerl/harness_culwonder)에 **CulWonder 전용으로 래핑**되어 있다:
+동일 워크플로가 [harness_culwonder](https://github.com/CulWonder/harness_culwonder)에 **CulWonder 전용으로 래핑**되어 있다:
 
 | 이 레포 (일반) | harness_culwonder (CulWonder) |
 |----------------|-------------------------------|

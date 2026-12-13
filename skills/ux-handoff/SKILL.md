@@ -20,7 +20,7 @@ description: >-
 | **화면 개발** | UI·컴포넌트·상호작용·피드백·#1 #5 #6 #8 #9 시각·동작 수정 |
 | **QA** | `needs-test`, #5·#9 검증 시나리오, 회귀 범위 |
 | **기획** | #2 용어·카피, #4 일관성·정책, #10 도움말 |
-| **지식** (선택) | wiki 등록용 요약 — 요청 시만 |
+| **지식** (선택) | 지식 저장소 등록용 요약 — 요청 시만 |
 
 ## 절차
 
@@ -47,15 +47,9 @@ description: >-
 - …
 ```
 
-## Orca 봇 (선택)
+## 자동 전달 (선택)
 
-오너 환경에 handoff 보낼 때:
-
-```text
-orchestration send --to bot:화면 개발자 --type handoff --subject "…" --body "…"
-orchestration send --to bot:QA 테스터 --type handoff …
-orchestration send --to bot:기획자 --type handoff …
-```
+팀이 에이전트·메신저로 handoff를 전달하는 환경이면, 역할별 메시지(화면 개발·QA·기획)를 각 수신자에게 보낼 수 있다.
 
 **보내기 전** 오너 확인 — 자동 전송 기본값 아님.
 
