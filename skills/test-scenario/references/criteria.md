@@ -1,6 +1,6 @@
 # 테스트 케이스 만드는 기준 (5가지)
 
-> **정본.** 이 파일이 기준 5가지·`테스트 케이스 생성 기준`·관점 점검·우선순위의 정본이다. 사본 2개가 있어(`skills/test-case/references/criteria.md`, `skills/test-scenario-full/references/criteria.md`) 고칠 때는 같은 PR에서 세 파일을 함께 맞춘다. 사본은 스킬을 따로 설치해도 동작하게 하려는 것이다.
+> **정본.** 이 파일이 기준 5가지·`테스트 케이스 생성 기준`·관점 점검·우선순위의 정본이다. 사본이 3개 있어(`skills/test-case/references/criteria.md`, `skills/test-scenario-full/references/criteria.md`, `skills/test-design/references/criteria.md`) 고칠 때는 같은 PR에서 네 파일을 함께 맞춘다. 「테스트 난이도」 절은 `skills/test-run/references/difficulty.md`와 `skills/test-design/references/difficulty.md`에도 사본이 있으니 함께 맞춘다. 사본은 스킬을 따로 설치해도 동작하게 하려는 것이다.
 
 모든 테스트 케이스는 **무엇을 기준으로 만들었는지**를 필수 칸 `테스트 케이스 생성 기준`에 적는다.
 
