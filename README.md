@@ -9,6 +9,7 @@
 npx skills add yoerl/yoerl-agent-skills@test-scenario -y
 npx skills add yoerl/yoerl-agent-skills@test-case -y
 npx skills add yoerl/yoerl-agent-skills@test-scenario-full -y
+npx skills add yoerl/yoerl-agent-skills@test-design -y
 npx skills add yoerl/yoerl-agent-skills@test-run -y
 npx skills add yoerl/yoerl-agent-skills@semantic-html -y
 npx skills add yoerl/yoerl-agent-skills@ux-evidence-nngroup -y
@@ -26,7 +27,7 @@ npx skills add yoerl/yoerl-agent-skills@cloudtype-cli -y
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-run`). 상태 설계 카드 스킬 이름은 `estc-card`다. 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`).
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). 상태 설계 카드 스킬 이름은 `estc-card`다. 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`).
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
@@ -44,6 +45,7 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **test-scenario** | `TS-*`당 파일 1개 — `TS→TC` 트리·케이스 표. 실행·판정·하위 TS 없음. 케이스마다 필수 칸 **테스트 케이스 생성 기준**(목표·위험·요구·논리·품질 5가지 기준 중 하나 이상)과 **테스트 난이도**(쉬움·보통·어려움), 만들기 전 **생성 범위 질문**(목표는 기본), **관점 점검** 표(해당하는 칸만), 우선순위 P1~P3 정의 |
 | **test-case** | 10개 항목 고정 양식의 상세 TC. 시나리오 **케이스 표**의 `TC-*` ID와 연동. 필수 칸 **테스트 케이스 생성 기준** 포함 |
 | **test-scenario-full** | **시나리오 1개 = md 파일 1개.** 그 파일에 시나리오 정보 + 케이스 요약표 + **모든 TC 상세**(목적·유형·우선순위·전제·입력·절차·기대 결과·실행 결과 칸). 필수 칸 **테스트 케이스 생성 기준**·**관점 점검** 표(해당하는 칸만) 포함. 단독 설치 가능 |
+| **test-design** | 기획 시나리오 확정 뒤 **TS·TC를 문서로 설계.** 생성 범위 먼저 묻기(목표 기본), 케이스마다 `테스트 케이스 생성 기준`·`테스트 난이도`, 확정 전 실행 담당 확인, 확정 조건. 실행·판정은 하지 않음. 단독 설치 가능 |
 | **test-run** | 확정된 TC를 **실행하고 케이스별 판정을 기록.** 시작 전 한 장(폭 예외·한 브라우저 두 계정·외부 응답 대체·시작 조건), 난이도별 `테스트 실행 범위` 질문, 판정 7종·약한 쪽 우선 규칙. 집계·목표 달성은 다루지 않음. 단독 설치 가능 |
 | **semantic-html** | WHATWG HTML 카탈로그 + tiered 절차 (A/B/C 참조)로 시맨틱 마크업·리팩터링 |
 | **ux-audit** | NN/G 10휴리스틱 정본 + **44항** 체크리스트 — 전문가 휴리스틱 점검 |
@@ -109,6 +111,13 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 - **입력→결과:** 흐름 이름 → `TS-*`마다 파일 1개 (케이스 요약표 + 모든 TC 10개 항목, 첫 줄에 `기준 SHA`)
 - **주의:** TC를 별도 파일로 나누지 않는다. 실제 결과·판정 칸은 비움, 테스트 실행 없음
 - **필수:** TC마다 `테스트 난이도`, `테스트 케이스 생성 기준`, 파일마다 관점 점검 표(6가지 중 해당하는 칸만)
+
+#### test-design
+- **언제:** 확정된 기획 시나리오로 테스트 시나리오·케이스를 설계할 때 (다른 스킬 없이 단독 사용)
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@test-design -y`
+- **호출:** "이 흐름 테스트 시나리오와 케이스 설계해 줘" / "TC 만들기 전에 범위 물어봐 줘"
+- **입력→결과:** 확정된 기획 시나리오 → 생성 범위 질문(목표 기본, 답이 없으면 목표만) → TS·TC 문서(생성 기준·난이도·우선순위, 판정 칸 비움) → 실행 담당 확인 뒤 확정
+- **주의:** 실행·판정·집계는 하지 않는다. 기획 시나리오가 확정되기 전에는 쓰지 않고, 생성 기준이 빈 케이스는 확정하지 않는다
 
 #### test-run
 - **언제:** 확정된 테스트 케이스를 실행하고 결과·판정을 기록할 때 (다른 스킬 없이 단독 사용)
