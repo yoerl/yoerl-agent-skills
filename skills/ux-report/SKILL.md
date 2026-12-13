@@ -17,13 +17,13 @@ description: >-
 
 **SSOT:** [references/template.md](references/template.md) · [references/verdict-rubric.md](references/verdict-rubric.md)
 
-**예시:** `leeds_profile_next/docs/ux/dossiers/signup-2026-11-28.md`
+**예시:** `docs/ux/dossiers/signup-2026-11-28.md`
 
 ## 트리거
 
 - 출시·릴리즈 전 UX 점검 기록
 - 여러 UX 스킬 결과를 **한 권**으로 묶을 때
-- knowledge `ux-knowledge/reviews/` 등록
+- 지식 저장소 `ux-knowledge/reviews/`에 등록(선택)
 
 ## 선행
 
@@ -38,18 +38,18 @@ Product / Task / Device / User Group (없으면 Task 하나만 질문).
 5. §4 `ux-audit` — 44항 체크리스트 (또는 보류 건)
 6. §5 `ux-brief` — 쟁점 있을 때만
 7. §6 `ux-handoff` — 개발·QA·기획
-8. §7 후속·wiki·재스캔
+8. §7 후속·지식 기록·재스캔
 
 ## 경로 규칙
 
 | 위치 | 패턴 |
 |------|------|
 | 제품 레포 | `docs/ux/dossiers/{task-slug}-{YYYY-MM-DD}.md` |
-| knowledge wiki | `wiki/ux-knowledge/reviews/{task-slug}-{YYYY-MM-DD}.md` |
+| 지식 저장소(선택) | `ux-knowledge/reviews/{task-slug}-{YYYY-MM-DD}.md` |
 
-## wiki 등록
+## 지식 저장소 등록 (선택)
 
-지식 관리자 handoff → `ux-knowledge/reviews/` + raw 날짜 폴더.
+지식 저장소를 쓰는 팀은 지식 담당자에게 넘겨 `ux-knowledge/reviews/`에 등록하고, 원본은 날짜 폴더에 둔다.
 
 ## 연계 스킬
 

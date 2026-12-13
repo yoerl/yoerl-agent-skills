@@ -36,7 +36,7 @@ description: >-
 | 결함 미확정 | 실행 전 단계이므로 버그·결함을 **확정하지 않는다.** 의심은 `먼저 볼 케이스` 또는 `[확인 필요]`로만 남긴다. |
 | 9항목 비움 | 9항목 `실제 결과 및 판정`의 칸은 **비운다.** 에이전트가 채우지 않는다. |
 | 테스트 실행 안 함 | UI 클릭·API 호출·E2E·단위 테스트 **실행 금지.** 문서 작성만 한다. |
-| agent-safety | 제품 코드·설정 값을 바꾸지 않는다. 문서만 쓴다. |
+| 변경 금지 | 제품 코드·설정 값을 바꾸지 않는다. 문서만 쓴다. |
 | 양식 SSOT | 골격은 [references/template.md](references/template.md), 작성 예시는 [references/example.md](references/example.md). |
 
 ## TC 1개의 10개 항목
