@@ -1,6 +1,6 @@
 # 테스트 케이스 만드는 기준 (5가지)
 
-> 같은 내용을 `test-scenario`·`test-case`·`test-scenario-full` 세 스킬이 각자 `references/criteria.md`로 갖는다(스킬을 따로 설치해도 동작하게 하려는 것). 고칠 때는 세 파일을 함께 고친다. 원본은 `test-scenario/references/criteria.md`.
+> **정본.** 이 파일이 기준 5가지·`만든 기준`·관점 점검·우선순위의 유일한 정본이다. `test-case`·`test-scenario-full`의 `references/criteria.md`는 이 파일을 가리키는 요약본이므로, 내용은 여기서만 고친다(요약본의 기준 이름·필수 규칙 한 줄이 바뀔 때만 함께 고친다).
 
 모든 테스트 케이스는 **무엇을 기준으로 만들었는지**를 필수 칸 `만든 기준`에 적는다.
 
