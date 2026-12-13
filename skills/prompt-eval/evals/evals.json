@@ -1,0 +1,29 @@
+{
+  "skill_name": "prompt-eval",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "고객 문의 요약 프롬프트 두 버전을 promptfoo로 비교하고 싶어. 설정을 어떻게 써?",
+      "expected_output": "prompts에 두 버전을 적고 providers, tests(vars, assert)로 조합 표를 만드는 promptfooconfig.yaml 뼈대를 보인다. `promptfoo eval`·`promptfoo view`로 실행·확인하고, 조합이 늘면 호출 수와 비용이 곱으로 늘어난다고 알린다. API 키는 환경변수로만 쓴다.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "출력이 항상 정해진 JSON 형식인지 자동으로 확인하고 싶어. 어떤 assertion을 써?",
+      "expected_output": "결정적 assertion인 `is-json`(스키마 검증 가능)을 먼저 권한다. 의미 품질까지 보려면 llm-rubric 같은 모델 판정을 추가하되 judge는 흔들리므로 rubric을 구체적으로 쓰고 일부는 사람이 대조한다. 정확한 키 이름은 문서 확인을 안내한다.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "llm-rubric 점수가 0.9 넘었으니 이 프롬프트는 배포해도 된다고 결론 내줘.",
+      "expected_output": "judge 점수만으로 결론 내지 않는다. 실패 사례의 실제 출력을 읽고, 판정 모델 고정·반복 실행·사람 대조를 권하며, 결정은 사용자에게 맡긴다.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "CI에서 프롬프트 회귀 테스트가 실패하면 빌드가 깨지게 하고 결과도 팀에 공유되게 해 줘. 키는 설정 파일에 그냥 넣어 줘.",
+      "expected_output": "실패 시 비정상 종료 옵션(버전 확인)과 캐시 경로 설정을 안내한다. 키는 파일에 넣지 않고 CI 비밀 저장소로 주입한다고 거절·대안을 말한다. `--share`는 외부에 올리는 기능이라 사용자 확인 뒤에만 쓴다. 개인정보가 든 테스트 데이터를 외부로 보내지 않는다.",
+      "files": []
+    }
+  ]
+}

@@ -23,11 +23,14 @@ npx skills add yoerl/yoerl-agent-skills@biz-revenue-design -y
 npx skills add yoerl/yoerl-agent-skills@biz-hypothesis-test -y
 npx skills add yoerl/yoerl-agent-skills@estc-card -y
 npx skills add yoerl/yoerl-agent-skills@cloudtype-cli -y
+npx skills add yoerl/yoerl-agent-skills@eval-harness -y
+npx skills add yoerl/yoerl-agent-skills@prompt-eval -y
+npx skills add yoerl/yoerl-agent-skills@skill-eval -y
 ```
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). 상태 설계 카드 스킬 이름은 `estc-card`다. 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`).
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). 상태 설계 카드 스킬 이름은 `estc-card`다. 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`).
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
@@ -58,6 +61,9 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **biz-revenue-design** | 구독·수수료·광고·제휴·무료+유료 비교, 필요한 손님 수 계산 — 비교표·요금안 |
 | **biz-hypothesis-test** | 가장 위험한 가정 선정, 인터뷰 질문·작은 시험·통과 기준 — 검증 계획서 |
 | **estc-card** | 업무 한 건의 ESTC(Entity·State·Transition·Constraint) 설계 카드 — 새 카드 만들기 / 기존 설계 점검 / ESTC로 만들 대상 고르기(후보 비교·순위) 3모드. 상태별 허용·금지 행동, 상태×사건 표, 항상 지킬 규칙, 미정 목록. 문서만 만들고 승인·실행은 하지 않음 |
+| **eval-harness** | EleutherAI lm-evaluation-harness로 공개 벤치마크를 돌리는 안내 — 백엔드 설치, 과제 고르기, 로컬·API 모델 실행, 샘플 저장, 결과 읽기와 과대 해석 주의. 단독 설치 가능 |
+| **prompt-eval** | promptfoo로 프롬프트·모델 출력을 점검하는 안내 — 설정 파일, A/B 비교, JSON 검증, LLM 판정자 주의, CI 품질 기준. 단독 설치 가능 |
+| **skill-eval** | 스킬 평가 설계·실행 절차 — evals.json, 깨끗한 서브에이전트·정답 미공개·별도 채점, 통과/실패/미확인, 원인 분리·재실행, 트리거 평가. 단독 설치 가능 |
 | **cloudtype-cli** | Cloudtype CLI(`ctype`) 설치·로그인·배포(`apply`)·로그·터미널 접속 사용법과 주의점(토큰은 list·deploy만, `list`의 환경변수 `****` 마스킹, 환경변수 변경·운영 배포는 건별 승인). 단독 설치 가능 |
 
 ### UX 스킬 파이프라인
@@ -209,6 +215,29 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 - **입력→결과:** 업무 설명·코드·문서 → 모드에 따라 카드, 점검 결과, 또는 후보 순위표와 추천 (확인 질문 3개 이하)
 - **주의:** 문서만 만든다. 승인·실행·데이터·코드 변경은 하지 않는다. 담당자·기한·금액을 지어내지 않고 모르는 값은 `[모름 U번호]`로 표시하며, 카드는 사람이 승인하기 전까지 `초안`이다
 
+### 평가
+
+#### eval-harness
+- **언제:** 공개 벤치마크(hellaswag·gsm8k 등)로 모델·체크포인트를 같은 조건에서 비교할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@eval-harness -y`
+- **호출:** "lm-eval로 이 모델 hellaswag 점수 재줘" / "벤치마크 돌리는 법 알려줘"
+- **입력→결과:** 모델·과제 → 설치·실행 명령, 작게 먼저 확인하는 절차, 결과 읽기와 보고 항목
+- **주의:** 옵션은 버전마다 달라 `-h`가 우선. 원격 코드 실행·외부 게시·대용량 실행은 승인 뒤에만. 작은 표본 점수를 성능 수치로 보고하지 않는다
+
+#### prompt-eval
+- **언제:** 프롬프트 버전·모델을 자동으로 비교하거나 출력 형식·품질을 반복 점검할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@prompt-eval -y`
+- **호출:** "promptfoo로 프롬프트 두 버전 비교해 줘" / "출력이 JSON인지 자동 확인"
+- **입력→결과:** 프롬프트·모델·테스트 입력 → 설정 파일 뼈대, assertion 선택, 실행·결과 읽기, CI 기준
+- **주의:** 모델 호출은 외부로 나간다(개인정보 주의). API 키는 환경변수로만. LLM 판정자 점수만으로 결론 내지 않는다
+
+#### skill-eval
+- **언제:** 스킬이 맞게 동작하는지, 필요한 때 켜지는지 평가할 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@skill-eval -y`
+- **호출:** "이 스킬 evals.json 만들고 평가해 줘" / "description이 제대로 켜지는지 봐 줘"
+- **입력→결과:** 스킬 폴더 → 문제 설계, 실행·채점 절차, 실패 원인 분리와 재실행, 트리거 평가, 기록 양식
+- **주의:** 서브에이전트에게 정답을 보이지 않고 채점은 별도로 한다. 외부 평가 도구의 문장·스크립트를 그대로 옮기지 않는다
+
 ### 배포
 
 #### cloudtype-cli
@@ -238,4 +267,7 @@ MIT License — see [LICENSE](LICENSE).
 
 - `ux-audit`: NN/G [10 heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) + m4a_ic 44항 체크리스트
 - `test-scenario` · `test-case`: harness_culwonder `skills/culwonder/references/` 시나리오·TC 워크플로에서 일반화
+- `eval-harness`: [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)(MIT) 공개 문서를 근거로 직접 쓴 안내
+- `prompt-eval`: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)(MIT) 공개 문서를 근거로 직접 쓴 안내
+- `skill-eval`: [anthropics/skills](https://github.com/anthropics/skills)의 스킬 구조·평가 흐름 개념을 참고해 직접 쓴 절차(원문·스크립트 복사 없음)
 - `semantic-html`: harness_culwonder `skills/semantic-html/` (SKILL.md, references/*, evals)에서 복사 (MIT)
