@@ -22,12 +22,13 @@ npx skills add yoerl/yoerl-agent-skills@biz-model-check -y
 npx skills add yoerl/yoerl-agent-skills@biz-revenue-design -y
 npx skills add yoerl/yoerl-agent-skills@biz-hypothesis-test -y
 npx skills add yoerl/yoerl-agent-skills@estc-card -y
+npx skills add yoerl/yoerl-agent-skills@estc-modeling -y
 npx skills add yoerl/yoerl-agent-skills@cloudtype-cli -y
 ```
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). 상태 설계 카드 스킬 이름은 `estc-card`다. 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`).
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). ESTC 스킬 이름은 `estc-{하는 일}`을 따른다 (`estc-card`·`estc-modeling`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`).
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
@@ -58,6 +59,7 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **biz-revenue-design** | 구독·수수료·광고·제휴·무료+유료 비교, 필요한 손님 수 계산 — 비교표·요금안 |
 | **biz-hypothesis-test** | 가장 위험한 가정 선정, 인터뷰 질문·작은 시험·통과 기준 — 검증 계획서 |
 | **estc-card** | 업무 한 건의 ESTC(Entity·State·Transition·Constraint) 설계 카드 — 새 카드 만들기 / 기존 설계 점검 / ESTC로 만들 대상 고르기(후보 비교·순위) 3모드. 상태별 허용·금지 행동, 상태×사건 표, 항상 지킬 규칙, 미정 목록. 문서만 만들고 승인·실행은 하지 않음 |
+| **estc-modeling** | 업무 하나를 **대상 → 상태 → 전이 → 제약** 순서로 정리해 ESTC 업무 카드 초안을 쓰는 절차. 항목마다 `[확인]/[추정]/[모름]`, 가드와 제약 구분, 열린 질문에만 사용자 결정 거리. 문서만 만들고 승인·실행은 하지 않음. 단독 설치 가능 |
 | **cloudtype-cli** | Cloudtype CLI(`ctype`) 설치·로그인·배포(`apply`)·로그·터미널 접속 사용법과 주의점(토큰은 list·deploy만, `list`의 환경변수 `****` 마스킹, 환경변수 변경·운영 배포는 건별 승인). 단독 설치 가능 |
 
 ### UX 스킬 파이프라인
@@ -208,6 +210,13 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 - **호출:** "ESTC 카드 만들어 줘" / "이 설계 점검해 줘" / "ESTC로 만들 만한 업무가 뭐야"
 - **입력→결과:** 업무 설명·코드·문서 → 모드에 따라 카드, 점검 결과, 또는 후보 순위표와 추천 (확인 질문 3개 이하)
 - **주의:** 문서만 만든다. 승인·실행·데이터·코드 변경은 하지 않는다. 담당자·기한·금액을 지어내지 않고 모르는 값은 `[모름 U번호]`로 표시하며, 카드는 사람이 승인하기 전까지 `초안`이다
+
+#### estc-modeling
+- **언제:** 업무 하나를 대상·상태·전이·제약으로 정리해 ESTC 업무 카드 초안을 처음부터 쓸 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@estc-modeling -y`
+- **호출:** "주문 취소 업무를 ESTC로 정리해 줘" / "가드와 제약 구분해서 전이표 만들어 줘"
+- **입력→결과:** 업무 설명·코드·문서 → 대상 → 상태 → 전이 → 제약 순서의 업무 카드 초안(맨 위 요약 다섯 줄, 열린 질문, 모름 표시)
+- **주의:** 문서만 만든다. 승인·실행·데이터 변경은 하지 않고 담당자·기한·금액을 지어내지 않는다. 카드는 사람이 확정하기 전까지 `초안`이다. 특정 책의 내용을 설명하는 질문은 범위 밖
 
 ### 배포
 
