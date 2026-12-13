@@ -1,5 +1,7 @@
 # UXD 판정 기준 (Verdict Rubric)
 
+> **정본.** `ux-scan`에 §1~§4 사본(`skills/ux-scan/references/verdict-rubric.md`)이 있어 판정·심각도·5H를 고칠 때 같은 PR에서 사본도 함께 맞춘다.
+
 ## 1. 최종 판정 4종
 
 | 판정 | 의미 | 다음 |
