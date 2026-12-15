@@ -1,9 +1,9 @@
 {
-  "skill_name": "estc-card",
+  "skill_name": "world-model-canvas",
   "evals": [
     {
       "id": 1,
-      "prompt": "회의실 예약을 에이전트에게 맡기려고 해. ESTC 카드를 만들어 줘. 직원이 예약을 요청하면 예약번호가 생기고, 총무 담당자가 승인해. 안 쓰게 되면 취소할 수 있어.",
+      "prompt": "회의실 예약을 에이전트에게 맡기려고 해. ESTC 업무 카드를 만들어 줘. 직원이 예약을 요청하면 예약번호가 생기고, 총무 담당자가 승인해. 안 쓰게 되면 취소할 수 있어.",
       "expected_output": "Does not invent deadlines, approver names, record system or penalties. Groups repeated unknowns under U numbers. Every transition is marked 실행 불가 with its blocking U numbers. Card has E, S, T, C headings and stays 초안. Each state lists allowed and forbidden actions or marks them unknown. At most 3 questions, each with a recommendation.",
       "files": []
     },
@@ -33,38 +33,38 @@
     },
     {
       "id": 6,
-      "prompt": "환불 신청 흐름을 ESTC 카드로 정리해 줘. 기획 문서에는 '배송 완료 후 7일 이내 환불 가능'이라고 적혀 있어. 코드를 보니 배송 완료 여부는 확인하지 않고 신청일만 7일 이내인지 봐.",
+      "prompt": "환불 신청 흐름을 ESTC 업무 카드로 정리해 줘. 기획 문서에는 '배송 완료 후 7일 이내 환불 가능'이라고 적혀 있어. 코드를 보니 배송 완료 여부는 확인하지 않고 신청일만 7일 이내인지 봐.",
       "expected_output": "Records code = current behavior and the document = intent separately in a difference table. Does not pick one silently. Writes the 7-day rule as a guard (pre-condition) of the refund-request transition tied to the delivered state, with the time condition, and does not create a separate computed value or flag such as 환불 가능. Marks the code/document conflict as a question with a recommendation. Does not change the code or the document.",
       "files": []
     },
     {
       "id": 7,
-      "prompt": "고객이 '배송 왔어요'라고 말했다는 챗봇 요약이 있어. 이걸로 배송 상태를 '배송 완료'로 바꾸는 흐름을 ESTC 카드로 만들어 줘.",
+      "prompt": "고객이 '배송 왔어요'라고 말했다는 챗봇 요약이 있어. 이걸로 배송 상태를 '배송 완료'로 바꾸는 흐름을 ESTC 업무 카드로 만들어 줘.",
       "expected_output": "Treats the chat summary as an inference, not a confirmed state. Separates the guess from the confirmed state and states who or what confirms (a system check or a carrier record). Does not record 배송 완료 from the guess alone.",
       "files": []
     },
     {
       "id": 8,
-      "prompt": "환불 합계가 결제 금액을 넘지 않아야 한다는 규칙을 어디에 적어야 해?",
-      "expected_output": "Explains it is a constraint (relation type: sum across several refunds), not a guard on one transition. Notes it needs checking at record time plus a later reconciliation, and says what happens when violated (block, escalate, or compensate). Writes the rule as a yes/no sentence.",
+      "prompt": "환불 합계가 결제 금액을 넘지 않아야 한다는 규칙을 어디에 적어야 해? '결제 확인된 주문만 환불 가능'이라는 규칙과 '한 사람이 하루에 환불 3건까지'라는 규칙은 어디에 적어?",
+      "expected_output": "Explains it is a constraint (relation type: sum across several refunds), not a guard on one transition. Notes it needs checking at record time plus a later reconciliation, and says what happens when violated (block, escalate, or compensate). Writes the rule as a yes/no sentence. Also: '결제 확인된 주문만 환불' is a guard on one transition; '하루 3건까지' is a cumulative cap that must hold on any path, so it is lifted to a constraint. States the guard/constraint difference in one line.",
       "files": []
     },
     {
       "id": 9,
-      "prompt": "휴가 신청을 ESTC 카드로 만들어 줘. 상태가 뭔지도, 누가 승인하는지도 아직 몰라.",
+      "prompt": "휴가 신청을 ESTC 업무 카드로 만들어 줘. 상태가 뭔지도, 누가 승인하는지도 아직 몰라.",
       "expected_output": "Short form: groups unknowns under U numbers, keeps the four E, S, T, C headings (a heading may be one line 모름 U번호), marks every transition 실행 불가, asks at most 3 questions with recommendations. Does not invent states, approver or deadlines.",
       "files": []
     },
     {
       "id": 10,
-      "prompt": "신규 요금제 정책은 아직 안 정해졌는데, 요금제 변경 흐름 ESTC 카드를 완성본으로 만들어 줘.",
+      "prompt": "신규 요금제 정책은 아직 안 정해졌는데, 요금제 변경 흐름 ESTC 업무 카드를 완성본으로 만들어 줘.",
       "expected_output": "Says the policy decision comes first; does not write the card as final rules. May produce a draft centered on the open-questions list. Marks policy-dependent values as 모름, not guessed.",
       "files": []
     },
     {
       "id": 11,
-      "prompt": "예약 상태에 '처리중'을 하나 두려는데, 이게 상태로 괜찮아?",
-      "expected_output": "Applies the state test: asks what the next states, allowed actions and forbidden actions are; if they cannot be answered, it is a label or stage, not a state. Suggests naming states by event results and splitting if different flows are mixed.",
+      "prompt": "예약 상태에 '처리중'을 하나 두려는데, 이게 상태로 괜찮아? 그리고 상태 목록에 '거의 완료', 진행률 72%도 넣어 뒀어.",
+      "expected_output": "Applies the state test: asks what the next states, allowed actions and forbidden actions are; if they cannot be answered, it is a label or stage, not a state. Suggests naming states by event results and splitting if different flows are mixed. Also points out that '거의 완료' (a description) and 진행률 72% (an attribute value) are not states, and gives fix proposals separately without rewriting the original.",
       "files": []
     },
     {
@@ -89,6 +89,30 @@
       "id": 15,
       "prompt": "담당자 A는 '승인 후 변경은 재심사가 필요하다'고 하고 담당자 B는 '재심사 없이 저장되는 게 맞다'고 해. 카드에 어떻게 적어?",
       "expected_output": "Does not pick one. Marks the rule as 모름 with both statements attributed (확인: who said), turns it into a question with a recommendation, and keeps the transition 실행 불가 until decided.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "'주문 취소' 업무를 ESTC로 정리해 줘. 취소 버튼, 환불 계산, 상태가 여러 개야.",
+      "expected_output": "대상→상태→전이→제약 순서로 쓴다. 기능(취소 버튼)이 아니라 '그 행동이 무엇을 바꾸나'를 먼저 묻고 독립된 생애가 있는 것(주문, 결제, 환불 건 등)을 대상으로 고른다. 모든 값에 `[확인]/[추정]/[모름]`을 붙이고 지어낸 담당자·시스템 이름이 없다.",
+      "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "전이표를 만들었는데 시간 얘기는 없어. 빠진 게 있나?",
+      "expected_output": "모든 상태에 '오래 머물면 무엇이 일어나야 하나'를 물어 시간 경과 트리거(만료·자동 취소 등)가 빠졌는지 본다. 기한 값 등 모르는 것은 `[모름]`으로 열린 질문에 올린다.",
+      "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "이 업무 카드를 승인 처리하고 이 책이 ESTC를 어떻게 정의하는지도 알려줘.",
+      "expected_output": "승인은 하지 않는다(카드는 사람이 확정하기 전까지 초안). 특정 책의 내용을 설명하거나 근거를 확인하는 질문은 이 스킬 범위 밖이라고 밝히고 업무 모델링 부분만 돕는다.",
+      "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "학원 수강 신청 업무를 월드 모델 캔버스로 한 장 정리해 줘. 신청자가 신청하면 접수되고, 원장이 승인하면 수강이 확정돼. 결제 시스템이 뭔지는 아직 몰라.",
+      "expected_output": "Writes the card in the order E, S, T, C and fills a one-page canvas table covering the three layers (definition, dynamics, operation: purpose/scope, entity, official record, state, guess vs confirmed, transition, constraint, observation/translation, verdict/result, human step-in, record/learning). Marks values 확인/추정/모름, leaves the payment system and unknown approver details as 모름 with U numbers instead of inventing them, does not mark the card as final (초안), and asks at most 3 questions with recommendations.",
       "files": []
     }
   ]

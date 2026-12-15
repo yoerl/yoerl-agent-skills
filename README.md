@@ -18,8 +18,7 @@ npx skills add yoerl/yoerl-agent-skills@ux-brief -y
 npx skills add yoerl/yoerl-agent-skills@ux-handoff -y
 npx skills add yoerl/yoerl-agent-skills@ux-report -y
 npx skills add yoerl/yoerl-agent-skills@ux-audit -y
-npx skills add yoerl/yoerl-agent-skills@estc-card -y
-npx skills add yoerl/yoerl-agent-skills@estc-modeling -y
+npx skills add yoerl/yoerl-agent-skills@world-model-canvas -y
 npx skills add yoerl/yoerl-agent-skills@cloudtype-cli -y
 npx skills add yoerl/yoerl-agent-skills@eval-harness -y
 npx skills add yoerl/yoerl-agent-skills@prompt-eval -y
@@ -32,7 +31,7 @@ npx skills add anthropics/skills --list
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). ESTC 스킬 이름은 `estc-{하는 일}`을 따른다 (`estc-card`·`estc-modeling`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`).
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). 업무 설계 스킬은 하는 일을 그대로 쓴다 (`world-model-canvas`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`).
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
@@ -59,8 +58,7 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **ux-brief** | 회의용 UX 근거 1페이지 — 쟁점, NNG 찬반, 권고 |
 | **ux-handoff** | 평가 결과를 화면개발·QA·기획 handoff 문구로 분해 |
 | **ux-report** | **UX 통합 리뷰서 (UXD)** — 5스킬 결과 + 판정 기준을 한 md에 통합 |
-| **estc-card** | 업무 한 건의 ESTC(Entity·State·Transition·Constraint) 설계 카드 — 새 카드 만들기 / 기존 설계 점검 / ESTC로 만들 대상 고르기(후보 비교·순위) 3모드. 상태별 허용·금지 행동, 상태×사건 표, 항상 지킬 규칙, 미정 목록. 문서만 만들고 승인·실행은 하지 않음 |
-| **estc-modeling** | 업무 하나를 **대상 → 상태 → 전이 → 제약** 순서로 정리해 ESTC 업무 카드 초안을 쓰는 절차. 항목마다 `[확인]/[추정]/[모름]`, 가드와 제약 구분, 열린 질문에만 사용자 결정 거리. 문서만 만들고 승인·실행은 하지 않음. 단독 설치 가능 |
+| **world-model-canvas** | 업무 한 건을 **월드 모델 캔버스(ESTC 업무 카드)**로 정리 — 대상 → 상태 → 전이 → 제약 순서에 목적·공식 기록·추정/확정·관측 번역·판정 결과·사람 개입·기록 칸을 붙인 세 층 열한 칸 한 장. 새 카드 / 기존 설계 점검 / 만들 대상 고르기 3모드. 항목마다 `[확인]/[추정]/[모름]`, 가드·제약 구분, 열린 질문만 사용자 결정. 문서만 만들고 승인·실행은 하지 않음. 단독 설치 가능. (`estc-card`·`estc-modeling`은 이 스킬로 통합됨) |
 | **eval-harness** | EleutherAI lm-evaluation-harness로 공개 벤치마크를 돌리는 안내 — 백엔드 설치, 과제 고르기, 로컬·API 모델 실행, 샘플 저장, 결과 읽기와 과대 해석 주의. 단독 설치 가능 |
 | **prompt-eval** | promptfoo로 프롬프트·모델 출력을 점검하는 안내 — 설정 파일, A/B 비교, JSON 검증, LLM 판정자 주의, CI 품질 기준. 단독 설치 가능 |
 | **skill-eval** | 스킬 평가 설계·실행 절차 — evals.json, 깨끗한 서브에이전트·정답 미공개·별도 채점, 통과/실패/미확인, 원인 분리·재실행, 트리거 평가. 단독 설치 가능 |
@@ -177,19 +175,13 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 
 ### 업무 설계
 
-#### estc-card
-- **언제:** 업무 한 건의 상태·변화·규칙을 ESTC 카드로 정리하거나, 기존 설계를 점검하거나, ESTC로 만들 대상을 고를 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@estc-card -y`
-- **호출:** "ESTC 카드 만들어 줘" / "이 설계 점검해 줘" / "ESTC로 만들 만한 업무가 뭐야"
-- **입력→결과:** 업무 설명·코드·문서 → 모드에 따라 카드, 점검 결과, 또는 후보 순위표와 추천 (확인 질문 3개 이하)
-- **주의:** 문서만 만든다. 승인·실행·데이터·코드 변경은 하지 않는다. 담당자·기한·금액을 지어내지 않고 모르는 값은 `[모름 U번호]`로 표시하며, 카드는 사람이 승인하기 전까지 `초안`이다
-
-#### estc-modeling
-- **언제:** 업무 하나를 대상·상태·전이·제약으로 정리해 ESTC 업무 카드 초안을 처음부터 쓸 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@estc-modeling -y`
-- **호출:** "주문 취소 업무를 ESTC로 정리해 줘" / "가드와 제약 구분해서 전이표 만들어 줘"
-- **입력→결과:** 업무 설명·코드·문서 → 대상 → 상태 → 전이 → 제약 순서의 업무 카드 초안(맨 위 요약 다섯 줄, 열린 질문, 모름 표시)
-- **주의:** 문서만 만든다. 승인·실행·데이터 변경은 하지 않고 담당자·기한·금액을 지어내지 않는다. 카드는 사람이 확정하기 전까지 `초안`이다. 특정 책의 내용을 설명하는 질문은 범위 밖
+#### world-model-canvas
+- **언제:** 업무 한 건의 상태·변화·규칙을 한 장(ESTC 업무 카드)으로 정리하거나, 기존 설계를 점검하거나, 만들 만한 업무를 고를 때
+- **설치:** `npx skills add yoerl/yoerl-agent-skills@world-model-canvas -y`
+- **호출:** "주문 취소 업무를 ESTC 업무 카드로 정리해 줘" / "이 설계 점검해 줘" / "ESTC로 만들 만한 업무가 뭐야" / "가드와 제약 구분해서 전이표 만들어 줘"
+- **입력→결과:** 업무 설명·코드·문서 → 모드에 따라 카드(맨 위 요약 다섯 줄·캔버스 한 장 표·열린 질문), 점검 결과, 또는 후보 순위표와 추천 (확인 질문 3개 이하)
+- **주의:** 문서만 만든다. 승인·실행·데이터·코드 변경은 하지 않는다. 담당자·기한·금액을 지어내지 않고 모르는 값은 `[모름 U번호]`로 표시하며, 카드는 사람이 확정하기 전까지 `초안`이다. 특정 책의 내용을 설명하는 질문은 범위 밖
+- **이름이 바뀐 것:** `estc-card`·`estc-modeling`은 이 스킬로 통합됨. 이전 이름을 설치했다면 이 스킬을 새로 설치한다(이미 설치한 사본은 그대로 남는다)
 
 ### 평가
 
