@@ -222,14 +222,6 @@ sequenceDiagram
 - `src/pages/books/detail` 1–120줄 (가상)
 - `src/api/loans` 30–95줄 (가상)
 
-## 이번 범위에서 뺀 것
-
-| 항목 | 이유 |
-|------|------|
-| 도서 검색·필터 | 앞 시나리오 `LIBRARY_SEARCH` |
-| 반납·연체 | 이어지는 시나리오 `LIBRARY_RETURN` |
-| 재고 0·한도 초과·비로그인 | 같은 시나리오의 다른 TC로 분리 예정 (이번 예시 범위 밖) |
-
 ## 기존 문서와의 관계
 
 `docs/test-case/`에 `TC-LOAN-*` ID가 없음을 grep으로 확인했다.
