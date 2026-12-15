@@ -74,6 +74,8 @@ description: >-
 
 [test-scenario](../test-scenario/SKILL.md)(트리·케이스 표)·[test-case](../test-case/SKILL.md)(10개 항목)·[test-scenario-full](../test-scenario-full/SKILL.md) 스킬이 설치돼 있으면 그 양식을 쓴다. 없으면 [references/minimal-template.md](references/minimal-template.md)(케이스 요약 표 + 케이스 블록). TS 1개 = 파일 1개, 하위 TS 금지. 어느 양식을 쓰든 세 칸은 「세 칸 쓰기」를 따른다.
 
+어느 양식을 쓰든 문서 맨 위 요약 근처에 「테스트 난이도 판단 기준」 칸(요약 + 정본 링크)을 둔다. test-case는 케이스 파일마다가 아니라 인덱스 문서에 한 번 둔다.
+
 ## 하지 않는 것
 
 - 테스트 실행, 판정 기록, 결함 확정, 제품 코드·설정 변경(실행·판정은 `test-run` 스킬의 일)
