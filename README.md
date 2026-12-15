@@ -28,6 +28,8 @@ npx skills add anthropics/skills --list
 npx skills add anthropics/skills@webapp-testing
 # 외부 스킬(다른 저장소, 목록만 보기 — 설치는 스킬을 골라서)
 npx skills add obsidianmd/obsidian-skills --list
+# 외부 스킬(다른 저장소, 한글 AI 문체 윤문 — 설치 전 내용 확인, 목록만 보기)
+npx skills add epoko77-ai/im-not-ai --list
 ```
 
 ## 이름 규칙
@@ -221,6 +223,15 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 - **`npx skills`로 보기:** `npx skills add obsidianmd/obsidian-skills --list`가 스킬 목록을 보여 주는 것까지 확인했다(설치는 실행하지 않았다).
 - **스킬(`plugins/obsidian/skills/`에 실제로 있는 것):** `obsidian-markdown`, `obsidian-bases`, `json-canvas`, `obsidian-cli`, `obsidian-headless`, `defuddle`, `knap`
 - **우리 스킬과의 관계:** 이 저장소에는 Obsidian을 다루는 스킬이 없어 겹치지 않는다. 해당 스킬을 쓰기 전에 SKILL.md 내용을 직접 확인한다.
+
+#### epoko77-ai/im-not-ai (humanize-korean)
+- **저장소:** [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) · MIT 라이선스(저장소 표기)
+- **한 줄:** AI가 쓴 한글을 사람 글처럼 윤문하는 에이전트 스킬(Claude Code·Codex CLI·Gemini CLI·GitHub Copilot CLI 지원, 저장소 설명 기준). README 제목은 'Humanize KR — 한글 AI 티 제거기', 스킬 이름은 `humanize-korean`이다.
+- **설치(해당 [README](https://github.com/epoko77-ai/im-not-ai#설치-install) 기준, 확인일 2026-12-16):** Claude Code는 `/plugin marketplace add epoko77-ai/im-not-ai` 다음 `/plugin install humanize-korean@im-not-ai`. GitHub Copilot CLI·Gemini CLI·클론 후 `./install.sh`·웹앱 ZIP 등 다른 방법은 해당 README를 본다.
+- **`npx skills`로 보기:** `npx skills add epoko77-ai/im-not-ai --list`가 스킬 4개(`humanize`, `humanize-korean`, `humanize-redo`, `humanize-scan`)의 목록을 보여 주는 것까지 확인했다(설치는 실행하지 않았다).
+- **구성(저장소 루트에 실제로 있는 것):** `skills/`(위 4개), `agents/`(`humanize-diagnostician`, `humanize-finalizer`, `humanize-monolith`, `korean-ai-tell-taxonomist`), `commands/`, 선택 부속 스킬 `extras/skills/commit-ko`
+- **주의:** 저장소에 `install.sh`·`update.sh`·`uninstall.sh`, `scripts/`, `.githooks/` 같은 셸 스크립트·실행 파일이 있다. **설치한 뒤 실행하기 전에 스크립트와 SKILL.md 내용을 직접 확인한다.**
+- **우리 스킬과의 관계:** 이 저장소에는 한국어 AI 문체를 윤문하는 스킬이 없어 겹치지 않는다.
 
 ## harness_culwonder와의 관계
 
