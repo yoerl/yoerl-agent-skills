@@ -27,6 +27,8 @@ npx skills add yoerl/yoerl-agent-skills@skill-eval -y
 npx add-skill Astro-Han/karpathy-llm-wiki
 # 외부 스킬(공식 공개 저장소, 목록만 보기 — 설치는 스킬을 골라서)
 npx skills add anthropics/skills --list
+# 외부 스킬(다른 저장소, 목록만 보기 — 설치는 스킬을 골라서)
+npx skills add obsidianmd/obsidian-skills --list
 ```
 
 ## 이름 규칙
@@ -233,6 +235,14 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 - **`npx skills`로 보기:** `npx skills add anthropics/skills --list`가 스킬 목록을 보여 주는 것까지 확인했다. 해당 README에 `npx skills add anthropics/skills@<스킬명>` 형식은 적혀 있지 않아 **[확인 필요]**(우리 저장소와 같은 CLI 형식이지만 그 저장소로 설치까지는 실행하지 않았다).
 - **대표 스킬(폴더에 실제로 있는 것):** `skill-creator`(스킬 만들기·평가), `mcp-builder`(MCP 서버 만들기), `webapp-testing`(웹 앱 테스트), `frontend-design`(프런트엔드 화면 설계), `docx`·`pdf`·`pptx`·`xlsx`(문서 다루기)
 - **우리 `skill-eval`과의 관계:** `skill-eval`은 이 저장소의 스킬 구조와 평가 흐름 개념을 참고해 직접 쓴 절차다(원문·스크립트 복사 없음). 해당 저장소의 스킬을 쓰기 전에 `skill-eval`로 직접 평가해 볼 수 있다.
+
+#### obsidianmd/obsidian-skills
+- **저장소:** [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) · MIT 라이선스(저장소 표기)
+- **한 줄:** 에이전트가 Obsidian과 Markdown·Bases·JSON Canvas 같은 열린 형식을 다루도록 가르치는 스킬 모음(저장소 설명 기준)
+- **설치(해당 README 기준, 확인일 2026-12-15):** Claude Code 터미널에서 `claude plugin marketplace add obsidianmd/obsidian-skills` 다음 `claude plugin install obsidian@obsidian-skills`, 세션 안에서는 `/plugin marketplace add obsidianmd/obsidian-skills` 다음 `/plugin install obsidian@obsidian-skills`. Codex·Antigravity 등 다른 도구의 설치법은 해당 README를 본다.
+- **`npx skills`로 보기:** `npx skills add obsidianmd/obsidian-skills --list`가 스킬 목록을 보여 주는 것까지 확인했다(설치는 실행하지 않았다).
+- **스킬(`plugins/obsidian/skills/`에 실제로 있는 것):** `obsidian-markdown`, `obsidian-bases`, `json-canvas`, `obsidian-cli`, `obsidian-headless`, `defuddle`, `knap`
+- **우리 스킬과의 관계:** 이 저장소에는 Obsidian을 다루는 스킬이 없어 겹치지 않는다. 해당 스킬을 쓰기 전에 SKILL.md 내용을 직접 확인한다.
 
 ## harness_culwonder와의 관계
 
