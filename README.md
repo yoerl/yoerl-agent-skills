@@ -30,6 +30,8 @@ npx skills add yoerl/yoerl-agent-skills@skill-eval -y
 npx skills add yoerl/yoerl-agent-skills@llm-wiki -y
 # 외부 스킬(다른 저장소, 설치 후 실행 전 내용 확인 — 아래 '외부 스킬' 절 참고)
 npx add-skill Astro-Han/karpathy-llm-wiki
+# 외부 스킬(공식 공개 저장소, 목록만 보기 — 설치는 스킬을 골라서)
+npx skills add anthropics/skills --list
 ```
 
 ## 이름 규칙
@@ -280,6 +282,14 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 - **우리 `llm-wiki`와의 차이(해당 저장소 README·SKILL.md 기준):** `llm-wiki`는 스크립트 없이 문서만 있는 안내 스킬이다. 이쪽은 `scripts/check_evidence.py`(위키의 숫자·날짜·인용이 원본에 그대로 있는지 확인하는 실행 파일)와 `references/` 양식 파일을 함께 가진다. **설치한 뒤 실행하기 전에 스크립트와 SKILL.md 내용을 직접 확인한다.**
 - **고르는 기준:** 실행 파일 없이 규칙만 따르게 하려면 `llm-wiki`, 숫자·날짜·인용의 원본 일치를 스크립트로 자동 점검하려면 이쪽을 쓴다.
 - **[확인 필요]** 이 저장소의 스크립트를 실제로 실행해 보지는 않았다. 설치 명령과 동작은 해당 저장소 안내가 우선이다.
+
+#### anthropics/skills
+- **저장소:** [anthropics/skills](https://github.com/anthropics/skills) — 공식 공개 Agent Skills 저장소
+- **라이선스:** 해당 README는 "많은 스킬이 Apache 2.0"이라 밝히고, 문서 스킬(`docx`·`pdf`·`pptx`·`xlsx`)도 같은 표기다. 다만 저장소 루트에 LICENSE 파일이 없다(GitHub 라이선스 정보 없음). **쓰려는 스킬 폴더마다 라이선스를 직접 확인한다.**
+- **설치(해당 README 기준, 확인일 2026-12-15):** Claude Code에서 `/plugin marketplace add anthropics/skills` 다음 `/plugin install document-skills@anthropic-agent-skills` 또는 `/plugin install example-skills@anthropic-agent-skills`
+- **`npx skills`로 보기:** `npx skills add anthropics/skills --list`가 스킬 목록을 보여 주는 것까지 확인했다. 해당 README에 `npx skills add anthropics/skills@<스킬명>` 형식은 적혀 있지 않아 **[확인 필요]**(우리 저장소와 같은 CLI 형식이지만 그 저장소로 설치까지는 실행하지 않았다).
+- **대표 스킬(폴더에 실제로 있는 것):** `skill-creator`(스킬 만들기·평가), `mcp-builder`(MCP 서버 만들기), `webapp-testing`(웹 앱 테스트), `frontend-design`(프런트엔드 화면 설계), `docx`·`pdf`·`pptx`·`xlsx`(문서 다루기)
+- **우리 `skill-eval`과의 관계:** `skill-eval`은 이 저장소의 스킬 구조와 평가 흐름 개념을 참고해 직접 쓴 절차다(원문·스크립트 복사 없음). 해당 저장소의 스킬을 쓰기 전에 `skill-eval`로 직접 평가해 볼 수 있다.
 
 ## harness_culwonder와의 관계
 
