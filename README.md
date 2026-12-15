@@ -267,6 +267,18 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 - **입력→결과:** 대상 프로젝트·배포환경과 배포 설정 → 확인된 대상, 승인 요청, 적용 여부(`applied`·`deploying`) 보고
 - **주의:** 토큰 로그인은 list·deploy만 되고 logs·terminal은 거부된다. `ctype list`는 환경변수 값을 `****`로 가리므로 조회 결과를 그대로 apply하지 않는다. 환경변수 변경·운영 배포·터미널 접속은 건별 승인, 비밀값은 출력·기록하지 않는다
 
+## 외부 스킬 (함께 쓰면 좋은 것)
+
+이 저장소에 포함하지 않은 다른 사람의 공개 스킬이다. 코드·문장을 복사하지 않고 안내만 한다.
+
+#### karpathy-llm-wiki
+- **저장소:** [Astro-Han/karpathy-llm-wiki](https://github.com/Astro-Han/karpathy-llm-wiki) · MIT 라이선스(저장소 표기)
+- **한 줄:** 원본(`raw/`)을 위키 페이지(`wiki/`)로 컴파일하고, 인용과 함께 답하고, 위키를 점검하는 LLM 위키 스킬
+- **설치:** `npx add-skill Astro-Han/karpathy-llm-wiki` (해당 저장소 README의 설치 안내 기준, 확인일 2026-12-15)
+- **우리 `llm-wiki`와의 차이(해당 저장소 README·SKILL.md 기준):** `llm-wiki`는 스크립트 없이 문서만 있는 안내 스킬이다. 이쪽은 `scripts/check_evidence.py`(위키의 숫자·날짜·인용이 원본에 그대로 있는지 확인하는 실행 파일)와 `references/` 양식 파일을 함께 가진다. **설치한 뒤 실행하기 전에 스크립트와 SKILL.md 내용을 직접 확인한다.**
+- **고르는 기준:** 실행 파일 없이 규칙만 따르게 하려면 `llm-wiki`, 숫자·날짜·인용의 원본 일치를 스크립트로 자동 점검하려면 이쪽을 쓴다.
+- **[확인 필요]** 이 저장소의 스크립트를 실제로 실행해 보지는 않았다. 설치 명령과 동작은 해당 저장소 안내가 우선이다.
+
 ## harness_culwonder와의 관계
 
 동일 워크플로가 [harness_culwonder](https://github.com/CulWonder/harness_culwonder)에 **CulWonder 전용으로 래핑**되어 있다:
