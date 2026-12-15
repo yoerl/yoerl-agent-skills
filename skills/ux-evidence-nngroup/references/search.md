@@ -1,7 +1,5 @@
 # NNG Search
 
-> **정본.** `ux-brief`에 사본(`skills/ux-brief/references/nngroup-search.md`)이 있어 고칠 때 같은 PR에서 사본도 함께 맞춘다.
-
 ## 방법 (우선순위)
 
 1. `WebSearch` — `site:nngroup.com <영문 키워드>` (기본)
