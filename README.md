@@ -27,7 +27,6 @@ npx skills add yoerl/yoerl-agent-skills@cloudtype-cli -y
 npx skills add yoerl/yoerl-agent-skills@eval-harness -y
 npx skills add yoerl/yoerl-agent-skills@prompt-eval -y
 npx skills add yoerl/yoerl-agent-skills@skill-eval -y
-npx skills add yoerl/yoerl-agent-skills@llm-wiki -y
 # 외부 스킬(다른 저장소, 설치 후 실행 전 내용 확인 — 아래 '외부 스킬' 절 참고)
 npx add-skill Astro-Han/karpathy-llm-wiki
 # 외부 스킬(공식 공개 저장소, 목록만 보기 — 설치는 스킬을 골라서)
@@ -36,7 +35,7 @@ npx skills add anthropics/skills --list
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). ESTC 스킬 이름은 `estc-{하는 일}`을 따른다 (`estc-card`·`estc-modeling`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`). 지식 정리 스킬은 하는 일을 그대로 쓴다 (`llm-wiki`).
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). ESTC 스킬 이름은 `estc-{하는 일}`을 따른다 (`estc-card`·`estc-modeling`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`).
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
@@ -71,7 +70,6 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **eval-harness** | EleutherAI lm-evaluation-harness로 공개 벤치마크를 돌리는 안내 — 백엔드 설치, 과제 고르기, 로컬·API 모델 실행, 샘플 저장, 결과 읽기와 과대 해석 주의. 단독 설치 가능 |
 | **prompt-eval** | promptfoo로 프롬프트·모델 출력을 점검하는 안내 — 설정 파일, A/B 비교, JSON 검증, LLM 판정자 주의, CI 품질 기준. 단독 설치 가능 |
 | **skill-eval** | 스킬 평가 설계·실행 절차 — evals.json, 깨끗한 서브에이전트·정답 미공개·별도 채점, 통과/실패/미확인, 원인 분리·재실행, 트리거 평가. 단독 설치 가능 |
-| **llm-wiki** | 에이전트가 쌓고 갱신하는 위키 — 원본(읽기만)·위키 페이지·index·log·스키마 구조, ingest·query·lint 3흐름, 근거와 `[확인]/[추정]/[모름]` 표시, 비밀값·개인정보 금지. 단독 설치 가능 |
 | **cloudtype-cli** | Cloudtype CLI(`ctype`) 설치·로그인·배포(`apply`)·로그·터미널 접속 사용법과 주의점(토큰은 list·deploy만, `list`의 환경변수 `****` 마스킹, 환경변수 변경·운영 배포는 건별 승인). 단독 설치 가능 |
 
 ### UX 스킬 파이프라인
@@ -253,15 +251,6 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 - **입력→결과:** 스킬 폴더 → 문제 설계, 실행·채점 절차, 실패 원인 분리와 재실행, 트리거 평가, 기록 양식
 - **주의:** 서브에이전트에게 정답을 보이지 않고 채점은 별도로 한다. 외부 평가 도구의 문장·스크립트를 그대로 옮기지 않는다
 
-### 지식 정리
-
-#### llm-wiki
-- **언제:** 자료가 계속 늘 때 에이전트가 위키로 쌓아 두고 질문·점검까지 하게 하고 싶을 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@llm-wiki -y`
-- **호출:** "위키 만들어 줘" / "이 문서 위키에 추가해 줘" / "위키 점검해 줘"
-- **입력→결과:** 폴더·주제·원본 위치 → `raw/`·`wiki/`(index·log)·스키마 파일, 자료별 요약 페이지와 갱신 목록
-- **주의:** 원본은 읽기만 하고 삭제·병합은 승인 뒤. 비밀값·개인정보는 위키에 쓰지 않는다. 모순은 덮어쓰지 않고 양쪽을 표시
-
 ### 배포
 
 #### cloudtype-cli
@@ -279,8 +268,7 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 - **저장소:** [Astro-Han/karpathy-llm-wiki](https://github.com/Astro-Han/karpathy-llm-wiki) · MIT 라이선스(저장소 표기)
 - **한 줄:** 원본(`raw/`)을 위키 페이지(`wiki/`)로 컴파일하고, 인용과 함께 답하고, 위키를 점검하는 LLM 위키 스킬
 - **설치:** `npx add-skill Astro-Han/karpathy-llm-wiki` (해당 저장소 README의 설치 안내 기준, 확인일 2026-12-15)
-- **우리 `llm-wiki`와의 차이(해당 저장소 README·SKILL.md 기준):** `llm-wiki`는 스크립트 없이 문서만 있는 안내 스킬이다. 이쪽은 `scripts/check_evidence.py`(위키의 숫자·날짜·인용이 원본에 그대로 있는지 확인하는 실행 파일)와 `references/` 양식 파일을 함께 가진다. **설치한 뒤 실행하기 전에 스크립트와 SKILL.md 내용을 직접 확인한다.**
-- **고르는 기준:** 실행 파일 없이 규칙만 따르게 하려면 `llm-wiki`, 숫자·날짜·인용의 원본 일치를 스크립트로 자동 점검하려면 이쪽을 쓴다.
+- **특징(해당 저장소 README·SKILL.md 기준):** `scripts/check_evidence.py`(위키의 숫자·날짜·인용이 원본에 그대로 있는지 확인하는 실행 파일)와 `references/` 양식 파일을 함께 가진다. **설치한 뒤 실행하기 전에 스크립트와 SKILL.md 내용을 직접 확인한다.**
 - **[확인 필요]** 이 저장소의 스크립트를 실제로 실행해 보지는 않았다. 설치 명령과 동작은 해당 저장소 안내가 우선이다.
 
 #### anthropics/skills
@@ -313,6 +301,5 @@ MIT License — see [LICENSE](LICENSE).
 - `test-scenario` · `test-case`: harness_culwonder `skills/culwonder/references/` 시나리오·TC 워크플로에서 일반화
 - `eval-harness`: [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)(MIT) 공개 문서를 근거로 직접 쓴 안내
 - `prompt-eval`: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)(MIT) 공개 문서를 근거로 직접 쓴 안내
-- `llm-wiki`: Karpathy의 공개 아이디어 문서 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)의 개념(원본·위키·스키마, ingest·query·lint)을 참고해 직접 쓴 절차(라이선스 표기 없어 원문 복사 없음)
 - `skill-eval`: [anthropics/skills](https://github.com/anthropics/skills)의 스킬 구조·평가 흐름 개념을 참고해 직접 쓴 절차(원문·스크립트 복사 없음)
 - `semantic-html`: harness_culwonder `skills/semantic-html/` (SKILL.md, references/*, evals)에서 복사 (MIT)
