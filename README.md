@@ -1,6 +1,6 @@
 # yoerl-agent-skills
 
-회사·CulWonder 하네스와 **독립**인 에이전트 스킬 모음. 테스트 시나리오·상세 TC·시나리오 풀 문서·시맨틱 HTML·UX 리뷰·사업기획 워크플로를 [Cursor Skills](https://cursor.com/docs/agent/skills) 형식으로 제공한다.
+회사·CulWonder 하네스와 **독립**인 에이전트 스킬 모음. 테스트 시나리오·상세 TC·시나리오 풀 문서·시맨틱 HTML·UX 리뷰 워크플로를 [Cursor Skills](https://cursor.com/docs/agent/skills) 형식으로 제공한다.
 
 ## 설치
 
@@ -18,9 +18,6 @@ npx skills add yoerl/yoerl-agent-skills@ux-brief -y
 npx skills add yoerl/yoerl-agent-skills@ux-handoff -y
 npx skills add yoerl/yoerl-agent-skills@ux-report -y
 npx skills add yoerl/yoerl-agent-skills@ux-audit -y
-npx skills add yoerl/yoerl-agent-skills@biz-model-check -y
-npx skills add yoerl/yoerl-agent-skills@biz-revenue-design -y
-npx skills add yoerl/yoerl-agent-skills@biz-hypothesis-test -y
 npx skills add yoerl/yoerl-agent-skills@estc-card -y
 npx skills add yoerl/yoerl-agent-skills@estc-modeling -y
 npx skills add yoerl/yoerl-agent-skills@cloudtype-cli -y
@@ -35,7 +32,7 @@ npx skills add anthropics/skills --list
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 사업기획 스킬 이름은 `biz-{하는 일}`을 따른다. 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). ESTC 스킬 이름은 `estc-{하는 일}`을 따른다 (`estc-card`·`estc-modeling`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`).
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). ESTC 스킬 이름은 `estc-{하는 일}`을 따른다 (`estc-card`·`estc-modeling`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`).
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
@@ -62,9 +59,6 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **ux-brief** | 회의용 UX 근거 1페이지 — 쟁점, NNG 찬반, 권고 |
 | **ux-handoff** | 평가 결과를 화면개발·QA·기획 handoff 문구로 분해 |
 | **ux-report** | **UX 통합 리뷰서 (UXD)** — 5스킬 결과 + 판정 기준을 한 md에 통합 |
-| **biz-model-check** | 비즈니스 모델 4칸(핵심제공가치·수익공식·핵심자원·핵심프로세스) 진단 — 1쪽 진단표 |
-| **biz-revenue-design** | 구독·수수료·광고·제휴·무료+유료 비교, 필요한 손님 수 계산 — 비교표·요금안 |
-| **biz-hypothesis-test** | 가장 위험한 가정 선정, 인터뷰 질문·작은 시험·통과 기준 — 검증 계획서 |
 | **estc-card** | 업무 한 건의 ESTC(Entity·State·Transition·Constraint) 설계 카드 — 새 카드 만들기 / 기존 설계 점검 / ESTC로 만들 대상 고르기(후보 비교·순위) 3모드. 상태별 허용·금지 행동, 상태×사건 표, 항상 지킬 규칙, 미정 목록. 문서만 만들고 승인·실행은 하지 않음 |
 | **estc-modeling** | 업무 하나를 **대상 → 상태 → 전이 → 제약** 순서로 정리해 ESTC 업무 카드 초안을 쓰는 절차. 항목마다 `[확인]/[추정]/[모름]`, 가드와 제약 구분, 열린 질문에만 사용자 결정 거리. 문서만 만들고 승인·실행은 하지 않음. 단독 설치 가능 |
 | **eval-harness** | EleutherAI lm-evaluation-harness로 공개 벤치마크를 돌리는 안내 — 백엔드 설치, 과제 고르기, 로컬·API 모델 실행, 샘플 저장, 결과 읽기와 과대 해석 주의. 단독 설치 가능 |
@@ -84,14 +78,6 @@ ux-evidence-nngroup (어디서든 근거 검색)
 **UXD** = UX Review Dossier (UX 통합 리뷰서). 판정: `ux-report/references/verdict-rubric.md`
 
 NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참고한다(선택).
-
-### 사업기획 스킬 파이프라인
-
-```
-biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothesis-test (검증)
-```
-
-각 스킬은 단독 설치해도 동작한다. 호출 예: "우리 사업 4칸 진단해줘", "수익모델 비교해줘", "가설 검증 계획 짜줘".
 
 ## 각 스킬별 사용법
 
@@ -188,29 +174,6 @@ biz-model-check (진단) → biz-revenue-design (수익 설계) → biz-hypothes
 - **호출:** "이 화면 UX 통합 리뷰서 써줘"
 - **입력→결과:** Product / Task / Device / User Group → `docs/ux/dossiers/{task-slug}-{YYYY-MM-DD}.md` 형태의 통합 문서와 판정
 - **주의:** 양식과 판정 기준은 `references/`(`template.md`, `verdict-rubric.md`)를 따른다. 정보가 없으면 Task 하나만 물어본다
-
-### 사업기획
-
-#### biz-model-check
-- **언제:** 사업 구조의 빈칸·약점·어긋남을 찾을 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@biz-model-check -y`
-- **호출:** "우리 사업 4칸 진단해줘"
-- **입력→결과:** 사업 설명 (최소 "누구에게 무엇을 주는가" 한 문장) → 4칸 진단표, 칸 사이 불일치, 먼저 손댈 3가지
-- **주의:** 모르는 것을 채우지 않는다. 항목마다 `확인`·`주장`·`빈칸`을 표시하고 시장 수치는 출처가 있을 때만 쓴다
-
-#### biz-revenue-design
-- **언제:** 수익모델을 비교하고 필요한 손님 수를 계산할 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@biz-revenue-design -y`
-- **호출:** "구독이 나아 수수료가 나아? 손님 몇 명이면 돼?"
-- **입력→결과:** 손님 집단·제공물·월 고정비·목표 월이익·알고 있는 수치 → 비교표, 낮음·기본·높음 손님 수, 요금안 초안
-- **주의:** 모르는 수치는 `가정`으로 표시한다. 요금안은 초안이며 공개·적용은 사용자가 결정한다
-
-#### biz-hypothesis-test
-- **언제:** 가장 위험한 가정부터 작게 검증하고 싶을 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@biz-hypothesis-test -y`
-- **호출:** "가설 검증 계획 짜줘"
-- **입력→결과:** 사업 설명 또는 가정 목록, 가능한 기간·돈·접촉 대상 → 검증 계획서 (반증 가능한 가설, 인터뷰 질문, 작은 시험, 통과 기준)
-- **주의:** 결과 칸은 비워 둔다. 결과를 본 뒤 통과 기준을 낮추지 않고, 연락·광고·결제 수취는 사용자 승인 후에 한다
 
 ### 업무 설계
 
