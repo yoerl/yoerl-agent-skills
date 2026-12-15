@@ -13,9 +13,6 @@ npx skills add yoerl/yoerl-agent-skills@test-design -y
 npx skills add yoerl/yoerl-agent-skills@test-run -y
 npx skills add yoerl/yoerl-agent-skills@semantic-html -y
 npx skills add yoerl/yoerl-agent-skills@ux-evidence-nngroup -y
-npx skills add yoerl/yoerl-agent-skills@ux-scan -y
-npx skills add yoerl/yoerl-agent-skills@ux-brief -y
-npx skills add yoerl/yoerl-agent-skills@ux-handoff -y
 npx skills add yoerl/yoerl-agent-skills@ux-report -y
 npx skills add yoerl/yoerl-agent-skills@ux-audit -y
 npx skills add yoerl/yoerl-agent-skills@world-model-canvas -y
@@ -37,11 +34,11 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
-| `quick-scan` | `ux-scan` |
+| `quick-scan`, `ux-scan` | `ux-audit` (빠른 게이트) |
 | `heuristic-checklist-nngroup` | `ux-audit` |
 | `nngroup` | `ux-evidence-nngroup` |
-| `evidence-brief` | `ux-brief` |
-| `handoff-pack` | `ux-handoff` |
+| `evidence-brief`, `ux-brief` | `ux-evidence-nngroup` (회의용 브리프) |
+| `handoff-pack`, `ux-handoff` | `ux-report` (역할별 전달) |
 | `ux-review-dossier` | `ux-report` |
 
 ## 스킬 목록
@@ -54,12 +51,9 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 | **test-design** | 기획 시나리오 확정 뒤 **TS·TC를 문서로 설계.** 생성 범위 먼저 묻기(목표 기본), 케이스마다 `테스트 케이스 생성 기준`·`테스트 난이도`, 확정 전 실행 담당 확인, 확정 조건. 실행·판정은 하지 않음. 단독 설치 가능 |
 | **test-run** | 확정된 TC를 **실행하고 케이스별 판정을 기록.** 시작 전 한 장(폭 예외·한 브라우저 두 계정·외부 응답 대체·시작 조건), 난이도별 `테스트 실행 범위` 질문, 판정 7종·약한 쪽 우선 규칙. 집계·목표 달성은 다루지 않음. 단독 설치 가능 |
 | **semantic-html** | WHATWG HTML 카탈로그 + tiered 절차 (A/B/C 참조)로 시맨틱 마크업·리팩터링 |
-| **ux-audit** | NN/G 10휴리스틱 정본 + **44항** 체크리스트 — 전문가 휴리스틱 점검 |
-| **ux-evidence-nngroup** | nngroup.com `site:` 검색 + 아티클 fetch·요약·맥락 검증 |
-| **ux-scan** | PR·작은 변경용 5휴리스틱 얕은 스캔 — 통과/보류/풀평가 (에이전트 시간 강제 없음) |
-| **ux-brief** | 회의용 UX 근거 1페이지 — 쟁점, NNG 찬반, 권고 |
-| **ux-handoff** | 평가 결과를 화면개발·QA·기획 handoff 문구로 분해 |
-| **ux-report** | **UX 통합 리뷰서 (UXD)** — 5스킬 결과 + 판정 기준을 한 md에 통합 |
+| **ux-audit** | NN/G 10휴리스틱 UI 점검, 모드 2개 — **빠른 게이트**: PR·작은 변경용 5휴리스틱 얕은 스캔, 통과/보류/풀평가 (에이전트 시간 강제 없음) / **전체 평가**: NN/G 10휴리스틱 정본 + **44항** 체크리스트 — 전문가 휴리스틱 점검. 게이트가 보류·풀평가면 전체 평가로 이어간다. (`ux-scan`은 이 스킬의 빠른 게이트로 통합됨) |
+| **ux-evidence-nngroup** | NNG 근거, 모드 2개 — **근거 요약**: nngroup.com `site:` 검색 + 아티클 fetch·요약·맥락 검증 / **회의용 1페이지 브리프**: 쟁점, NNG 찬반, 권고 — 쟁점·옵션 비교·설득 요청일 때. (`ux-brief`는 이 스킬의 브리프 모드로 통합됨) |
+| **ux-report** | 모드 2개 — **UX 통합 리뷰서 (UXD)**: 근거·빠른 게이트·전체 평가·결정·전달 결과 + 판정 기준을 한 md에 통합 / **역할별 전달만**: 평가 결과를 화면개발·QA·기획 handoff 문구로 분해("팀에 넘겨줘"면 리뷰서 없이). (`ux-handoff`는 이 스킬의 전달 모드로 통합됨) |
 | **world-model-canvas** | 업무 한 건을 **월드 모델 캔버스(ESTC 업무 카드)**로 정리 — 대상 → 상태 → 전이 → 제약 순서에 목적·공식 기록·추정/확정·관측 번역·판정 결과·사람 개입·기록 칸을 붙인 세 층 열한 칸 한 장. 새 카드 / 기존 설계 점검 / 만들 대상 고르기 3모드. 항목마다 `[확인]/[추정]/[모름]`, 가드·제약 구분, 열린 질문만 사용자 결정. 문서만 만들고 승인·실행은 하지 않음. 단독 설치 가능. (`estc-card`·`estc-modeling`은 이 스킬로 통합됨) |
 | **eval-harness** | EleutherAI lm-evaluation-harness로 공개 벤치마크를 돌리는 안내 — 백엔드 설치, 과제 고르기, 로컬·API 모델 실행, 샘플 저장, 결과 읽기와 과대 해석 주의. 단독 설치 가능 |
 | **prompt-eval** | promptfoo로 프롬프트·모델 출력을 점검하는 안내 — 설정 파일, A/B 비교, JSON 검증, LLM 판정자 주의, CI 품질 기준. 단독 설치 가능 |
@@ -69,13 +63,13 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 ### UX 스킬 파이프라인
 
 ```
-ux-scan → (보류) → ux-audit → ux-handoff
-                ↘ ux-brief (회의·논쟁 시)
-ux-evidence-nngroup (어디서든 근거 검색)
-        ↘ ux-report (UXD 통합 기록)
+ux-audit 빠른 게이트 → (보류·풀평가) → ux-audit 전체 평가 → ux-report 역할별 전달
+                     ↘ ux-evidence-nngroup 회의용 브리프 (회의·논쟁 시)
+ux-evidence-nngroup 근거 요약 (어디서든 근거 검색)
+        ↘ ux-report 통합 리뷰서 (UXD 통합 기록)
 ```
 
-**UXD** = UX Review Dossier (UX 통합 리뷰서). 판정: `ux-report/references/verdict-rubric.md`
+**UXD** = UX Review Dossier (UX 통합 리뷰서). 판정: `ux-report/references/verdict-rubric.md` · 역할별 전달 규칙: `ux-report/references/handoff.md`
 
 NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참고한다(선택).
 
@@ -133,47 +127,28 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 
 ### UX
 
-#### ux-scan
-- **언제:** PR·작은 UI 변경을 빠르게 게이트할 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-scan -y`
-- **호출:** "이 변경 빠른 UX 리뷰 해줘"
-- **입력→결과:** diff·스크린샷·URL·설명 → 휴리스틱 #1 #5 #9 #6 #2만 보고 **통과 / 보류 / 풀평가** 판정
-- **주의:** Critical·Major만 기록하고 #번호와 심각도를 붙인다. 보류·풀평가면 `ux-audit`으로
+**통합 안내:** `ux-brief`는 `ux-evidence-nngroup`(회의용 브리프 모드), `ux-scan`은 `ux-audit`(빠른 게이트 모드), `ux-handoff`는 `ux-report`(역할별 전달 모드)로 통합됐다. 이전 이름을 설치했다면 남는 스킬을 새로 설치한다(이미 설치한 사본은 그대로 남는다).
 
 #### ux-audit
-- **언제:** 화면·플로우를 NN/G 10휴리스틱 + 44항 체크리스트로 전문가 점검할 때
+- **언제:** PR·작은 UI 변경을 빠르게 게이트할 때(빠른 게이트), 화면·플로우를 NN/G 10휴리스틱 + 44항 체크리스트로 전문가 점검할 때(전체 평가)
 - **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-audit -y`
-- **호출:** "닐슨 44항으로 이 화면 점검해줘"
-- **입력→결과:** 범위(Product / 대표 화면·플로우 / Device) → 44항 판정표, 휴리스틱별 미충족, 우선 개선 최대 5개
-- **주의:** 사용자 테스트를 대신하지 못한다. 확인 못 한 항목은 `확인 못 함`으로 남긴다
+- **호출:** "이 변경 빠른 UX 리뷰 해줘"(빠른 게이트) / "닐슨 44항으로 이 화면 점검해줘"(전체 평가)
+- **입력→결과:** 빠른 게이트는 diff·스크린샷·URL·설명 → 휴리스틱 #1 #5 #9 #6 #2만 보고 **통과 / 보류 / 풀평가** 판정. 전체 평가는 범위(Product / 대표 화면·플로우 / Device) → 44항 판정표, 휴리스틱별 미충족, 우선 개선 최대 5개
+- **주의:** 게이트는 Critical·Major만 기록하고 #번호와 심각도를 붙이며, 보류·풀평가면 전체 평가로 이어간다. 게이트 판정과 44항 항목 판정(예/부분/아니오/해당 없음/확인 못 함)은 층위가 다르다. 사용자 테스트를 대신하지 못하고, 확인 못 한 항목은 `확인 못 함`으로 남긴다
 
 #### ux-evidence-nngroup
-- **언제:** UX 설계·리서치 근거로 nngroup.com 글이 필요할 때
+- **언제:** UX 설계·리서치 근거로 nngroup.com 글이 필요할 때(근거 요약), 회의에서 UX 쟁점을 결정해야 할 때(회의용 1페이지 브리프)
 - **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-evidence-nngroup -y`
-- **호출:** "nngroup에서 모바일 내비게이션 근거 찾아줘"
-- **입력→결과:** 질문 → `site:nngroup.com` 검색·본문 읽기 → 제목+링크가 달린 근거 요약과 우리 맥락 1문장
-- **주의:** 한국어 질문도 영문으로 검색해 한국어로 요약한다. NNG는 보편 원칙이므로 도메인별 검증은 따로 필요
-
-#### ux-brief
-- **언제:** 회의에서 UX 쟁점을 결정해야 할 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-brief -y`
-- **호출:** "햄버거 메뉴 유지 vs 전면 노출, 회의용 근거 1페이지 만들어줘"
-- **입력→결과:** 쟁점 1문장 → 옵션 비교, 찬반 NNG 근거 표, 우리 맥락, 조건부 권고가 담긴 1페이지
-- **주의:** 링크만 던지지 않고 표로 비교한다. 데이터가 없으면 다음 검증을 1줄로 남긴다
-
-#### ux-handoff
-- **언제:** 평가 결과를 개발·QA·기획에 나눠 전달할 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-handoff -y`
-- **호출:** "점검 결과를 팀에 넘겨줘"
-- **입력→결과:** 이슈 목록 또는 `ux-scan`/`ux-audit` 출력 → 화면 개발·QA·기획별 실행 문구 (이슈 1개는 역할 1개)
-- **주의:** 평가 표를 그대로 붙이지 않고 역할별 액션만 쓴다. QA에는 시나리오 제안만 하며, 봇 전송은 선택이고 보내기 전에 확인한다
+- **호출:** "nngroup에서 모바일 내비게이션 근거 찾아줘"(근거 요약) / "햄버거 메뉴 유지 vs 전면 노출, 회의용 근거 1페이지 만들어줘"(브리프)
+- **입력→결과:** 근거 요약은 질문 → `site:nngroup.com` 검색·본문 읽기 → 제목+링크가 달린 근거 요약과 우리 맥락 1문장. 브리프는 쟁점 1문장 → 옵션 비교, 찬반 NNG 근거 표, 우리 맥락, 조건부 권고가 담긴 1페이지
+- **주의:** 한국어 질문도 영문으로 검색해 한국어로 요약한다. NNG는 보편 원칙이므로 도메인별 검증은 따로 필요. 브리프는 링크만 던지지 않고 표로 비교하며, 데이터가 없으면 다음 검증을 1줄로 남긴다
 
 #### ux-report
-- **언제:** UX 근거·스캔·평가·결정·handoff를 한 파일(UXD)로 묶을 때
+- **언제:** UX 근거·스캔·평가·결정·handoff를 한 파일(UXD)로 묶을 때(통합 리뷰서), 평가 결과를 개발·QA·기획에 나눠 전달만 할 때(역할별 전달)
 - **설치:** `npx skills add yoerl/yoerl-agent-skills@ux-report -y`
-- **호출:** "이 화면 UX 통합 리뷰서 써줘"
-- **입력→결과:** Product / Task / Device / User Group → `docs/ux/dossiers/{task-slug}-{YYYY-MM-DD}.md` 형태의 통합 문서와 판정
-- **주의:** 양식과 판정 기준은 `references/`(`template.md`, `verdict-rubric.md`)를 따른다. 정보가 없으면 Task 하나만 물어본다
+- **호출:** "이 화면 UX 통합 리뷰서 써줘"(통합 리뷰서) / "점검 결과를 팀에 넘겨줘"(역할별 전달 — 리뷰서 없이)
+- **입력→결과:** 통합 리뷰서는 Product / Task / Device / User Group → `docs/ux/dossiers/{task-slug}-{YYYY-MM-DD}.md` 형태의 통합 문서와 판정. 역할별 전달은 이슈 목록 또는 `ux-audit` 출력 → 화면 개발·QA·기획별 실행 문구 (이슈 1개는 역할 1개)
+- **주의:** 양식·판정 기준·전달 규칙은 `references/`(`template.md`, `verdict-rubric.md`, `handoff.md`)를 따른다. 리뷰서 정보가 없으면 Task 하나만 물어본다. 전달은 평가 표를 그대로 붙이지 않고 역할별 액션만 쓴다. QA에는 시나리오 제안만 하며, 봇 전송은 선택이고 보내기 전에 확인한다
 
 ### 업무 설계
 

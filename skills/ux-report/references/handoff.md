@@ -1,17 +1,9 @@
----
-name: ux-handoff
-description: >-
-  Split heuristic evaluation or UX review results into handoff messages for
-  frontend dev, QA tester, and product/planning roles. Use after evaluation,
-  "팀에 넘겨줘", "handoff", 개발·QA·기획 전달.
-  Legacy invocation: “handoff-pack”, “handoff-pack 해줘”.
----
-
-# Handoff Pack
+# 역할별 전달 (Handoff Pack)
 
 휴리스틱 평가·리뷰 결과를 **역할별 실행 문구**로 분해한다. 평가 표 1개 → 받는 쪽 3~4종.
 
-**선행:** 이슈 목록 또는 `ux-audit` / `ux-scan` 출력.
+**쓰는 곳:** `ux-report`의 **역할별 전달만** 모드(리뷰서 없이 아래 출력만), 통합 리뷰서(UXD) **§6 Handoff**(같은 분류 규칙·절차로 채운다).  
+**선행:** 이슈 목록 또는 `ux-audit` 출력(빠른 게이트·전체 평가).
 
 ## 분류 규칙
 
@@ -46,6 +38,8 @@ description: >-
 ### 스킵 (의도적 위반·보류)
 - …
 ```
+
+리뷰서 §6에서는 [template.md](template.md)의 세 절(→ 화면 개발 · → QA · → 기획)에 이 규칙으로 나눈 항목을 쓴다.
 
 ## 자동 전달 (선택)
 

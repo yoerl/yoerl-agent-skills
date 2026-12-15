@@ -1,6 +1,6 @@
 # UXD 판정 기준 (Verdict Rubric)
 
-> **정본.** `ux-scan`에 §1~§4 사본(`skills/ux-scan/references/verdict-rubric.md`)이 있어 판정·심각도·5H를 고칠 때 같은 PR에서 사본도 함께 맞춘다.
+> **정본.** `ux-audit`에 §1~§4 사본(`skills/ux-audit/references/verdict-rubric.md`)이 있어 판정·심각도·5H를 고칠 때 같은 PR에서 사본도 함께 맞춘다.
 
 ## 1. 최종 판정 4종
 
@@ -48,12 +48,12 @@ Minor만 → 통과 검토. Critical 하나 → **무조건 보류**.
 
 | 상황 | §1 판정 |
 |------|---------|
-| ux-scan만 | §3 판정과 동일 |
+| ux-audit 빠른 게이트만 | §3 판정과 동일 |
 | 44항 체크리스트 완료, Critical 0 | 통과 |
 | 체크리스트 후 Critical/Major 잔류 | 보류 |
 | needs-test만 잔류 | 조건부 통과 |
 
-## 6. ux-brief(§5)와 판정
+## 6. 회의용 브리프(§5, ux-evidence-nngroup)와 판정
 
 - 정책·옵션 미결 → **보류** 또는 **풀평가**
 - §5 권고 확정 + handoff(§6) 후 재스캔 → **통과** 가능
