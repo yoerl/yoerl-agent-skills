@@ -28,6 +28,8 @@ npx skills add yoerl/yoerl-agent-skills@eval-harness -y
 npx skills add yoerl/yoerl-agent-skills@prompt-eval -y
 npx skills add yoerl/yoerl-agent-skills@skill-eval -y
 npx skills add yoerl/yoerl-agent-skills@llm-wiki -y
+# 외부 스킬(다른 저장소, 설치 후 실행 전 내용 확인 — 아래 '외부 스킬' 절 참고)
+npx add-skill Astro-Han/karpathy-llm-wiki
 ```
 
 ## 이름 규칙
