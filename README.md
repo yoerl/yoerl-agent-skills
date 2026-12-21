@@ -116,6 +116,7 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 - **호출:** "이 흐름 테스트 시나리오와 케이스 설계해 줘" / "TC 만들기 전에 범위 물어봐 줘"
 - **입력→결과:** 확정된 기획 시나리오 → 생성 범위 질문(목표 기본, 답이 없으면 목표만) → TS·TC 문서(생성 기준·난이도·우선순위, 판정 칸 비움) → 실행 담당 확인 뒤 확정
 - **주의:** 실행·판정·집계는 하지 않는다. 기획 시나리오가 확정되기 전에는 쓰지 않고, 생성 기준이 빈 케이스는 확정하지 않는다
+- **선택 칸:** 브라우저 자동화 도구로 옮기기 쉽게 화면 폭·로컬 실행(실행 명령·주소)·자동화(가능·일부·불가)를 적을 수 있다. 결과에 영향을 줄 때만 적고, 확정 조건은 아니다
 
 #### test-run
 - **언제:** 확정된 테스트 케이스를 실행하고 결과·판정을 기록할 때 (다른 스킬 없이 단독 사용)
@@ -221,6 +222,7 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 - **설치(해당 README 기준, 확인일 2026-12-15):** Claude Code에서 `/plugin marketplace add anthropics/skills` 다음 `/plugin install document-skills@anthropic-agent-skills` 또는 `/plugin install example-skills@anthropic-agent-skills`
 - **`npx skills`로 보기:** `npx skills add anthropics/skills --list`가 스킬 목록을 보여 주는 것까지 확인했다. `npx skills add anthropics/skills@webapp-testing --list`는 `@webapp-testing`을 스킬 지정으로 읽고 목록에 `webapp-testing`이 나오는 것까지 확인했다(확인일 2026-12-16, 설치는 실행하지 않았다). 해당 README에는 이 형식이 적혀 있지 않다.
 - **webapp-testing:** 폴더의 SKILL.md 설명 기준으로 Playwright로 로컬 웹 앱의 기능 확인·UI 동작 디버깅·브라우저 스크린샷·브라우저 로그 확인을 돕는 스킬이다(폴더에 `scripts/with_server.py`와 `examples`가 있다, 확인일 2026-12-16). 우리 `test-run`은 확정된 케이스를 실행·판정하는 절차이고, 이 스킬은 브라우저를 자동으로 조작하는 도구 쪽이라 서로 대체하지 않는다. 쓰기 전에 SKILL.md와 LICENSE.txt를 직접 확인한다.
+- **test-design 결과물을 webapp-testing으로 옮길 때(SKILL.md 기준, 확인일 2026-12-21):** 로컬 실행(실행 명령·포트) → `scripts/with_server.py`의 `--server`·`--port`, `[버튼]`·`' '` 문구 → SKILL.md가 권하는 `text=`·`role=` 선택자로 찾기, 최대 기다림 → `page.wait_for_selector()` 같은 기다림. `(… 담당)` 단계는 자동화 밖이라 그 케이스는 `자동화: 일부`다. 화면 폭 → 브라우저 창 크기, 적어 둔 값 → 스크립트 변수는 SKILL.md에 없는 Playwright 일반 기능이다.
 - **대표 스킬(폴더에 실제로 있는 것):** `skill-creator`(스킬 만들기·평가), `mcp-builder`(MCP 서버 만들기), `webapp-testing`(웹 앱 테스트), `frontend-design`(프런트엔드 화면 설계), `docx`·`pdf`·`pptx`·`xlsx`(문서 다루기)
 - **우리 `skill-eval`과의 관계:** `skill-eval`은 이 저장소의 스킬 구조와 평가 흐름 개념을 참고해 직접 쓴 절차다(원문·스크립트 복사 없음). 해당 저장소의 스킬을 쓰기 전에 `skill-eval`로 직접 평가해 볼 수 있다.
 
