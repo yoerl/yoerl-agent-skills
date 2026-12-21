@@ -241,6 +241,11 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 - **주의:** 저장소에 `install.sh`·`update.sh`·`uninstall.sh`, `scripts/`, `.githooks/` 같은 셸 스크립트·실행 파일이 있다. **설치한 뒤 실행하기 전에 스크립트와 SKILL.md 내용을 직접 확인한다.**
 - **우리 스킬과의 관계:** 이 저장소에는 한국어 AI 문체를 윤문하는 스킬이 없어 겹치지 않는다.
 
+#### heilcheng/awesome-agent-skills (Writing & Storytelling)
+- **목록:** [heilcheng/awesome-agent-skills — Writing & Storytelling](https://github.com/heilcheng/awesome-agent-skills#writing--storytelling) · 여러 에이전트 스킬을 모아 둔 큐레이션 목록(목록 저장소의 라이선스는 확인하지 않았다)
+- **한 줄:** 글쓰기·소설·연구 논문·공문서 작성용 스킬 4개(`danjdewhurst/story-skills`, `manavmishra/ZeroSlop`, `federicodeponte/autonomous-research`, `duyunzhoudyz/gongwen`)가 그 절에 올라 있다(확인일 2026-12-19).
+- **주의:** 목록만 보고 고른다. 설치 전에 각 저장소의 SKILL.md와 라이선스를 직접 확인한다. 이 저장소에는 해당 스킬을 포함하지 않았다.
+
 ## harness_culwonder와의 관계
 
 동일 워크플로가 [harness_culwonder](https://github.com/CulWonder/harness_culwonder)에 **CulWonder 전용으로 래핑**되어 있다:
