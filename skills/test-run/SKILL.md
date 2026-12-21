@@ -5,7 +5,8 @@ description: >-
   verdict vocabulary (pass, fail, unconfirmed, blocked, cannot-verify,
   not-applicable, not-run). Starts with a one-page pre-flight (width rules,
   two accounts in one browser, external-response substitution, start
-  conditions) and asks one "test run scope" question by difficulty. No
+  conditions) and asks one "test run scope" question by difficulty. Ends with
+  one result markdown file per run (non-passing items first). No
   aggregation, no goal-achievement calculation. Use when the user asks to
   execute test cases, record results, or decide a verdict:
   "테스트 실행", "TC 돌려줘", "시험 결과 판정", "통과/실패 기록", "테스트 실행 범위".
@@ -86,7 +87,14 @@ description: >-
 - 같은 케이스를 다시 돌려 결과가 달라지면 `간헐 실패`(규칙 7).
 - 응답을 가로채 바꾼 시험은 `응답 모사`라 통과할 수 없다(규칙 4). 창 크기만 맞춘 확인은 `실기기 아님`이다.
 
-기록 칸·예시는 [references/judgement.md](references/judgement.md).
+## 결과 문서
+
+실행이 끝나면 결과 문서를 만들고 경로를 알린다. 양식과 채운 예는 [references/result-template.md](references/result-template.md), 기록 칸은 [references/judgement.md](references/judgement.md).
+
+- **위치·이름:** 테스트 문서와 같은 폴더(사용자가 정한 곳이 있으면 거기). `결과-YYYY-MM-DD[-빌드 앞 7자].md`. 실행 1회 = 파일 1개이고 같은 이름이 있으면 덮어쓰지 않고 `-2`를 붙인다. 파일을 쓸 수 없는 환경이면 같은 양식으로 대화에 보고한다.
+- **머리:** 시작 전 한 장에서 확인한 빌드(화면·서버)·환경·판정 폭·계정 역할을 옮긴다.
+- **맨 위 「먼저 볼 것」:** 비통과(실패·차단·미확인·확인 불가·미실행)의 번호·한 줄 이유·다음 행동(누가·무엇)만. 통과는 표 한 줄로 끝내고 상세는 비통과만 쓴다. 건수 집계는 쓰지 않는다.
+- 뒷정리가 덜 된 것·풀린 로그인은 「남은 상태」에, 실제 화면 문구와 케이스 자체 오류는 「설계에 돌려줄 것」에 적는다.
 
 ## 하지 않는 것
 
