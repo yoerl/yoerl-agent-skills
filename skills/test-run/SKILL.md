@@ -5,7 +5,8 @@ description: >-
   verdict vocabulary (pass, fail, unconfirmed, blocked, cannot-verify,
   not-applicable, not-run). Starts with a one-page pre-flight (width rules,
   two accounts in one browser, external-response substitution, start
-  conditions) and asks one "test run scope" question by difficulty. No
+  conditions) and asks one "test run scope" question by difficulty. Ends with
+  one result markdown file per run (non-passing items first). No
   aggregation, no goal-achievement calculation. Use when the user asks to
   execute test cases, record results, or decide a verdict:
   "테스트 실행", "TC 돌려줘", "시험 결과 판정", "통과/실패 기록", "테스트 실행 범위".
@@ -71,7 +72,7 @@ description: >-
 
 ## 판정 규칙
 
-1. **약한 쪽 우선:** 폭별 결과를 하나로 합칠 때 **실패 > 차단 > 확인 불가 > 미확인 > 통과** 순으로 약한 쪽을 고른다. 단 `차단`은 실행한 폭이 하나도 없을 때만 전체 `차단`이다. 일부 폭을 실행했으면 `차단`인 폭은 못 본 폭이므로 전체에서 `미확인`으로 센다.
+1. **약한 쪽 우선:** 폭별 결과를 하나로 합칠 때 **실패 > 차단 > 확인 불가 > 미확인 > 통과** 순으로 약한 쪽을 고른다. 단 `차단`·`확인 불가`는 실행한 폭이 하나도 없을 때만 전체 판정이 된다. 일부 폭을 실행했으면 `차단`·`확인 불가`인 폭은 못 본 폭이므로 전체에서 `미확인`으로 센다.
 2. 확인한 필수 폭 중 하나라도 실패면 실패. **못 본 폭은 `미확인`으로 남기고**, 폭 하나로 다른 폭을 판정하거나 미확인을 통과로 올리지 않는다.
 3. **화면+서버 모두 맞아야 통과:** 기대 결과를 화면/서버로 나눈 케이스는 두 쪽 모두 맞아야 한다. 한쪽만 확인했으면 `미확인`.
 4. **모사·API만은 통과 불가:** 우리 서버 응답을 모사했거나 API만 확인한 것은 `미확인`이다. `통과(모사)` 같은 표기도 쓰지 않는다. 예외 둘: 위 외부 응답 대체, 그리고 케이스에 `폭 해당 없음`이 명시된 서버·API 전용 케이스(API 확인이 정식 확인이므로 실데이터로 끝까지 확인하면 통과할 수 있다. 확인 범위는 `API(케이스 범위)`).
@@ -86,7 +87,14 @@ description: >-
 - 같은 케이스를 다시 돌려 결과가 달라지면 `간헐 실패`(규칙 7).
 - 응답을 가로채 바꾼 시험은 `응답 모사`라 통과할 수 없다(규칙 4). 창 크기만 맞춘 확인은 `실기기 아님`이다.
 
-기록 칸·예시는 [references/judgement.md](references/judgement.md).
+## 결과 문서
+
+실행이 끝나면 결과 문서를 만들고 경로를 알린다. 양식과 채운 예는 [references/result-template.md](references/result-template.md), 기록 칸은 [references/judgement.md](references/judgement.md).
+
+- **위치·이름:** 테스트 문서와 같은 폴더(사용자가 정한 곳이 있으면 거기). `결과-YYYY-MM-DD[-화면 빌드 앞 7자].md`. 실행 1회 = 파일 1개이고 같은 이름이 있으면 덮어쓰지 않고 `-2`를 붙인다. 파일을 쓸 수 없는 환경이면 같은 양식으로 대화에 보고한다.
+- **머리:** 시작 전 한 장에서 확인한 빌드(화면·서버)·환경·판정 폭·시험 계정 역할과 고른 실행 범위를 옮긴다. 한 장을 못 채워 시작하지 못했으면 시작하지 못한 케이스를 `차단`(원인)으로 적은 결과 문서를 만든다.
+- **맨 위 「먼저 볼 것」:** 비통과(실패·차단·미확인·확인 불가·미실행)의 번호·한 줄 이유·다음 행동(누가·무엇)만. 미실행·미확인·확인 불가는 이유에 '시험하지 않으면 무엇을 모르는지'도 적는다. 통과는 표 한 줄로 끝내고 상세는 비통과만 쓴다. 건수 집계는 쓰지 않는다.
+- 뒷정리가 덜 된 것·로그인 상태(남았거나 풀린 것)는 「남은 상태」에, 실제 화면 문구와 케이스 자체 오류는 「설계에 돌려줄 것」에 적는다.
 
 ## 하지 않는 것
 
