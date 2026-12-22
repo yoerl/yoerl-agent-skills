@@ -1,0 +1,158 @@
+# 브라우저로 돌리기
+
+`webapp-testing` 스킬의 방법(화면을 먼저 보고 → 누를 것을 찾고 → 한다)으로 돌린다. 브라우저는 **에고가 기본**이고, 에고를 못 쓰면 **묻지 않고** 다음 브라우저로 넘어간다.
+
+## 1. 준비 (실행마다 한 번)
+
+1. **`webapp-testing` 읽기:** 프로젝트나 홈의 `.claude/skills/`·`.agents/skills/`에서 `webapp-testing/SKILL.md`를 찾아 읽는다. 없으면 `npx skills add anthropics/skills@webapp-testing -y`로 설치하고 보고에 한 줄 적는다.
+2. **브라우저 고르기:** 위에서부터 되는 것을 쓴다.
+
+| 순서 | 브라우저 | 되는지 보는 법 | 돌리는 법 |
+|---|---|---|---|
+| 1 (기본) | 에고 | `ego-browser nodejs -e 'console.log("ego-browser ready")'`가 30초 안에 `ego-browser ready`를 보인다 | 아래 2 |
+| 2 | Chrome | 아래 3의 스크립트가 순서대로 열어 본다 | 아래 3 |
+| 3 | Edge | 〃 | 아래 3 |
+| 4 | Playwright에 든 Chromium | 〃 | 아래 3 |
+
+- 사용자가 브라우저를 정했으면 그것을 쓴다.
+- 실행 중에 에고가 멈추거나 꺼지면 그 케이스를 **처음부터** 다음 브라우저로 다시 한다. 이미 끝난 케이스는 그대로 둔다.
+- 사용자가 에고 화면을 직접 잡으면 넘어가지 않고 멈춘 뒤 묻는다.
+- 쓴 브라우저를 결과 문서 머리의 `브라우저`에 적는다. 에고가 아니면 이유도 적는다.
+- 넷 다 안 되면 `playwright install chromium`으로 내려받아도 되는지 한 번 묻는다.
+- `webapp-testing`의 `scripts/with_server.py`는 설계 문서에 `로컬 실행` 줄이 있고 서버가 떠 있지 않을 때만 쓴다. 배포된 시험 주소에는 쓰지 않는다.
+- 캡처는 `webapp-testing` 예시의 `/tmp`가 아니라 증거 폴더에 둔다.
+
+## 2. 에고로 돌리기 (기본)
+
+에고는 Playwright가 아니다. **`webapp-testing`의 Python 스크립트는 에고에서 돌지 않으므로** 순서만 따르고 명령은 에고 것을 쓴다. 시작 전에 `ego-browser skill`이 보여 주는 안내를 읽는다.
+
+**케이스 하나 · 폭 하나 = 스크립트 하나.** 스크립트마다 새 탭을 열고 끝나면 닫는다.
+
+```js
+// 실행: ego-browser nodejs < 이 파일
+const SPACE = "TS-EXAMPLE-001 1223-1530";          // 이번 실행 전체에서 이름 하나만 쓴다(TS ID + 시각)
+const START = "https://test.example.com/start";    // 설계 문서 1번 단계의 전체 주소
+const OUT = "/절대/경로/증거폴더";
+const CASE = "TC-801", WIDTH = 1440, WAIT = 10_000; // WAIT = 설계 문서의 기본 기다림
+
+const spaces = await listTaskSpaces();
+const task = spaces.some((s) => s.name === SPACE) ? await useTaskSpace(SPACE) : await createTaskSpace(SPACE);
+const page = await task.newPage();
+
+// 화면 폭: 스크립트마다 다시 맞추고 실제 폭을 읽어 확인한다
+const setWidth = async (width) => {
+  await page.cdp("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
+  await page.waitForFunction((w) => window.innerWidth === w, width, { timeout: 5_000 });
+};
+// 보여야 할 것: 화면에 보이는 글자만 읽는다
+const see = (text, area = "body") =>
+  page.waitForFunction(([t, a]) => document.querySelector(a)?.innerText.includes(t), [text, area], { timeout: WAIT });
+// 캡처: 아주 작은 점을 움직여 화면이 멈춰 있어도 찍히게 한다
+const shot = async (name) => {
+  await page.evaluate(() => {
+    const dot = document.createElement("i");
+    dot.id = "__shot_dot";
+    dot.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;background:#fff;pointer-events:none";
+    document.documentElement.append(dot);
+    dot.animate([{ opacity: 0.99 }, { opacity: 1 }], { duration: 200, iterations: Infinity });
+  });
+  try { return await page.screenshot({ path: `${OUT}/${CASE}-${WIDTH}-${name}.png` }); }
+  finally { await page.evaluate(() => document.getElementById("__shot_dot")?.remove()); }
+};
+
+let step = 0;
+try {
+  await setWidth(WIDTH);
+  step = 1; await page.goto(START);
+  step = 2; await page.fill("loc=role:textbox[name='이름']", "시험");
+  step = 3; await page.click("loc=role:button[name='저장']"); await see("저장되었습니다."); await shot("3");
+  console.log(`${CASE} ${WIDTH}: 모든 단계 맞음`);
+} catch (error) {
+  console.log(`${CASE} ${WIDTH}: ${step}번에서 멈춤 - ${String(error.message).slice(0, 200)}`);
+  await shot(`${step}-멈춤`);
+} finally {
+  await page.close();
+}
+```
+
+모든 케이스가 끝나면 에고 작업을 닫는다(사용자의 탭은 닫지 않는다).
+
+```bash
+ego-browser nodejs -e 'const t = await useTaskSpace("TS-EXAMPLE-001 1223-1530"); await t.finish({ keep: [] });'
+```
+
+### 에고에서 틀리기 쉬운 것 (에고 0.6.5.39에서 확인, 2026-12-23)
+
+| 하면 안 되는 것 | 생기는 일 | 대신 |
+|---|---|---|
+| `text=문구`로 '보여야 할 것'을 판정 | 화면에 없어도 페이지 코드 안의 같은 글자를 찾아 "있다"고 답한다. **실패가 통과가 된다** | 위 `see()` |
+| 멈춘 화면을 `page.screenshot()`으로 바로 찍기 | 15초 멈추고, 그 뒤 누르는 위치가 틀어지는데도 "눌렀다"고 답한다 | 위 `shot()` |
+| 앞 스크립트에서 맞춘 폭을 믿기 | 폭이 달라진 채 시험할 수 있다 | 스크립트마다 `setWidth()` |
+
+- "눌렀다"는 답은 통과 근거가 아니다. 누른 뒤 `보여야 할 것`이 화면에 보여야 한다.
+- 캡처가 멈춘 탭은 더 쓰지 않는다. 닫고 새 탭에서 그 케이스를 처음부터 한다.
+
+### 에고는 평소 쓰는 로그인 상태를 함께 쓴다
+
+- 설계 문서에 적힌 **시험 주소만** 연다. 다른 사이트와 사용자의 탭은 보거나 닫지 않는다.
+- 쿠키·저장 값을 **전체로 지우는 명령을 쓰지 않는다**(`Network.clearBrowserCookies`, `Network.clearBrowserCache`, `Storage.clearCookies`). 사용자의 모든 사이트 로그인이 풀리고 되돌릴 수 없다.
+- 사용자가 시험용 에고 프로필을 정했으면 `profiles()`에서 찾아 `createTaskSpace(이름, { profileId })`로 연다.
+
+## 3. 다른 브라우저로 돌리기 (에고를 못 쓸 때)
+
+`webapp-testing`의 Playwright 스크립트를 쓴다. 이미 떠 있는 브라우저에 붙지 않고 매번 빈 상태로 새로 연다.
+
+```python
+from playwright.sync_api import sync_playwright, expect
+
+START = "https://test.example.com/start"   # 설계 문서 1번 단계의 전체 주소
+OUT = "/절대/경로/증거폴더"
+CASE, WIDTH, WAIT = "TC-801", 1440, 10_000  # WAIT = 설계 문서의 기본 기다림
+
+def open_browser(p, headless=True):
+    for channel in ("chrome", "msedge", None):  # None = Playwright에 든 Chromium
+        try:
+            return p.chromium.launch(channel=channel, headless=headless), channel or "chromium"
+        except Exception:
+            continue
+    raise SystemExit("쓸 수 있는 브라우저가 없다")
+
+with sync_playwright() as p:
+    browser, name = open_browser(p)
+    page = browser.new_context(viewport={"width": WIDTH, "height": 900}).new_page()
+    step = 0
+    try:
+        step = 1; page.goto(START); page.wait_for_load_state("networkidle")
+        step = 2; page.get_by_role("textbox", name="이름").fill("시험")
+        step = 3; page.get_by_role("button", name="저장").click()
+        expect(page.get_by_text("저장되었습니다.")).to_be_visible(timeout=WAIT)
+        page.screenshot(path=f"{OUT}/{CASE}-{WIDTH}-3.png")
+        print(f"{CASE} {WIDTH}: 모든 단계 맞음 ({name} {browser.version})")
+    except Exception as error:
+        print(f"{CASE} {WIDTH}: {step}번에서 멈춤 - {str(error).splitlines()[0][:200]}")
+        page.screenshot(path=f"{OUT}/{CASE}-{WIDTH}-{step}-멈춤.png")
+    finally:
+        browser.close()
+```
+
+**실행 명령** (위에서부터 되는 것. 프로젝트에는 아무것도 설치하지 않는다)
+
+1. `python3 -c "import playwright"`가 되면 `python3 이파일.py`
+2. `uv`가 있으면 `uv run --no-project --with playwright python 이파일.py` (처음 한 번 약 50MB를 임시 공간에 내려받는다)
+3. 둘 다 없으면 프로젝트 밖 임시 폴더에 `python3 -m venv`로 만들어 그 안에서 `pip install playwright` 뒤 실행한다
+
+## 4. 설계 문서의 말을 브라우저에서 하는 법
+
+| 설계 문서 | 에고 | 다른 브라우저 |
+|---|---|---|
+| 새 시크릿 창에서 연다 | 시크릿 창이 없다. 시험 전용 로그인 화면이면 그 화면에서 계정을 다시 골라 로그인한다. 아니면 사이트의 로그아웃을 누르고 로그아웃된 화면을 확인한다. 그래도 로그아웃이 안 되면 그 케이스만 다음 브라우저로 한다 | `new_context()`마다 빈 상태다 |
+| 계정 바꾸기 | 위와 같다. 한 번에 한 계정만 로그인된다 | 계정마다 `new_context()` |
+| `.test-accounts.json` 값으로 로그인 | 스크립트 안에서 파일을 읽어 칸에 넣는다. 값을 출력하지 않고, 값이 보이는 화면은 찍지 않는다 | 〃 |
+| 사용자가 직접 로그인 | `await task.handOff()` 뒤 요청한다. 끝났다고 하면 `takeOverTaskSpace(이름)`로 잇는다 | `open_browser(p, headless=False)`로 창을 띄우고 준비 끝 표시를 기다린다. 로그인과 케이스를 한 스크립트에서 한다 |
+| 파일을 올린다 | `page.setInputFiles(선택자, 절대 경로)` | `set_input_files()` |
+| 짧게 보였다 사라지는 안내 | 누르기와 `see()`를 한 스크립트에서 바로 잇는다 | 누르기 바로 다음 줄에서 확인한다 |
+| 브라우저 기본 확인 창 | `page.acceptDialog()` / `page.dismissDialog()` | 누르기 전에 `page.on("dialog", …)` |
+| 새 창·탭 | 누르기 전에 `page.waitForEvent("popup")` | `page.expect_popup()` |
+
+- 문구 비교: 위 스크립트는 '포함'으로 찾는다. 설계 문서에 `(포함)`이 없으면 그 자리의 **실제 문구 전체**를 읽어 같은지 본다.
+- `networkidle`이 끝나지 않는 화면이면 기다리지 말고 `보여야 할 것`을 기다린다.

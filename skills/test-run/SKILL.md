@@ -7,7 +7,9 @@ description: >-
   two accounts in one browser, external-response substitution, start
   conditions) and asks one "test run scope" question by difficulty. Ends with
   one result markdown file per run (non-passing items first). No
-  aggregation, no goal-achievement calculation. Use when the user asks to
+  aggregation, no goal-achievement calculation. Runs browser cases the
+  webapp-testing way, in ego browser by default, falling back to Chrome, Edge
+  or Playwright's Chromium without asking. Use when the user asks to
   execute test cases, record results, or decide a verdict:
   "테스트 실행", "TC 돌려줘", "시험 결과 판정", "통과/실패 기록", "테스트 실행 범위".
 ---
@@ -81,7 +83,21 @@ description: >-
 7. 원인을 모르는 실패 뒤 재실행 통과, 또는 같은 케이스를 다시 돌려 결과가 달라지면 `간헐 실패`다. 전체 판정은 `미확인`이고 근거에 `간헐 실패`와 시도 횟수를 적는다. 통과로 올리지 않는다.
 8. **`차단`은 사유 4가지를 적는다:** ① 안 된 사전 조건(케이스 사전 조건의 어느 항목인지: 계정 · 데이터 · 로그인 준비 · 담당 준비 · 접근 값) ② 어떻게 알았는가(본 것. 예: '지정된 판매자 계정으로 로그인이 거절됨', '담당 요청에 답이 없음'. 증거가 있으면 위치) ③ 풀 담당·방법 ④ 풀리면 돌아갈 시작 조건. 「먼저 볼 것」의 한 줄 이유는 `안 된 사전 조건 → 풀 담당` 꼴로 쓴다. 원인 분류도 한 칸 적는다: 사전 조건 / 도구 / 선행 케이스 실패 / 권한·기기. '환경 문제'·'준비 안 됨' 같은 뭉뚱그린 말은 사유로 인정하지 않는다. 4가지를 못 적으면 `차단`을 확정하지 말고 원인을 확인해 적는다(확인할 방법이 없으면 그 사실을 적는다).
 
-## 브라우저 자동화로 돌릴 때
+## 브라우저로 돌리기
+
+`webapp-testing` 스킬(`anthropics/skills@webapp-testing`)의 방법으로 돌린다. **브라우저는 묻지 않고 위에서부터 되는 것을 쓴다.** 준비·명령·코드 틀은 [references/browser.md](references/browser.md)를 **먼저 읽고** 따른다.
+
+| 순서 | 브라우저 | 돌리는 법 |
+|------|----------|-----------|
+| 1 (기본) | 에고(`ego-browser`) | `webapp-testing`의 순서를 에고 명령으로 한다(에고에서는 Playwright 스크립트가 돌지 않는다) |
+| 2 → 3 → 4 | Chrome → Edge → Playwright에 든 Chromium | `webapp-testing`의 Playwright 스크립트 |
+
+- 에고가 없거나 답하지 않으면 다음으로 넘어간다. 실행 중에 멈추면 그 케이스만 처음부터 다음 브라우저로 다시 한다.
+- 쓴 브라우저와 에고를 못 쓴 이유를 결과 문서 머리의 `브라우저`에 적는다.
+- '보여야 할 것'은 **화면에 보이는 글자**로 확인한다. "눌렀다"·"찾았다"는 도구의 답만으로 통과로 하지 않는다.
+- 에고는 사용자가 평소 쓰는 로그인 상태를 함께 쓴다. 시험 주소만 열고, 쿠키·저장 값을 전체로 지우지 않는다.
+
+기록과 판정:
 
 - 기록에 `실행 방식`(사람 / 자동 / 혼합)을 적어 사람이 눈으로 본 것과 자동 결과를 구분한다. 자동 결과는 `증거`(스크린샷·로그 위치)가 있어야 쓰고, 증거의 비밀값·개인정보는 가린다.
 - 요소를 못 찾음·입력 실패·시간 초과 같은 **도구·스크립트 오류는 제품 결함이 아니다.** 도구 오류로 결과 0건이면 `차단`(원인 분류: 도구), 일부만 나오면 `미확인`이다. `실패`는 증거(스크린샷과 기대 문구)로 기대와 다름이 확인되고 도구 오류가 아닐 때만 쓴다. 케이스에 최대 기다림(없으면 문서 머리의 기본 기다림)이 적혀 있고 그 안에 기대 화면이 안 뜬 증거가 있으면 도구 오류가 아니다.
