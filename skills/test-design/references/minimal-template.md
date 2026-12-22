@@ -1,4 +1,4 @@
-# 최소 문서 양식 (다른 테스트 스킬이 없을 때)
+# 문서 양식 (이 스킬의 양식)
 
 테스트 시나리오(TS) 1개 = 파일 1개. TS 아래에는 케이스(TC)만 둔다(하위 TS 금지). 세 칸은 [criteria.md](criteria.md) 「세 칸 쓰기」 규칙으로 쓴다. 고쳐 쓰기 예는 [writing-examples.md](writing-examples.md).
 
