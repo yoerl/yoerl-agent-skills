@@ -1,14 +1,11 @@
 # yoerl-agent-skills
 
-회사·CulWonder 하네스와 **독립**인 에이전트 스킬 모음. 테스트 시나리오·상세 TC·시나리오 풀 문서·시맨틱 HTML·UX 리뷰 워크플로를 [Cursor Skills](https://cursor.com/docs/agent/skills) 형식으로 제공한다.
+회사·CulWonder 하네스와 **독립**인 에이전트 스킬 모음. 테스트 설계·실행·시맨틱 HTML·UX 리뷰 워크플로를 [Cursor Skills](https://cursor.com/docs/agent/skills) 형식으로 제공한다.
 
 ## 설치
 
 ```sh
 # 스킬별 설치
-npx skills add yoerl/yoerl-agent-skills@test-scenario -y
-npx skills add yoerl/yoerl-agent-skills@test-case -y
-npx skills add yoerl/yoerl-agent-skills@test-scenario-full -y
 npx skills add yoerl/yoerl-agent-skills@test-design -y
 npx skills add yoerl/yoerl-agent-skills@test-run -y
 npx skills add yoerl/yoerl-agent-skills@semantic-html -y
@@ -35,10 +32,11 @@ npx skills add epoko77-ai/im-not-ai --list
 
 ## 이름 규칙
 
-UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-scenario`·`test-case`·`test-scenario-full`·`test-design`·`test-run`). 업무 설계 스킬은 하는 일을 그대로 쓴다 (`world-model-canvas`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`).
+UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대는 스킬은 출처를 뒤에 붙인다 (`ux-{하는 일}-{출처}`). 테스트 스킬 이름은 `test-{하는 일}`을 따른다 (`test-design`·`test-run`). 업무 설계 스킬은 하는 일을 그대로 쓴다 (`world-model-canvas`). 특정 도구의 CLI 사용 스킬은 `{도구}-cli`를 따른다 (`cloudtype-cli`). 평가 도구·방법 스킬은 대상 이름을 그대로 쓴다 (`eval-harness`·`prompt-eval`·`skill-eval`).
 
 | 예전 이름 | 새 이름 |
 |----------|---------|
+| `test-scenario`, `test-case`, `test-scenario-full` | `test-design` |
 | `quick-scan`, `ux-scan` | `ux-audit` (빠른 게이트) |
 | `heuristic-checklist-nngroup` | `ux-audit` |
 | `nngroup` | `ux-evidence-nngroup` |
@@ -50,10 +48,7 @@ UX 스킬 이름은 `ux-{하는 일}`을 따르며, 특정 출처에만 기대�
 
 | 스킬 | 설명 |
 |------|------|
-| **test-scenario** | `TS-*`당 파일 1개 — `TS→TC` 트리·케이스 표. 실행·판정·하위 TS 없음. 양식 스킬(작성 규칙 정본: `test-design`). 케이스마다 필수 칸 **테스트 케이스 생성 기준**(목표·위험·요구·논리·품질 5가지 기준 중 하나 이상)과 **테스트 난이도**(쉬움·보통·어려움), 만들기 전 **생성 범위 질문**(목표는 기본), **관점 점검** 표(해당하는 칸만), 우선순위 P1~P3 정의 |
-| **test-case** | 10개 항목 고정 양식의 상세 TC. 시나리오 **케이스 표**의 `TC-*` ID와 연동. 양식 스킬(작성 규칙 정본: `test-design`). 필수 칸 **테스트 케이스 생성 기준** 포함 |
-| **test-scenario-full** | **시나리오 1개 = md 파일 1개.** 그 파일에 시나리오 정보 + 케이스 요약표 + **모든 TC 상세**(목적·유형·우선순위·전제·입력·절차·기대 결과·실행 결과 칸). 필수 칸 **테스트 케이스 생성 기준**·**관점 점검** 표(해당하는 칸만) 포함. 양식 스킬(작성 규칙 정본: `test-design`). 단독 설치 가능 |
-| **test-design** | 기획 시나리오 확정 뒤 **TS·TC를 문서로 설계.** 생성 범위 먼저 묻기(목표 기본), 케이스마다 `테스트 케이스 생성 기준`·`테스트 난이도`, **세 칸 쓰기 규칙**(사전 조건·입력 / 절차 / 기대 결과를 실행 담당이 질문 없이 따라 할 수 있게), 확정 전 실행 담당 확인, 확정 조건. 실행·판정은 하지 않음. 단독 설치 가능 |
+| **test-design** | 기획 문서·프로젝트 코드에서 뽑아 확정한 시나리오로 **TS·TC를 문서로 설계.** 생성 범위 먼저 묻기(목표 기본), 케이스마다 `테스트 케이스 생성 기준`·`테스트 난이도`, **세 칸 쓰기 규칙**(사전 조건·입력 / 절차 / 기대 결과를 실행 담당이 질문 없이 따라 할 수 있게), 확정 전 실행 담당 확인, 확정 조건. 실행·판정은 하지 않음. 단독 설치 가능 |
 | **test-run** | 확정된 TC를 **실행하고 케이스별 판정을 기록.** 시작 전 한 장(폭 예외·한 브라우저 두 계정·외부 응답 대체·시작 조건), 난이도별 `테스트 실행 범위` 질문, 판정 7종·약한 쪽 우선 규칙, 브라우저 자동화 실행의 기록·판정(실행 방식·증거·도구 오류 구분). 실행이 끝나면 결과 문서(`결과-YYYY-MM-DD.md`, 비통과 먼저)를 만든다. 집계·목표 달성은 다루지 않음. 단독 설치 가능 |
 | **semantic-html** | WHATWG HTML 카탈로그 + tiered 절차 (A/B/C 참조)로 시맨틱 마크업·리팩터링 |
 | **ux-audit** | NN/G 10휴리스틱 UI 점검, 모드 2개 — **빠른 게이트**: PR·작은 변경용 5휴리스틱 얕은 스캔, 통과/보류/풀평가 (에이전트 시간 강제 없음) / **전체 평가**: NN/G 10휴리스틱 정본 + **44항** 체크리스트 — 전문가 휴리스틱 점검. 게이트가 보류·풀평가면 전체 평가로 이어간다. (`ux-scan`은 이 스킬의 빠른 게이트로 통합됨) |
@@ -85,37 +80,12 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 
 ### 테스트·마크업
 
-#### test-scenario
-- **언제:** 기능·업무 흐름을 `TS-*` 단위로 쪼개 테스트 맵을 만들 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@test-scenario -y`
-- **호출:** "회원 가입 흐름 시나리오 테스트 문서 만들어줘"
-- **입력→결과:** 흐름 이름(자연어) → `TS-*`마다 파일 1개 (`TS→TC` 트리 + 케이스 표, `docs/test-case/` 아래)
-- **주의:** 문서만 쓴다. 테스트 실행·판정·결함 확정 없음, 판정 칸은 비움. 확정 못 한 항목은 `[확인 필요]`
-- **먼저:** 만들기 전에 위험·요구·논리·품질 중 어디까지 만들지 한 번 묻는다(목표는 기본, 답이 없으면 목표만)
-- **필수:** 케이스마다 `테스트 난이도`(쉬움·보통·어려움), `테스트 케이스 생성 기준`(목표·위험·요구·논리·품질 중 하나 이상, 빈칸이면 미완성), 파일마다 관점 점검 표(6가지 중 해당하는 칸만 케이스 ID로 적음)
-
-#### test-case
-- **언제:** `TC-*`를 10개 항목 고정 양식의 상세 TC로 펼칠 때
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@test-case -y`
-- **호출:** "시나리오 파일의 TC 상세 테스트케이스 작성해줘"
-- **입력→결과:** `test-scenario` 케이스 표의 `TC-*` (없이 단일 TC도 가능) → TC 문서들 + `INDEX.md`
-- **주의:** 항목 9(실제 결과·판정)는 비운다. 항목을 합치거나 빼지 않고, 테스트는 실행하지 않는다
-- **필수:** 1번 항목의 `테스트 난이도`·`테스트 케이스 생성 기준`(시나리오 표 값을 옮김, 빈칸이면 미완성)
-
-#### test-scenario-full
-- **언제:** 시나리오 1개 = md 1개에 모든 TC 상세까지 담고 싶을 때 (다른 스킬 없이 단독 사용)
-- **설치:** `npx skills add yoerl/yoerl-agent-skills@test-scenario-full -y`
-- **호출:** "장바구니 담기 시나리오를 TC 10개 항목까지 한 파일로 써줘"
-- **입력→결과:** 흐름 이름 → `TS-*`마다 파일 1개 (케이스 요약표 + 모든 TC 10개 항목, 첫 줄에 `기준 SHA`)
-- **주의:** TC를 별도 파일로 나누지 않는다. 실제 결과·판정 칸은 비움, 테스트 실행 없음
-- **필수:** TC마다 `테스트 난이도`, `테스트 케이스 생성 기준`, 파일마다 관점 점검 표(6가지 중 해당하는 칸만)
-
 #### test-design
-- **언제:** 확정된 기획 시나리오로 테스트 시나리오·케이스를 설계할 때 (다른 스킬 없이 단독 사용)
+- **언제:** 테스트 시나리오·케이스를 설계할 때 (다른 스킬 없이 단독 사용)
 - **설치:** `npx skills add yoerl/yoerl-agent-skills@test-design -y`
 - **호출:** "이 흐름 테스트 시나리오와 케이스 설계해 줘" / "TC 만들기 전에 범위 물어봐 줘"
-- **입력→결과:** 확정된 기획 시나리오 → 생성 범위 질문(목표 기본, 답이 없으면 목표만) → TS·TC 문서(생성 기준·난이도·우선순위, 판정 칸 비움) → 실행 담당 확인 뒤 확정
-- **주의:** 실행·판정·집계는 하지 않는다. 기획 시나리오가 확정되기 전에는 쓰지 않고, 생성 기준이 빈 케이스는 확정하지 않는다
+- **입력→결과:** 근거 질문(기획 문서·프로젝트 코드·둘 다, 실행할 때마다) → 시나리오 확정 → 생성 범위 질문(목표 기본, 답이 없으면 목표만) → TS·TC 문서(생성 기준·난이도·우선순위 높음·중간·낮음, 판정 칸 비움) → 실행 담당 확인 뒤 확정
+- **주의:** 실행·판정·집계는 하지 않는다. 시나리오가 확정되기 전에는 쓰지 않고, 운영 환경을 대상으로 하는 케이스는 만들지 않으며, 생성 기준이 빈 케이스는 확정하지 않는다
 - **선택 칸:** 브라우저 자동화 도구로 옮기기 쉽게 화면 폭·로컬 실행(실행 명령·주소)·자동화(가능·가능(준비는 사람)·일부·불가)를 적을 수 있다. `가능(준비는 사람)`은 준비만 사람 몫일 때, `일부`는 절차·확인 중에 사람만 할 수 있는 것(주소·접근 방법이 문서에 없는 화면 밖 확인, 사람이 하는 뒷정리)이 있을 때이고, `일부`·`불가`는 사람 몫인 단계 번호를 함께 적는다. 결과에 영향을 줄 때만 적고, 확정 조건은 아니다
 
 #### test-run
@@ -254,8 +224,6 @@ NNG·휴리스틱 정본을 팀 지식 저장소에 두고 있다면 함께 참�
 
 | 이 레포 (일반) | harness_culwonder (CulWonder) |
 |----------------|-------------------------------|
-| `test-scenario` 스킬 | `/culwonder-test-scenario <흐름>` 명령 |
-| `test-case` 스킬 | `/culwonder-test-case-create-all` 명령 |
 | `semantic-html` 스킬 | `skills/semantic-html/` (동일 WHATWG v2 본문) |
 
 하네스는 CulWonder init·wiki·agent-safety 룰과 번들되어 제품 레포에 배포한다. 이 레포는 **어떤 프로젝트에도** `npx skills add`로 직접 설치할 수 있다.
@@ -267,7 +235,7 @@ MIT License — see [LICENSE](LICENSE).
 **Attribution**
 
 - `ux-audit`: NN/G [10 heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) + m4a_ic 44항 체크리스트
-- `test-scenario` · `test-case`: harness_culwonder `skills/culwonder/references/` 시나리오·TC 워크플로에서 일반화
+- `test-design`: harness_culwonder `skills/culwonder/references/` 시나리오·TC 워크플로에서 일반화
 - `eval-harness`: [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)(MIT) 공개 문서를 근거로 직접 쓴 안내
 - `prompt-eval`: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)(MIT) 공개 문서를 근거로 직접 쓴 안내
 - `skill-eval`: [anthropics/skills](https://github.com/anthropics/skills)의 스킬 구조·평가 흐름 개념을 참고해 직접 쓴 절차(원문·스크립트 복사 없음)
