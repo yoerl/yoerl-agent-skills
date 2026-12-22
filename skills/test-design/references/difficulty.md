@@ -1,4 +1,4 @@
-사본 — 정본: skills/test-scenario/references/criteria.md (「테스트 난이도」 절만 복사)
+사본 — 정본: skills/test-design/references/criteria.md (「테스트 난이도」 절만 복사)
 
 # 테스트 난이도 기준
 
