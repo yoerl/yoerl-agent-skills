@@ -1,8 +1,9 @@
 ---
 name: test-design
 description: >-
-  Design test scenarios (TS) and test cases (TC) as documents only: confirm the
-  planning scenario first, ask the creation scope once (goal is the default),
+  Design test scenarios (TS) and test cases (TC) as documents only: ask on every
+  run whether to derive scenarios from planning docs, project code, or both, get
+  the flow confirmed, ask the creation scope once (goal is the default),
   write each case with a creation basis (goal, risk, requirement, logic,
   quality) and a test difficulty, check with the person who will run it before
   confirming. No execution, no verdicts. Use when the user asks to design or
@@ -12,13 +13,27 @@ description: >-
 
 # 테스트 설계 (시나리오·케이스 생성)
 
-확정된 기획 시나리오를 바탕으로 **테스트 시나리오(TS)와 테스트 케이스(TC)를 문서로 만든다.** 실행·판정은 `test-run`의 일이다. 이 스킬은 단독으로 설치해도 동작한다.
+사용자가 확정한 시나리오(흐름·완료 조건)를 바탕으로 **테스트 시나리오(TS)와 테스트 케이스(TC)를 문서로 만든다.** 실행·판정은 `test-run`의 일이다. 이 스킬은 단독으로 설치해도 동작한다.
 
 ## 순서 (앞 단계가 끝나야 다음 단계)
 
-1. **기획 시나리오 확정**(사용자 흐름·완료 조건). 확정 전이면 `[확인 필요]`로 알리고 TS를 쓰지 않는다. '확정됐다'고만 하고 흐름·완료 조건이 요청에 없으면 그 내용(위치나 요약)을 요청하고, 이름만으로 세부 목표를 지어내지 않는다.
+1. **근거 질문 → 시나리오 확정**(사용자 흐름·완료 조건). 아래 「근거 질문」을 먼저 한다. 확정 전이면 `[확인 필요]`로 알리고 TS를 쓰지 않는다(코드에서 뽑은 것은 후보로 대화에만 보인다). '확정됐다'고만 하고 흐름·완료 조건이 요청에 없으면 그 내용(위치나 요약)을 요청하고, 이름만으로 세부 목표를 지어내지 않는다.
 2. **TS 작성** — 목표와 세부 목표(목표1…)를 적는다(세부 목표는 항목마다 줄을 바꾼 목록). 목표를 모르면 `[확인 필요]`, 목표가 없으면 확정하지 않는다.
 3. **생성 범위 질문** (아래) → **TC 작성** → **확정 전 확인** → **확정**.
+
+## 근거 질문 (스킬이 실행될 때마다)
+
+**스킬이 실행될 때마다** 시나리오를 무엇으로 뽑을지 먼저 묻는다. 요청에 근거가 적혀 있거나 이전 실행에서 답했어도 다시 묻는다. 답을 받기 전에는 시나리오를 뽑지 않는다.
+
+| 선택 | 뽑는 법 | 알아둘 점 |
+|---|---|---|
+| 기획 문서 | 흐름·완료 조건을 문서에서 가져온다 | 문서에 없는 예외는 빠진다 |
+| 프로젝트 코드 | 코드에서 흐름·완료 조건 후보를 만든다 | 구현이 빠진 기능은 못 찾는다 |
+| 둘 다 (문서가 있으면 추천) | 문서로 기대 결과를 정하고 코드로 예외를 채운다 | 서로 다르면 둘 다 보여 주고 확인받는다 |
+
+- 고른 근거를 문서 머리 `시나리오 근거`에 적는다.
+- 어느 쪽이든 사용자가 흐름과 완료 조건을 확정하기 전에는 TS·TC를 쓰지 않는다.
+- 코드 동작이 의도와 달라 보이면 기대 결과로 삼지 않고 `[확인 필요: 의도]`로 묻는다.
 
 ## 생성 범위 질문 (TC를 만들기 전에 시나리오당 한 번)
 
@@ -103,6 +118,7 @@ description: >-
 
 ## 하지 않는 것
 
+- 운영 환경을 대상으로 하는 케이스는 만들지 않는다
 - 테스트 실행, 판정 기록, 결함 확정, 제품 코드·설정 변경(실행·판정은 `test-run` 스킬의 일)
 - 폐기·목록 관리, 집계·목표 달성 계산(이 스킬 범위 밖)
 - 근거 없는 케이스 만들기(어느 기준에도 못 맞추면 그 케이스는 만들지 않는다)
