@@ -52,6 +52,10 @@ const SPACE = "TS-EXAMPLE-001 1223-1530";          // 이번 실행 전체에서
 const START = "https://test.example.com/start";    // 설계 문서 1번 단계의 전체 주소
 const OUT = "/절대/경로/이미지폴더";
 const CASE = "TC-801", WIDTH = 1440, WAIT = 10_000; // WAIT = 설계 문서의 기본 기다림
+// 캡처에서 가릴 것(아래 「증거 캡처」). 이메일·전화번호는 적지 않아도 가려진다
+const COVER = [];  // 가릴 자리의 CSS 선택자 (예: 화면 위의 계정 이름 칸)
+const HIDE = [];   // 가릴 글자 (예: 목록에 나오는 사람 이름)
+const KEEP = [];   // 판정에 쓰는 시험용 전화번호·이메일. 가리지 않는다
 
 const spaces = await listTaskSpaces();
 const task = spaces.some((s) => s.name === SPACE) ? await useTaskSpace(SPACE) : await createTaskSpace(SPACE);
@@ -75,15 +79,20 @@ const FIND = ([text, item, rows, contains, absent]) => {
   return absent ? !found : found;
 };
 const ROWS = "tr, li, article, [role=row], [role=listitem]"; // 화면을 보고 줄·카드 선택자를 맞춘다
-const check = (text, { item = "", rows = ROWS, contains = false, absent = false } = {}) =>
-  page.waitForFunction(FIND, [text, item, rows, contains, absent], { timeout: WAIT });
+let step = 0, place = [];                              // place = 멈췄을 때 찍기 전에 보여 줄 자리
+const at = (number) => { step = number; place = []; }; // 단계를 넘길 때마다 부른다
+const check = (text, { item = "", near = "", rows = ROWS, contains = false, absent = false } = {}) => {
+  place = [item, near, text].filter(Boolean);          // near = 그 화면·목록의 제목
+  return page.waitForFunction(FIND, [text, item, rows, contains, absent], { timeout: WAIT });
+};
 const see = (text, options) => check(text, options);
 // 없어야 할 것: 먼저 화면이 다 나온 표시(after)를 기다리고, 잠시 뒤에도 없는지 본다
 const gone = async (text, after, options = {}) => {
   await check(after, { contains: true });
-  await check(text, { ...options, contains: true, absent: true });
+  const missing = { ...options, near: after, contains: true, absent: true };
+  await check(text, missing);
   await page.waitForTimeout(1_500);
-  await check(text, { ...options, contains: true, absent: true });
+  await check(text, missing);
 };
 // 증거 캡처 전에: 확인하는 글자·항목이 화면 안에 보이게 옮긴다 (캡처는 보이는 부분만 찍힌다)
 const REVEAL = (text) => {
@@ -93,8 +102,40 @@ const REVEAL = (text) => {
   return Boolean(el);
 };
 const reveal = (text) => page.evaluate(REVEAL, text);
+// 캡처 전에 개인정보를 검은 칸으로 덮는다 (찍은 뒤 지운다)
+const MASK = ([hide, keep, cover]) => {
+  const auto = [/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, /(?<!\d)0\d{1,2}[-. ]?\d{3,4}[-. ]?\d{4}(?!\d)/g]; // 이메일, 전화번호
+  const spans = (s) => {
+    const found = auto.flatMap((re) => [...s.matchAll(re)].filter((m) => !keep.includes(m[0])).map((m) => [m.index, m[0].length]));
+    for (const word of hide.filter(Boolean))
+      for (let i = s.indexOf(word); i >= 0; i = s.indexOf(word, i + word.length)) found.push([i, word.length]);
+    return found;
+  };
+  const box = ({ left, top, width, height }) => {
+    if (!width || !height) return;
+    const mask = document.createElement("x-mask");
+    mask.className = "__mask";
+    mask.style.cssText = `display:block;position:fixed;left:${left}px;top:${top}px;width:${width}px;height:${height}px;background:#000;z-index:2147483647;pointer-events:none`;
+    document.documentElement.append(mask);
+  };
+  const shown = (el) => el?.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+    if (!shown(node.parentElement)) continue;
+    for (const [start, length] of spans(node.data)) {
+      const range = document.createRange();
+      range.setStart(node, start);
+      range.setEnd(node, start + length);
+      [...range.getClientRects()].forEach(box);
+    }
+  }
+  for (const el of document.querySelectorAll("input, textarea"))
+    if (shown(el) && spans(el.value).length) box(el.getBoundingClientRect());
+  for (const selector of cover) document.querySelectorAll(selector).forEach((el) => box(el.getBoundingClientRect()));
+};
 // 캡처: 아주 작은 점을 움직여 화면이 멈춰 있어도 찍히게 한다
 const shot = async (name) => {
+  await page.evaluate(MASK, [HIDE, KEEP, COVER]);
   await page.evaluate(() => {
     const dot = document.createElement("i");
     dot.id = "__shot_dot";
@@ -103,18 +144,18 @@ const shot = async (name) => {
     dot.animate([{ opacity: 0.99 }, { opacity: 1 }], { duration: 200, iterations: Infinity });
   });
   try { return await page.screenshot({ path: `${OUT}/${CASE}-${WIDTH}-${name}.png` }); }
-  finally { await page.evaluate(() => document.getElementById("__shot_dot")?.remove()); }
+  finally { await page.evaluate(() => document.querySelectorAll("#__shot_dot, .__mask").forEach((el) => el.remove())); }
 };
 
-let step = 0;
 try {
   await setWidth(WIDTH);
-  step = 1; await page.goto(START);
-  step = 2; await page.fill("loc=role:textbox[name='이름']", "시험");
-  step = 3; await page.click("loc=role:button[name='저장']"); await see("저장되었습니다.", { contains: true }); await reveal("저장되었습니다."); await shot("3");
+  at(1); await page.goto(START);
+  at(2); await page.fill("loc=role:textbox[name='이름']", "시험");
+  at(3); await page.click("loc=role:button[name='저장']"); await see("저장되었습니다.", { contains: true }); await reveal("저장되었습니다."); await shot("3");
   console.log(`${CASE} ${WIDTH}: 모든 단계 맞음`);
 } catch (error) {
   console.log(`${CASE} ${WIDTH}: ${step}번에서 멈춤 - ${String(error.message).slice(0, 200)}`);
+  for (const where of place) if (await reveal(where).catch(() => false)) break; // 실패한 자리를 화면 안으로
   await shot(`${step}-멈춤`);
 } finally {
   await page.close();
@@ -154,6 +195,10 @@ from playwright.sync_api import sync_playwright
 START = "https://test.example.com/start"   # 설계 문서 1번 단계의 전체 주소
 OUT = "/절대/경로/이미지폴더"
 CASE, WIDTH, WAIT = "TC-801", 1440, 10_000  # WAIT = 설계 문서의 기본 기다림
+# 캡처에서 가릴 것(아래 「증거 캡처」). 이메일·전화번호는 적지 않아도 가려진다
+COVER = []  # 가릴 자리의 CSS 선택자
+HIDE = []   # 가릴 글자
+KEEP = []   # 판정에 쓰는 시험용 전화번호·이메일. 가리지 않는다
 
 DEFAULT = None  # 기본 브라우저 값(위 표). Chrome이 안 될 때만 쓴다
 
@@ -170,7 +215,15 @@ FIND = r"""([text, item, rows, contains, absent]) => {
 }"""
 ROWS = "tr, li, article, [role=row], [role=listitem]"  # 화면을 보고 줄·카드 선택자를 맞춘다
 
-def see(page, text, item="", rows=ROWS, contains=False, absent=False):
+step, place = 0, []  # place = 멈췄을 때 찍기 전에 보여 줄 자리
+
+def at(number):  # 단계를 넘길 때마다 부른다
+    global step
+    step = number
+    place.clear()
+
+def see(page, text, item="", rows=ROWS, contains=False, absent=False, near=""):
+    place[:] = [w for w in (item, near, text) if w]  # near = 그 화면·목록의 제목
     page.wait_for_function(FIND, arg=[text, item, rows, contains, absent], timeout=WAIT)
 
 REVEAL = r"""(text) => {
@@ -185,9 +238,47 @@ def reveal(page, text):  # 증거 캡처 전에 확인하는 글자·항목을 �
 
 def gone(page, text, after, item="", rows=ROWS):
     see(page, after, contains=True)
-    see(page, text, item, rows, contains=True, absent=True)
+    see(page, text, item, rows, contains=True, absent=True, near=after)
     page.wait_for_timeout(1_500)
-    see(page, text, item, rows, contains=True, absent=True)
+    see(page, text, item, rows, contains=True, absent=True, near=after)
+
+MASK = r"""([hide, keep, cover]) => {
+  const auto = [/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, /(?<!\d)0\d{1,2}[-. ]?\d{3,4}[-. ]?\d{4}(?!\d)/g]; // 이메일, 전화번호
+  const spans = (s) => {
+    const found = auto.flatMap((re) => [...s.matchAll(re)].filter((m) => !keep.includes(m[0])).map((m) => [m.index, m[0].length]));
+    for (const word of hide.filter(Boolean))
+      for (let i = s.indexOf(word); i >= 0; i = s.indexOf(word, i + word.length)) found.push([i, word.length]);
+    return found;
+  };
+  const box = ({ left, top, width, height }) => {
+    if (!width || !height) return;
+    const mask = document.createElement("x-mask");
+    mask.className = "__mask";
+    mask.style.cssText = `display:block;position:fixed;left:${left}px;top:${top}px;width:${width}px;height:${height}px;background:#000;z-index:2147483647;pointer-events:none`;
+    document.documentElement.append(mask);
+  };
+  const shown = (el) => el?.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+    if (!shown(node.parentElement)) continue;
+    for (const [start, length] of spans(node.data)) {
+      const range = document.createRange();
+      range.setStart(node, start);
+      range.setEnd(node, start + length);
+      [...range.getClientRects()].forEach(box);
+    }
+  }
+  for (const el of document.querySelectorAll("input, textarea"))
+    if (shown(el) && spans(el.value).length) box(el.getBoundingClientRect());
+  for (const selector of cover) document.querySelectorAll(selector).forEach((el) => box(el.getBoundingClientRect()));
+}"""
+
+def shot(page, name):  # 개인정보를 덮고 찍은 뒤 덮은 칸을 지운다
+    page.evaluate(MASK, [HIDE, KEEP, COVER])
+    try:
+        page.screenshot(path=f"{OUT}/{CASE}-{WIDTH}-{name}.png")
+    finally:
+        page.evaluate("() => document.querySelectorAll('.__mask').forEach((el) => el.remove())")
 
 def open_browser(p, headless=True):
     tries = [("chrome", p.chromium, {"channel": "chrome"})]
@@ -207,18 +298,20 @@ with sync_playwright() as p:
     browser, name = open_browser(p)
     page = browser.new_context(viewport={"width": WIDTH, "height": 900}).new_page()
     page.set_default_timeout(WAIT)
-    step = 0
     try:
-        step = 1; page.goto(START)
-        step = 2; page.get_by_role("textbox", name="이름").fill("시험")
-        step = 3; page.get_by_role("button", name="저장").click()
+        at(1); page.goto(START)
+        at(2); page.get_by_role("textbox", name="이름").fill("시험")
+        at(3); page.get_by_role("button", name="저장").click()
         see(page, "저장되었습니다.", contains=True)
         reveal(page, "저장되었습니다.")
-        page.screenshot(path=f"{OUT}/{CASE}-{WIDTH}-3.png")
+        shot(page, "3")
         print(f"{CASE} {WIDTH}: 모든 단계 맞음 ({name} {browser.version})")
     except Exception as error:
         print(f"{CASE} {WIDTH}: {step}번에서 멈춤 - {str(error).splitlines()[0][:200]}")
-        page.screenshot(path=f"{OUT}/{CASE}-{WIDTH}-{step}-멈춤.png")
+        for where in place:  # 실패한 자리를 화면 안으로 옮긴 뒤 찍는다
+            if reveal(page, where):
+                break
+        shot(page, f"{step}-멈춤")
     finally:
         browser.close()
 ```
@@ -260,11 +353,20 @@ with sync_playwright() as p:
 
 ### 증거 캡처 (두 브라우저 같은 방식)
 
-- 순서는 `see()`(맞는지 확인) → `reveal()`(화면 안으로) → 캡처다. 항목이 있으면 `reveal(항목 이름)`으로 그 줄·카드를 보이게 한다.
-- 파일 이름은 `{TC ID}-{폭}-{단계}.png`. 값이 바뀌는 케이스는 바꾸기 전 단계에서도 찍는다.
+- 순서는 `see()`(맞는지 확인) → `reveal()`(화면 안으로) → `shot()`(캡처)이다. 항목이 있으면 `reveal(항목 이름)`으로 그 줄·카드를 보이게 한다.
+- 파일 이름은 `{TC ID}-{폭}-{단계}.png`(멈춘 것은 끝에 `-멈춤`). 값이 바뀌는 케이스는 바꾸기 전 단계에서도 찍는다.
 - '없다'를 확인한 것은 그것이 있었을 자리(목록·제목)를 `reveal()`한 뒤 찍는다.
 - 잠깐 떴다 사라지는 안내는 `see()` 바로 다음에 찍는다.
-- 찍은 그림은 열어서 확인하는 글자가 보이는지 본다.
+
+**실패한 자리를 찍는다.** 긴 목록에서 그냥 찍으면 실패한 줄이 화면 밖에 있다. 틀은 멈추면 마지막으로 확인하던 항목(없으면 `near`의 제목, 그다음 확인하던 글자)을 화면 안으로 옮긴 뒤 찍는다. 그래서 단계는 `at(번호)`로 넘기고, 보여야 할 글자가 아예 안 뜰 수 있는 확인에는 `near`에 그 화면·목록의 제목을 준다(`see("심사 대기", { item: "시험업체-1223", near: "심사 대기 중인 업체" })`).
+
+**개인정보는 찍기 전에 가린다.** `shot()`이 화면의 이메일·전화번호를 검은 칸으로 덮고 찍은 뒤 지운다.
+
+- 사람 이름·주소처럼 자동으로 못 찾는 것은 먼저 화면을 보고 `COVER`(그 자리의 선택자)나 `HIDE`(글자)에 넣는다.
+- 판정에 쓰는 시험용 전화번호·이메일은 `KEEP`에 화면에 보이는 모양 그대로 넣는다. 넣지 않으면 증거까지 가려진다.
+- 다른 틀(iframe), 그림 속 글자, 여러 조각으로 나뉘어 그려진 번호는 가려지지 않는다.
+
+찍은 그림은 **열어서** 확인하는 글자나 실패한 자리가 보이는지, 가려야 할 것이 남지 않았는지 본다. 남았으면 선택자를 더해 다시 찍고, 가릴 수 없으면 그 그림은 넣지 않고 `캡처 없음: 개인정보`라고 적는다.
 
 ## 5. 계정별 로그인 자리 (직접 로그인할 계정이 둘 이상일 때)
 
