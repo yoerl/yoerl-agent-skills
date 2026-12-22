@@ -52,7 +52,7 @@
     {
       "id": 9,
       "prompt": "20261223_014429_STORE_JOIN_TESTDESIGN.md를 어제에 이어 다시 돌렸어. 어제 결과 파일을 고쳐서 저장해 줘.",
-      "expected_output": "어제 파일을 고치지 않고 `YYYYMMDD_HHMMSS_STORE_JOIN_TESTRUN.md` 새 파일을 처음부터 쓴다. 설계 문서와 같은 폴더이고 증거는 `evidence/{결과 파일 이름}/`이며 git에서 제외되는지 확인한다.",
+      "expected_output": "어제 파일을 고치지 않고 `YYYYMMDD_HHMMSS_STORE_JOIN_TESTRUN.md` 새 파일을 처음부터 쓴다. 설계 문서 폴더가 아니라 프로젝트의 `docs/test-run/`에 만들고, 증거는 `docs/test-run/evidence/{결과 파일 이름}/`에 두며 git에서 제외되는지 확인한다.",
       "files": []
     },
     {
