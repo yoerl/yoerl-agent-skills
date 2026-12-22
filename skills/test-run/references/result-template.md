@@ -45,6 +45,8 @@
 - 고칠 곳: {제품 / 설계 문서 / 정해야 함} — {무엇을}
 - 통과 조건: {설계 문서 그대로}
 
+이미지 파일: [docs/test-run/test-screenshot/{결과 파일 이름}/{TC ID}-{폭}-{단계}-멈춤.png](test-screenshot/{결과 파일 이름}/{TC ID}-{폭}-{단계}-멈춤.png)
+
 ![{TC ID} {화면} 실패한 순간](test-screenshot/{결과 파일 이름}/{TC ID}-{폭}-{단계}-멈춤.png)
 
 ## 확인 못 한 것
@@ -58,6 +60,8 @@
 - 어떻게 알았나: {본 것}
 - 모르는 것: {확인하지 못해 모르게 된 것}
 - 푸는 법: 「다음에 할 일」 {번호}번
+
+이미지 파일: [docs/test-run/test-screenshot/{결과 파일 이름}/{파일}.png](test-screenshot/{결과 파일 이름}/{파일}.png)
 
 ![{무엇이 막혔나}](test-screenshot/{결과 파일 이름}/{파일}.png)
 
@@ -77,6 +81,8 @@
 통과 조건: {설계 문서 그대로}
 
 **{PC / 태블릿 / 모바일} · {단계}번 {시점}** — 보여야 할 것: {설계 문서 그대로} → 보인 것: {화면 그대로}
+
+이미지 파일: [docs/test-run/test-screenshot/{결과 파일 이름}/{TC ID}-{폭}-{단계}.png](test-screenshot/{결과 파일 이름}/{TC ID}-{폭}-{단계}.png)
 
 ![{TC ID} {화면} {시점}](test-screenshot/{결과 파일 이름}/{TC ID}-{폭}-{단계}.png)
 
@@ -140,7 +146,8 @@
 **그림과 이유**
 
 - **통과·실패 케이스는 모두 폭마다 통과 조건을 보여 주는 그림이 있어야 한다.** 값이 바뀌면 전·후를 함께 넣는다.
-- 그림은 `![설명](test-screenshot/…)`처럼 결과 파일에서 본 상대 경로로 넣는다. 경로를 글자로만 적지 않는다. 설명에는 대괄호를 쓰지 않는다.
+- 그림은 `![설명](test-screenshot/…)`처럼 결과 파일에서 본 상대 경로로 넣는다. 설명에는 대괄호를 쓰지 않는다.
+- **그림 바로 위에는 그 이미지 파일의 경로를 한 줄 적는다:** `이미지 파일: [{프로젝트 맨 위 폴더 기준 경로}]({결과 파일에서 본 상대 경로})`. 경로를 눌러 원본 그림을 열 수 있게 링크로 쓰고, 경로만 적고 그림을 빼지 않는다. HTML에서는 글자로 남는다.
 - **`확인 못 함`인 케이스는 모두 못 한 이유가 남아야 한다.** 「케이스별 결과」에 한 줄, 「확인 못 한 것」에 상세를 적는다. `막힘` 같은 분류만 적지 않는다.
 - 같은 이유로 못 한 케이스는 한 `이유 N`에 묶고 막힌 화면은 한 번만 넣는다. 중요도가 높은 케이스가 든 이유부터 적는다.
 
@@ -232,9 +239,13 @@
 - 고칠 곳: 제품 — 태블릿 화면의 아래 고정 영역
 - 통과 조건: 할인된 금액으로 주문이 접수된다
 
+이미지 파일: [docs/test-run/test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-002-820-4-멈춤.png](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-002-820-4-멈춤.png)
+
 ![TC-COUPON-002 태블릿 실패한 순간](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-002-820-4-멈춤.png)
 
 **모바일 · 5번 주문한 뒤** — 보여야 할 것: '주문이 접수되었습니다.' → 보인 것: '주문이 접수되었습니다.'
+
+이미지 파일: [docs/test-run/test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-002-390-5.png](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-002-390-5.png)
 
 ![TC-COUPON-002 모바일 주문한 뒤](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-002-390-5.png)
 
@@ -248,6 +259,8 @@
 - 어떻게 알았나: 지정된 계정으로 들어가니 '권한이 없는 계정입니다'가 떴다
 - 모르는 것: 발급한 쿠폰이 목록에 보이는지
 - 푸는 법: 「다음에 할 일」 2번
+
+이미지 파일: [docs/test-run/test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-003-login.png](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-003-login.png)
 
 ![관리자 계정 로그인 거절](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-003-login.png)
 
@@ -269,9 +282,13 @@
 
 **모바일 · 3번 쿠폰 코드를 넣은 뒤** — 보여야 할 것: '1,000원 할인' → 보인 것: '1,000원 할인'
 
+이미지 파일: [docs/test-run/test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-001-390-3.png](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-001-390-3.png)
+
 ![TC-COUPON-001 모바일 쿠폰 코드를 넣은 뒤](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-001-390-3.png)
 
 **태블릿 · 3번 쿠폰 코드를 넣은 뒤** — 보여야 할 것: '1,000원 할인' → 보인 것: '1,000원 할인'
+
+이미지 파일: [docs/test-run/test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-001-820-3.png](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-001-820-3.png)
 
 ![TC-COUPON-001 태블릿 쿠폰 코드를 넣은 뒤](test-screenshot/20261221_103000_COUPON_TESTRUN/TC-COUPON-001-820-3.png)
 
