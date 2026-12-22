@@ -10,17 +10,34 @@
 | 순서 | 브라우저 | 되는지 보는 법 | 돌리는 법 |
 |---|---|---|---|
 | 1 (기본) | 에고 | `ego-browser nodejs -e 'console.log("ego-browser ready")'`가 30초 안에 `ego-browser ready`를 보인다 | 아래 2 |
-| 2 | Chrome | 아래 3의 스크립트가 순서대로 열어 본다 | 아래 3 |
-| 3 | Edge | 〃 | 아래 3 |
-| 4 | Playwright에 든 Chromium | 〃 | 아래 3 |
+| 2 | Chrome | 아래 3의 스크립트가 열어 본다 | 아래 3 |
+| 3 | 그 컴퓨터의 **기본 브라우저** | 아래 「기본 브라우저 알아내기」 | 아래 3 |
 
+**기본 브라우저 알아내기**
+
+| 운영체제 | 명령 |
+|---|---|
+| macOS | `defaults read ~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure LSHandlers`에서 `LSHandlerURLScheme = https`가 있는 묶음의 `LSHandlerRoleAll`(없으면 Safari) |
+| Windows | `reg query "HKCU\\Software\\Microsoft\\Windows\\Shell\\Associations\\UrlAssociations\\https\\UserChoice" /v ProgId` |
+| Linux | `xdg-settings get default-web-browser` |
+
+| 기본 브라우저 | 아래 3의 `DEFAULT` 값 |
+|---|---|
+| Edge | `{"channel": "msedge"}` |
+| Brave 등 Chromium 계열 | `{"executable_path": "그 브라우저 실행 파일"}` |
+| Safari | `"webkit"` (Safari와 같은 엔진이며 Safari 앱은 아니다. 결과에 그렇게 적는다) |
+| Firefox | `"firefox"` (Playwright용 Firefox. 결과에 그렇게 적는다) |
+| 에고·Chrome(이미 실패한 것) 또는 알 수 없음 | `None` |
+
+- 기본 브라우저도 못 쓰면(이미 실패한 것이거나 열리지 않으면) 마지막으로 **Playwright에 든 Chromium**을 쓴다.
+- `webkit`·`firefox`처럼 내려받지 않은 것이 필요하면 `playwright install`로 내려받아도 되는지 한 번 묻는다.
 - 사용자가 브라우저를 정했으면 그것을 쓴다.
 - 실행 중에 에고가 멈추거나 꺼지면 그 케이스를 **처음부터** 다음 브라우저로 다시 한다. 이미 끝난 케이스는 그대로 둔다.
 - 사용자가 에고 화면을 직접 잡으면 넘어가지 않고 멈춘 뒤 묻는다.
 - 쓴 브라우저를 결과 문서 머리의 `브라우저`에 적는다. 에고가 아니면 이유도 적는다.
-- 넷 다 안 되면 `playwright install chromium`으로 내려받아도 되는지 한 번 묻는다.
+- 모두 안 되면 `playwright install chromium`으로 내려받아도 되는지 한 번 묻는다.
 - `webapp-testing`의 `scripts/with_server.py`는 설계 문서에 `로컬 실행` 줄이 있고 서버가 떠 있지 않을 때만 쓴다. 배포된 시험 주소에는 쓰지 않는다.
-- 캡처는 `webapp-testing` 예시의 `/tmp`가 아니라 증거 폴더에 둔다.
+- 캡처는 `webapp-testing` 예시의 `/tmp`가 아니라 증거 폴더(SKILL.md 「결과 파일」)에 둔다.
 
 ## 2. 에고로 돌리기 (기본)
 
@@ -109,12 +126,20 @@ START = "https://test.example.com/start"   # 설계 문서 1번 단계의 전체
 OUT = "/절대/경로/증거폴더"
 CASE, WIDTH, WAIT = "TC-801", 1440, 10_000  # WAIT = 설계 문서의 기본 기다림
 
+DEFAULT = None  # 기본 브라우저 값(위 표). Chrome이 안 될 때만 쓴다
+
 def open_browser(p, headless=True):
-    for channel in ("chrome", "msedge", None):  # None = Playwright에 든 Chromium
+    tries = [("chrome", p.chromium, {"channel": "chrome"})]
+    if DEFAULT in ("webkit", "firefox"):
+        tries.append((f"기본 브라우저({DEFAULT})", getattr(p, DEFAULT), {}))
+    elif DEFAULT:
+        tries.append(("기본 브라우저", p.chromium, DEFAULT))
+    tries.append(("Playwright Chromium", p.chromium, {}))
+    for name, kind, options in tries:
         try:
-            return p.chromium.launch(channel=channel, headless=headless), channel or "chromium"
-        except Exception:
-            continue
+            return kind.launch(headless=headless, **options), name
+        except Exception as error:
+            print(f"{name} 못 씀: {str(error).splitlines()[0][:120]}")
     raise SystemExit("쓸 수 있는 브라우저가 없다")
 
 with sync_playwright() as p:
