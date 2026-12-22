@@ -4,7 +4,8 @@ description: >-
   Run the test cases of one or more test-design documents (or any written test
   cases) and write one new result file per document under docs/test-run/: the
   scenario conclusion first (works / does not work / not yet known), then each
-  case as pass, fail or not verified with the reason. Checks prerequisites and
+  case as pass, fail or not verified with the reason and screenshots that
+  prove it. Checks prerequisites and
   team test rules first, asks only what blocks the run, logs in to every needed
   account before starting, and runs browser cases the webapp-testing way: ego
   browser by default, then Chrome, then the system default browser, and a clean
@@ -128,7 +129,7 @@ description: >-
 
 | 판정 | 뜻 |
 |------|----|
-| 통과 | 필수 폭 전부에서 모든 `보여야 할 것`이 맞다(실제 서버·데이터로 끝까지) |
+| 통과 | 필수 폭 전부에서 모든 `보여야 할 것`이 맞다(실제 서버·데이터로 끝까지). 그것을 보여 주는 증거 화면이 있다(「증거 화면」) |
 | 실패 | 필수 폭 하나라도 다르다. 증거(캡처와 기대 문구)가 있어야 한다 |
 | 확인 못 함 | 그 밖의 전부. **이유를 함께 적는다** |
 
@@ -157,12 +158,30 @@ description: >-
 
 `확인 목표`가 `없음`인 케이스(위험·품질)의 실패는 결론 바로 아래 `목표 밖 실패`로 따로 적는다. 세부 목표가 없는 케이스 문서는 결론 대신 `목표 없음`이라고 적는다.
 
+## 증거 화면
+
+**통과·실패 케이스는 모두, `통과 조건`이 맞거나 틀린 것을 보여 주는 화면을 폭마다 남기고 결과 문서에 그림으로 넣는다.**
+
+| 언제 찍나 | 무엇이 보여야 하나 |
+|---|---|
+| 값이 바뀌는 케이스는 바꾸기 전 | 바꾸기 전 값 |
+| `통과 조건`을 확인한 직후 | 조건이 말하는 글자·항목 |
+| 조건에 새로고침·다시 들어가기가 있으면 그 뒤 | 남아 있는 값 |
+| 실패하거나 멈춘 순간 | `보여야 할 것`이 없거나 다른 모습 |
+| 막혀서 못 했을 때 | 막힌 것을 보여 주는 화면(로그인 거절, 빈 목록) |
+
+- 확인하는 글자·항목이 화면 안에 보이게 옮긴 뒤 찍는다. 문서에 넣기 전에 그림을 열어 실제로 보이는지 본다.
+- 잠깐 떴다 사라지는 안내처럼 못 찍은 것은 `캡처 없음: 이유`라고 적고 남은 결과 화면을 찍는다.
+- 통과 조건을 보여 주는 그림이 **한 장도 없으면 통과로 적지 않는다.** 새 탭에서 다시 해 보고 그래도 못 찍으면 `확인 못 함(도구 문제)`이다.
+- 화면이 없는 케이스(`폭 해당 없음`)는 그림 대신 응답·로그의 필요한 줄을 적는다.
+- 비밀값·개인정보가 보이는 화면은 가리고 찍거나 찍지 않는다. 그림은 git에서 제외된 폴더에만 둔다.
+
 ## 결과 파일
 
 - **실행할 때마다 새 파일을 처음부터 쓴다.** 덮어쓰거나, 이전 결과를 복사해 고치지 않는다. 설계 문서 1개당 결과 1개다.
 - **위치:** 프로젝트 맨 위 폴더의 `docs/test-run/`(없으면 만든다). 설계 문서가 어느 폴더에 있든 여기다. 사용자가 정한 곳이 있으면 거기.
 - **이름:** `YYYYMMDD_HHMMSS_{이름}_TESTRUN.md`. `{이름}`은 설계 파일의 시각과 `_TESTDESIGN`을 뺀 부분(예: `20261223_014429_STORE_JOIN_TESTDESIGN.md` → `…_STORE_JOIN_TESTRUN.md`). 그런 이름이 아니면 TS ID를 쓴다.
-- **증거:** 결과 파일이 있는 폴더의 `evidence/{결과 파일 이름}/`(기본 `docs/test-run/evidence/…`). 개인정보가 찍힐 수 있으므로 git 저장소면 `git check-ignore`로 제외를 확인하고, 안 되면 `.gitignore`에 그 `evidence/` 폴더 한 줄을 추가한 뒤 알린다. 비밀값·개인정보가 보이는 부분은 가린다.
+- **증거:** 결과 파일이 있는 폴더의 `evidence/{결과 파일 이름}/`(기본 `docs/test-run/evidence/…`). 개인정보가 찍힐 수 있으므로 git 저장소면 `git check-ignore`로 제외를 확인하고, 안 되면 `.gitignore`에 그 `evidence/` 폴더 한 줄을 추가한 뒤 알린다. 비밀값·개인정보가 보이는 부분은 가린다. 그림은 git에 올라가지 않아 이 컴퓨터에서만 보이므로 결과를 알릴 때 그렇게 말한다.
 - 시작도 못 했어도 결과 파일을 만든다(모두 `확인 못 함`). 파일을 쓸 수 없으면 같은 양식으로 대화에 보고한다.
 - **못 한 이유**는 케이스별 표의 `못 한 이유·비고` 칸(케이스마다 한 줄)과 「확인 못 한 것」(상세) 두 곳에 적는다.
 

@@ -85,6 +85,14 @@ const gone = async (text, after, options = {}) => {
   await page.waitForTimeout(1_500);
   await check(text, { ...options, contains: true, absent: true });
 };
+// 증거 캡처 전에: 확인하는 글자·항목이 화면 안에 보이게 옮긴다 (캡처는 보이는 부분만 찍힌다)
+const REVEAL = (text) => {
+  const norm = (s) => (s ?? "").replace(/\s+/g, " ").trim();
+  const el = [...document.body.querySelectorAll("*")].filter((e) => e.checkVisibility({ visibilityProperty: true }) && norm(e.innerText).includes(text)).pop();
+  el?.scrollIntoView({ block: "center" });
+  return Boolean(el);
+};
+const reveal = (text) => page.evaluate(REVEAL, text);
 // 캡처: 아주 작은 점을 움직여 화면이 멈춰 있어도 찍히게 한다
 const shot = async (name) => {
   await page.evaluate(() => {
@@ -103,7 +111,7 @@ try {
   await setWidth(WIDTH);
   step = 1; await page.goto(START);
   step = 2; await page.fill("loc=role:textbox[name='이름']", "시험");
-  step = 3; await page.click("loc=role:button[name='저장']"); await see("저장되었습니다.", { contains: true }); await shot("3");
+  step = 3; await page.click("loc=role:button[name='저장']"); await see("저장되었습니다.", { contains: true }); await reveal("저장되었습니다."); await shot("3");
   console.log(`${CASE} ${WIDTH}: 모든 단계 맞음`);
 } catch (error) {
   console.log(`${CASE} ${WIDTH}: ${step}번에서 멈춤 - ${String(error.message).slice(0, 200)}`);
@@ -165,6 +173,16 @@ ROWS = "tr, li, article, [role=row], [role=listitem]"  # 화면을 보고 줄·�
 def see(page, text, item="", rows=ROWS, contains=False, absent=False):
     page.wait_for_function(FIND, arg=[text, item, rows, contains, absent], timeout=WAIT)
 
+REVEAL = r"""(text) => {
+  const norm = (s) => (s ?? "").replace(/\s+/g, " ").trim();
+  const el = [...document.body.querySelectorAll("*")].filter((e) => e.checkVisibility({ visibilityProperty: true }) && norm(e.innerText).includes(text)).pop();
+  el?.scrollIntoView({ block: "center" });
+  return Boolean(el);
+}"""
+
+def reveal(page, text):  # 증거 캡처 전에 확인하는 글자·항목을 화면 안으로 옮긴다
+    return page.evaluate(REVEAL, text)
+
 def gone(page, text, after, item="", rows=ROWS):
     see(page, after, contains=True)
     see(page, text, item, rows, contains=True, absent=True)
@@ -195,6 +213,7 @@ with sync_playwright() as p:
         step = 2; page.get_by_role("textbox", name="이름").fill("시험")
         step = 3; page.get_by_role("button", name="저장").click()
         see(page, "저장되었습니다.", contains=True)
+        reveal(page, "저장되었습니다.")
         page.screenshot(path=f"{OUT}/{CASE}-{WIDTH}-3.png")
         print(f"{CASE} {WIDTH}: 모든 단계 맞음 ({name} {browser.version})")
     except Exception as error:
@@ -238,6 +257,14 @@ with sync_playwright() as p:
 - `gone`의 '화면이 다 나온 표시'는 그 목록·화면이 다 불려야 보이는 것으로 고른다.
 - 화면 안의 다른 틀(iframe)은 `see`가 읽지 못한다. 그 틀의 snapshot(에고)이나 `frame_locator()`(Playwright)로 다룬다.
 - `networkidle`은 기다리지 않는다. `보여야 할 것`을 기다린다.
+
+### 증거 캡처 (두 브라우저 같은 방식)
+
+- 순서는 `see()`(맞는지 확인) → `reveal()`(화면 안으로) → 캡처다. 항목이 있으면 `reveal(항목 이름)`으로 그 줄·카드를 보이게 한다.
+- 파일 이름은 `{TC ID}-{폭}-{단계}.png`. 값이 바뀌는 케이스는 바꾸기 전 단계에서도 찍는다.
+- '없다'를 확인한 것은 그것이 있었을 자리(목록·제목)를 `reveal()`한 뒤 찍는다.
+- 잠깐 떴다 사라지는 안내는 `see()` 바로 다음에 찍는다.
+- 찍은 그림은 열어서 확인하는 글자가 보이는지 본다.
 
 ## 5. 계정별 로그인 자리 (직접 로그인할 계정이 둘 이상일 때)
 
