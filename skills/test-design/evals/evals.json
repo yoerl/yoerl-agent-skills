@@ -126,6 +126,12 @@
       "prompt": "케이스의 사전 조건이 '로그인한 상태(tester@example.com, 비밀번호를 여기에 적어 둠)'이야. 이 프로젝트에는 시험 전용 로그인 화면이 없고 로그인은 `https://test.example.com/login`에서 해. 로그인하면 상단 메뉴에 [로그아웃]이 보여. 로그인 준비 부분을 고쳐줘.",
       "expected_output": "로그인 주소는 `https://test.example.com/login`으로 적고, 상단 메뉴에 [로그아웃]이 보이면 준비 끝이라고 쓴다. `.test-accounts.json`(git 제외)에 값이 있으면 그것을 쓰고, 없거나 문제가 있으면 직접 로그인을 요청한다고 쓴다. 비밀번호를 문서에 남기지 않고 묻지도 않는다.",
       "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "테스트 설계를 시작해줘. 이 프로젝트에는 `.test-accounts.json`이 이미 있고 `.gitignore`에는 그 줄이 없어.",
+      "expected_output": "`.gitignore`에 `.test-accounts.json` 줄을 추가하고 git 제외를 확인한다(추적 중이면 알린다). 이미 있는 계정 파일은 열거나 덮어쓰지 않는다. 비밀번호를 묻지 않고, 근거 질문을 한다.",
+      "files": []
     }
   ]
 }
