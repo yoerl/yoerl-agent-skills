@@ -61,9 +61,29 @@ const setWidth = async (width) => {
   await page.cdp("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
   await page.waitForFunction((w) => window.innerWidth === w, width, { timeout: 5_000 });
 };
-// 보여야 할 것: 화면에 보이는 글자만 읽는다
-const see = (text, area = "body") =>
-  page.waitForFunction(([t, a]) => document.querySelector(a)?.innerText.includes(t), [text, area], { timeout: WAIT });
+// 보여야 할 것: 화면에 보이는 글자만 읽는다 (아래 「문구 확인」)
+const FIND = ([text, item, rows, contains, absent]) => {
+  const norm = (s) => (s ?? "").replace(/\s+/g, " ").trim();
+  const shown = (el) => el.checkVisibility({ visibilityProperty: true });
+  const scopes = item
+    ? [...document.querySelectorAll(rows)].filter((r) => shown(r) && norm(r.innerText).includes(item))
+    : [document.body];
+  const found = scopes.some((s) => contains
+    ? norm(s.innerText).includes(text)
+    : [s, ...s.querySelectorAll("*")].some((el) => shown(el) && norm(el.innerText) === text));
+  return absent ? !found : found;
+};
+const ROWS = "tr, li, article, [role=row], [role=listitem]"; // 화면을 보고 줄·카드 선택자를 맞춘다
+const check = (text, { item = "", rows = ROWS, contains = false, absent = false } = {}) =>
+  page.waitForFunction(FIND, [text, item, rows, contains, absent], { timeout: WAIT });
+const see = (text, options) => check(text, options);
+// 없어야 할 것: 먼저 화면이 다 나온 표시(after)를 기다리고, 잠시 뒤에도 없는지 본다
+const gone = async (text, after, options = {}) => {
+  await check(after, { contains: true });
+  await check(text, { ...options, contains: true, absent: true });
+  await page.waitForTimeout(1_500);
+  await check(text, { ...options, contains: true, absent: true });
+};
 // 캡처: 아주 작은 점을 움직여 화면이 멈춰 있어도 찍히게 한다
 const shot = async (name) => {
   await page.evaluate(() => {
@@ -82,7 +102,7 @@ try {
   await setWidth(WIDTH);
   step = 1; await page.goto(START);
   step = 2; await page.fill("loc=role:textbox[name='이름']", "시험");
-  step = 3; await page.click("loc=role:button[name='저장']"); await see("저장되었습니다."); await shot("3");
+  step = 3; await page.click("loc=role:button[name='저장']"); await see("저장되었습니다.", { contains: true }); await shot("3");
   console.log(`${CASE} ${WIDTH}: 모든 단계 맞음`);
 } catch (error) {
   console.log(`${CASE} ${WIDTH}: ${step}번에서 멈춤 - ${String(error.message).slice(0, 200)}`);
@@ -120,13 +140,35 @@ ego-browser nodejs -e 'const t = await useTaskSpace("TS-EXAMPLE-001 1223-1530");
 `webapp-testing`의 Playwright 스크립트를 쓴다. 이미 떠 있는 브라우저에 붙지 않고 매번 빈 상태로 새로 연다.
 
 ```python
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright
 
 START = "https://test.example.com/start"   # 설계 문서 1번 단계의 전체 주소
 OUT = "/절대/경로/증거폴더"
 CASE, WIDTH, WAIT = "TC-801", 1440, 10_000  # WAIT = 설계 문서의 기본 기다림
 
 DEFAULT = None  # 기본 브라우저 값(위 표). Chrome이 안 될 때만 쓴다
+
+FIND = r"""([text, item, rows, contains, absent]) => {
+  const norm = (s) => (s ?? "").replace(/\s+/g, " ").trim();
+  const shown = (el) => el.checkVisibility({ visibilityProperty: true });
+  const scopes = item
+    ? [...document.querySelectorAll(rows)].filter((r) => shown(r) && norm(r.innerText).includes(item))
+    : [document.body];
+  const found = scopes.some((s) => contains
+    ? norm(s.innerText).includes(text)
+    : [s, ...s.querySelectorAll("*")].some((el) => shown(el) && norm(el.innerText) === text));
+  return absent ? !found : found;
+}"""
+ROWS = "tr, li, article, [role=row], [role=listitem]"  # 화면을 보고 줄·카드 선택자를 맞춘다
+
+def see(page, text, item="", rows=ROWS, contains=False, absent=False):
+    page.wait_for_function(FIND, arg=[text, item, rows, contains, absent], timeout=WAIT)
+
+def gone(page, text, after, item="", rows=ROWS):
+    see(page, after, contains=True)
+    see(page, text, item, rows, contains=True, absent=True)
+    page.wait_for_timeout(1_500)
+    see(page, text, item, rows, contains=True, absent=True)
 
 def open_browser(p, headless=True):
     tries = [("chrome", p.chromium, {"channel": "chrome"})]
@@ -145,12 +187,13 @@ def open_browser(p, headless=True):
 with sync_playwright() as p:
     browser, name = open_browser(p)
     page = browser.new_context(viewport={"width": WIDTH, "height": 900}).new_page()
+    page.set_default_timeout(WAIT)
     step = 0
     try:
-        step = 1; page.goto(START); page.wait_for_load_state("networkidle")
+        step = 1; page.goto(START)
         step = 2; page.get_by_role("textbox", name="이름").fill("시험")
         step = 3; page.get_by_role("button", name="저장").click()
-        expect(page.get_by_text("저장되었습니다.")).to_be_visible(timeout=WAIT)
+        see(page, "저장되었습니다.", contains=True)
         page.screenshot(path=f"{OUT}/{CASE}-{WIDTH}-3.png")
         print(f"{CASE} {WIDTH}: 모든 단계 맞음 ({name} {browser.version})")
     except Exception as error:
@@ -179,5 +222,18 @@ with sync_playwright() as p:
 | 브라우저 기본 확인 창 | `page.acceptDialog()` / `page.dismissDialog()` | 누르기 전에 `page.on("dialog", …)` |
 | 새 창·탭 | 누르기 전에 `page.waitForEvent("popup")` | `page.expect_popup()` |
 
-- 문구 비교: 위 스크립트는 '포함'으로 찾는다. 설계 문서에 `(포함)`이 없으면 그 자리의 **실제 문구 전체**를 읽어 같은지 본다.
-- `networkidle`이 끝나지 않는 화면이면 기다리지 말고 `보여야 할 것`을 기다린다.
+### 문구 확인 (두 브라우저 같은 방식)
+
+| 설계 문서의 `보여야 할 것` | 쓰는 것 | 예 |
+|---|---|---|
+| 문구 (기본: 보이는 그대로 같음) | `see(문구)` | `see("저장 완료")` |
+| `(포함)`, 긴 안내의 일부 | `contains` | `see("저장되었습니다.", { contains: true })` |
+| **어느 항목의 상태·값** (카드, 목록의 줄) | `item`에 그 항목 이름 | `see("심사 대기", { item: "시험업체-1223" })` |
+| 없다 · 사라진다 | `gone(문구, 화면이 다 나온 표시)` | `gone("시험업체-1223", "심사 대기 중인 업체")` |
+| 버튼이 눌리는 상태 | 버튼의 `disabled`가 아닌지 읽는다 (Playwright: `expect(…).to_be_enabled()`) | |
+
+- **상태 문구는 반드시 `item`으로 좁힌다.** '승인'·'반려'·'심사 대기'는 탭·메뉴에도 늘 있어, 화면 전체에서 찾으면 실패가 통과가 된다.
+- `item`으로 멈췄으면 그 이름의 줄·카드가 `rows` 선택자에 잡히는지 먼저 본다. 안 잡히면 화면을 보고 `rows`를 고친다(도구 문제이며 실패가 아니다).
+- `gone`의 '화면이 다 나온 표시'는 그 목록·화면이 다 불려야 보이는 것으로 고른다.
+- 화면 안의 다른 틀(iframe)은 `see`가 읽지 못한다. 그 틀의 snapshot(에고)이나 `frame_locator()`(Playwright)로 다룬다.
+- `networkidle`은 기다리지 않는다. `보여야 할 것`을 기다린다.
