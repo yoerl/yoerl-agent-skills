@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""테스트 결과 문서(md)를 점검하고, 그림까지 담은 고객용 HTML 1개를 만든다.
+"""테스트 결과 문서(md)의 건수·그림·링크를 점검한다. 파일을 만들거나 고치지 않는다.
 
 쓰는 법 (markdown-it-py가 필요하다)
-  python customer_html.py 결과.md                    -> 결과.html
-  python customer_html.py 요약.md 결과1.md 결과2.md   -> 요약.html (한 파일에 모두 담는다)
+  python check_result.py 결과.md
+  python check_result.py 요약.md 결과1.md 결과2.md
 
-- 「작업자 기록」 절은 넣지 않는다.
-- '고칠 것'이 있으면 HTML을 만들지 않고 알린다(끝 코드 1).
-- 인터넷에 접속하지 않는다. 결과 문서 폴더 밖의 파일은 담지 않는다.
+- '고칠 것'이 있으면 끝 코드 1, 없으면 0.
+- 「작업자 기록」 절은 점검하지 않는다.
 """
-import base64
 import re
 import sys
-from html import escape
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -21,38 +18,14 @@ from markdown_it import MarkdownIt
 WORKER_SECTION = "작업자 기록"
 RESULTS = ("확인 못 함", "실패", "통과")
 NO_IMAGE = "캡처 없음"
-IMAGE_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".webp")
 WEB_ADDRESS = re.compile(r"[a-z][a-z0-9+.-]*:", re.I)
 LEAKS = {
     "주소": re.compile(r"https?://|localhost:\d+"),
     "이메일": re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"),
     "전화번호": re.compile(r"(?<!\d)0\d{1,2}[-. ]\d{3,4}[-. ]\d{4}(?!\d)"),
 }
-BADGE = {"됨": "ok", "안 됨": "no", "아직 모름": "wait"}
-BIG_MB = 20
-
-# 화면에서 읽어 적은 글자에 태그가 섞여 있어도 글자로만 보이게 html은 끈다
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
-
-STYLE = """
-body{margin:0;background:#f3f5f7;color:#1f2328;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-article{box-sizing:border-box;max-width:960px;margin:24px auto;padding:32px 40px;background:#fff;border:1px solid #d8dee4;border-radius:12px}
-h1{margin:0 0 .5em;font-size:1.6em;line-height:1.35}
-h1 span{display:inline-block;padding:0 .45em;border-radius:.3em}
-.ok{background:#dafbe1;color:#116329}.no{background:#ffebe9;color:#a40e26}.wait{background:#e7ebef;color:#424a53}
-h2{margin:1.8em 0 .6em;padding-bottom:.3em;border-bottom:1px solid #d8dee4;font-size:1.25em}
-h3{margin:1.8em 0 .2em;font-size:.9em;color:#59636e}
-p,ul,ol{margin:0 0 .9em}ul,ol{padding-left:1.4em}
-table{display:block;overflow-x:auto;margin:0 0 1em;border-collapse:collapse}
-th,td{padding:7px 12px;border:1px solid #d8dee4;text-align:left;vertical-align:top;overflow-wrap:normal}
-th{background:#f6f8fa;white-space:nowrap}
-td a{white-space:nowrap}
-code{padding:.1em .3em;border-radius:4px;background:#eff1f3;font-size:.9em}
-img{display:block;max-width:100%;border:1px solid #d8dee4;border-radius:6px}
-a{color:#0969da}
-@media(max-width:600px){article{margin:0;padding:20px 16px;border:0;border-radius:0}article+article{border-top:8px solid #f3f5f7}}
-@media print{body{background:#fff}article{max-width:none;margin:0;padding:0;border:0}article+article{break-before:page}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
-"""
 
 
 def slug(title):
@@ -65,11 +38,10 @@ def text_of(inline):
 
 
 class Doc:
-    def __init__(self, path, number):
+    def __init__(self, path):
         self.path = Path(path).resolve()
-        self.prefix = f"d{number}-"  # 여러 문서를 한 파일에 담을 때 링크가 섞이지 않게 한다
         self.tokens, self.sections, self.hidden = [], {}, set()
-        self.problems, self.notes, self.images = [], [], 0
+        self.problems, self.notes = [], []
         source = MD.parse(self.path.read_text(encoding="utf-8"))
         skip = False
         for i, token in enumerate(source):
@@ -87,7 +59,6 @@ class Doc:
                 while name in self.sections:
                     n += 1
                     name = f"{base}-{n}"
-                token.attrSet("id", self.prefix + name)
                 body = self.sections[name] = []
             elif body is not None:
                 body.append(token)
@@ -183,59 +154,34 @@ class Doc:
                 if pattern.search(token.content):
                     self.notes.append(f"{line}번째 줄 부근: 고객이 볼 부분에 {name}이(가) 있다")
 
-    def pack(self, docs):
-        """링크를 한 파일 안의 자리로 바꾸고 그림을 담는다."""
-        packed = {doc.path: doc for doc in docs}
+    def check_links(self, docs):
+        """링크가 갈 곳이 있고 그림 파일이 있는지 본다."""
+        given = {doc.path: doc for doc in docs}
         for token in self.tokens:
-            opened = []
             for child in token.children or []:
                 if child.type == "link_open":
-                    opened.append(self.link(unquote(child.attrGet("href") or ""), packed))
-                    if opened[-1]:
-                        child.attrSet("href", opened[-1])
-                    else:
-                        blank(child)
-                elif child.type == "link_close" and not opened.pop():
-                    blank(child)
+                    self.check_link(unquote(child.attrGet("href") or ""), given)
                 elif child.type == "image":
-                    self.embed(child)
+                    self.check_image(unquote(child.attrGet("src") or ""))
 
-    def link(self, href, packed):
-        """HTML에서 쓸 주소. 갈 곳이 고객에게 없으면 None(글자만 남긴다)."""
+    def check_link(self, href, given):
         if WEB_ADDRESS.match(href):
-            return href
+            return
         name, _, place = href.partition("#")
         target = (self.path.parent / name).resolve() if name else self.path
-        doc = packed.get(target)
+        doc = given.get(target)
         if doc is None:
             if not target.exists():
                 self.problems.append(f"링크한 파일이 없다: {href}")
-            return None
-        if not place:
-            return f"#{doc.prefix}top"
-        if place in doc.sections:
-            return f"#{doc.prefix}{place}"
-        if place not in doc.hidden:
+        elif place and place not in doc.sections and place not in doc.hidden:
             self.problems.append(f"눌러도 갈 곳이 없는 링크: {href}")
-        return None
 
-    def embed(self, image):
-        src = unquote(image.attrGet("src") or "")
+    def check_image(self, src):
         file = (self.path.parent / src).resolve()
-        kind = IMAGE_TYPES.get(file.suffix.lower())
-        if WEB_ADDRESS.match(src) or not kind or self.path.parent not in file.parents:
+        if WEB_ADDRESS.match(src) or file.suffix.lower() not in IMAGE_TYPES or self.path.parent not in file.parents:
             self.problems.append(f"결과 문서 폴더 안의 그림이 아니다: {src}")
         elif not file.is_file():
             self.problems.append(f"그림 파일이 없다: {src}")
-        else:
-            image.attrSet("src", f"data:{kind};base64,{base64.b64encode(file.read_bytes()).decode()}")
-            self.images += 1
-
-    def html(self):
-        body = MD.renderer.render(self.tokens, MD.options, {})
-        badge = lambda m: f'{m[1]}<span class="{BADGE[m[2]]}">{m[2]}</span></h1>'
-        body = re.sub(r"(<h1[^>]*>[^<]*: )(안 됨|됨|아직 모름)</h1>", badge, body, count=1)
-        return f'<article id="{self.prefix}top">\n{body}</article>\n'
 
 
 def is_evidence(token):
@@ -257,35 +203,21 @@ def main(paths):
     if not paths:
         print(__doc__)
         return 2
-    docs = [Doc(path, number) for number, path in enumerate(paths, 1)]
+    docs = [Doc(path) for path in paths]
     docs[0].check_summary(docs[1:])
     for doc in docs:
         doc.check_cases()
         doc.check_leaks()
-        doc.pack(docs)
+        doc.check_links(docs)
     for doc in docs:
         for line in dict.fromkeys(doc.problems):
             print(f"고칠 것 | {doc.path.name} | {line}")
         for line in dict.fromkeys(doc.notes):
             print(f"볼 것   | {doc.path.name} | {line}")
     if any(doc.problems for doc in docs):
-        print("HTML을 만들지 않았다. 결과 문서를 고친 뒤 다시 돌린다.")
+        print("고칠 것이 있다. 결과 문서를 고친 뒤 다시 돌린다.")
         return 1
-    title = next((text_of(docs[0].tokens[i + 1]) for i, t in enumerate(docs[0].tokens) if t.tag == "h1"), docs[0].path.stem)
-    page = (
-        '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'\">\n"
-        f"<title>{escape(title)}</title>\n<style>{STYLE}</style>\n</head>\n<body>\n"
-        + "".join(doc.html() for doc in docs)
-        + "</body>\n</html>\n"
-    )
-    out = docs[0].path.with_suffix(".html")
-    out.write_text(page, encoding="utf-8")
-    size = out.stat().st_size / 1_000_000
-    print(f"만들었다: {out} (그림 {sum(doc.images for doc in docs)}장, {size:.1f}MB)")
-    if size > BIG_MB:
-        print(f"볼 것   | {BIG_MB}MB가 넘어 메일로 보내기 어려울 수 있다")
+    print(f"점검 통과: 문서 {len(docs)}개")
     return 0
 
 

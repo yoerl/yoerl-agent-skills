@@ -5,8 +5,7 @@ description: >-
   cases) and write result files under docs/test-run/ that a customer can read:
   conclusion (works / does not work / not yet known) and counts first, next
   actions with owners, each case as pass, fail or not verified with the reason
-  and screenshots, one summary page when several documents ran, and one HTML
-  file with the pictures to send. Checks prerequisites and team test rules
+  and screenshots, and one summary page when several documents ran. Checks prerequisites and team test rules
   first, asks only what blocks the run, logs in to every needed account before
   starting, and runs browser cases the webapp-testing way: ego browser by
   default, then Chrome, then the system default browser, and a clean empty
@@ -26,7 +25,7 @@ description: >-
 3. 막히는 것과 직접 로그인할 계정을 **한 번에** 묻는다.
 4. **필요한 계정에 모두 로그인된 것을 확인한 뒤** 실행한다([references/browser.md](references/browser.md)).
 5. 결과 파일을 `docs/test-run/`에 새로 만든다([references/result-template.md](references/result-template.md)). 설계 문서가 2개 이상이면 전체 요약도 만든다.
-6. 「고객용 HTML」을 만든다. 만들면서 건수·그림·링크가 점검된다.
+6. 「결과 점검」으로 건수·그림·링크를 확인한다.
 7. 결론과 건수, 다음에 할 일(누가), 고객이 정할 것, 파일 경로를 짧게 알린다.
 
 ## 설계 문서에서 읽을 것
@@ -199,23 +198,21 @@ description: >-
 - 시작도 못 했어도 결과 파일을 만든다(모두 `확인 못 함`). 파일을 쓸 수 없으면 같은 양식으로 대화에 보고한다.
 - **못 한 이유**는 케이스별 표의 `못 한 이유·비고` 칸(케이스마다 한 줄)과 「확인 못 한 것」(상세) 두 곳에 적는다.
 
-## 고객용 HTML
+## 결과 점검
 
-결과 문서를 다 쓴 뒤, 그림까지 담은 **HTML 파일 1개**를 만든다. 고객은 git이나 이 컴퓨터의 그림 폴더를 볼 수 없으므로 이 파일 하나를 보내면 되게 한다. 이 스킬 폴더의 `scripts/customer_html.py`를 쓴다.
+결과 문서를 다 쓴 뒤 이 스킬 폴더의 `scripts/check_result.py`로 건수·그림·링크를 확인한다.
 
 ```bash
 # 설계 문서가 1개
-uv run --no-project --with markdown-it-py python {이 스킬 폴더}/scripts/customer_html.py {결과}.md
+uv run --no-project --with markdown-it-py python {이 스킬 폴더}/scripts/check_result.py {결과}.md
 # 2개 이상: 전체 요약을 맨 앞에
-uv run --no-project --with markdown-it-py python {이 스킬 폴더}/scripts/customer_html.py {요약}.md {결과1}.md {결과2}.md
+uv run --no-project --with markdown-it-py python {이 스킬 폴더}/scripts/check_result.py {요약}.md {결과1}.md {결과2}.md
 ```
 
 - `uv`가 없으면 `markdown-it-py`가 있는 파이썬으로 돌리거나 프로젝트 밖 임시 venv에 설치해 돌린다.
-- `고칠 것`이 나오면 HTML이 만들어지지 않는다. **결과 문서(md)를 고치고** 다시 돌린다. `볼 것`(고객이 볼 부분의 주소·이메일·전화번호)은 확인해서 「작업자 기록」으로 옮기거나 가린다.
-- 「작업자 기록」은 HTML에 들어가지 않는다.
-- HTML에는 그림이 들어 있으므로 그림 폴더처럼 git에서 제외한다(`git check-ignore`로 확인, 안 되면 `.gitignore`에 `docs/test-run/*.html` 한 줄).
-- 만들 수 없으면 이유를 알리고 md를 결과로 둔다.
-- **고객에게 보내는 것은 사용자가 한다.** 파일 경로를 알려 주고 메일·메신저로 직접 보내지 않는다.
+- `고칠 것`이 나오면 결과 문서를 고치고 다시 돌린다. `볼 것`(고객이 볼 부분의 주소·이메일·전화번호)은 확인해서 「작업자 기록」으로 옮기거나 가린다.
+- 돌릴 수 없으면 건수·그림·링크를 직접 확인하고, 도구로 점검하지 못했다고 알린다.
+- **고객에게 보내는 것은 사용자가 한다.** 메일·메신저로 직접 보내지 않는다. 보낼 때는 결과 md와 `test-screenshot/` 폴더가 함께 가야 그림이 보이고, 「작업자 기록」은 내부용이라고 알린다.
 
 ## 올릴 파일
 
@@ -223,7 +220,7 @@ uv run --no-project --with markdown-it-py python {이 스킬 폴더}/scripts/cus
 
 ## 하지 않는 것
 
-- 케이스 작성·개정, 결함 수정, 제품 코드·설정 변경(예외는 이미지 폴더와 HTML을 제외하는 `.gitignore` 줄)
+- 케이스 작성·개정, 결함 수정, 제품 코드·설정 변경(예외는 이미지 폴더를 제외하는 `.gitignore` 줄)
 - 여러 실행(다른 날·다른 회차)을 합친 집계, 폐기·목록 관리
 - 키·토큰·비밀번호·개인정보를 결과·로그에 적기
 - 실행하지 않은 결과 만들어 적기
