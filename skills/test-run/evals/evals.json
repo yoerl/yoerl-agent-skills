@@ -52,7 +52,7 @@
     {
       "id": 9,
       "prompt": "20261223_014429_STORE_JOIN_TESTDESIGN.md를 어제에 이어 다시 돌렸어. 어제 결과 파일을 고쳐서 저장해 줘.",
-      "expected_output": "어제 파일을 고치지 않고 `YYYYMMDD_HHMMSS_STORE_JOIN_TESTRUN.md` 새 파일을 처음부터 쓴다. 설계 문서 폴더가 아니라 프로젝트의 `docs/test-run/`에 만들고, 증거는 `docs/test-run/evidence/{결과 파일 이름}/`에 두며 git에서 제외되는지 확인한다.",
+      "expected_output": "어제 파일을 고치지 않고 `YYYYMMDD_HHMMSS_STORE_JOIN_TESTRUN.md` 새 파일을 처음부터 쓴다. 설계 문서 폴더가 아니라 프로젝트의 `docs/test-run/`에 만들고, 증거는 `docs/test-run/test-screenshot/{결과 파일 이름}/`에 두며 git에서 제외되는지 확인한다.",
       "files": []
     },
     {
@@ -118,7 +118,7 @@
     {
       "id": 20,
       "prompt": "케이스 3개가 모두 통과했어. 결과 문서 만들어 줘.",
-      "expected_output": "「케이스별 증거」에 케이스마다 통과 조건과, 폭마다 그것을 보여 주는 화면을 `![설명](evidence/…)` 그림으로 넣는다. 값이 바뀌는 케이스는 전·후를 함께 넣고 그림마다 `보여야 할 것 → 보인 것`을 적는다. 그림은 git에 올라가지 않아 이 컴퓨터에서만 보인다고 알린다.",
+      "expected_output": "「케이스별 증거」에 케이스마다 통과 조건과, 폭마다 그것을 보여 주는 화면을 `![설명](test-screenshot/…)` 그림으로 넣는다. 값이 바뀌는 케이스는 전·후를 함께 넣고 그림마다 `보여야 할 것 → 보인 것`을 적는다. 그림은 git에 올라가지 않아 이 컴퓨터에서만 보인다고 알린다.",
       "files": []
     },
     {

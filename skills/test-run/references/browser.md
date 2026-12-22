@@ -38,7 +38,7 @@
 - 쓴 브라우저를 결과 문서 머리의 `브라우저`에 적는다. 에고가 아니면 이유도 적는다.
 - 모두 안 되면 `playwright install chromium`으로 내려받아도 되는지 한 번 묻는다.
 - `webapp-testing`의 `scripts/with_server.py`는 설계 문서에 `로컬 실행` 줄이 있고 서버가 떠 있지 않을 때만 쓴다. 배포된 시험 주소에는 쓰지 않는다.
-- 캡처는 `webapp-testing` 예시의 `/tmp`가 아니라 증거 폴더(SKILL.md 「결과 파일」)에 둔다.
+- 캡처는 `webapp-testing` 예시의 `/tmp`가 아니라 이미지 폴더(SKILL.md 「결과 파일」)에 둔다.
 
 ## 2. 에고로 돌리기 (기본)
 
@@ -50,7 +50,7 @@
 // 실행: ego-browser nodejs < 이 파일
 const SPACE = "TS-EXAMPLE-001 1223-1530";          // 이번 실행 전체에서 이름 하나만 쓴다(TS ID + 시각)
 const START = "https://test.example.com/start";    // 설계 문서 1번 단계의 전체 주소
-const OUT = "/절대/경로/증거폴더";
+const OUT = "/절대/경로/이미지폴더";
 const CASE = "TC-801", WIDTH = 1440, WAIT = 10_000; // WAIT = 설계 문서의 기본 기다림
 
 const spaces = await listTaskSpaces();
@@ -152,7 +152,7 @@ ego-browser nodejs -e 'const t = await useTaskSpace("TS-EXAMPLE-001 1223-1530");
 from playwright.sync_api import sync_playwright
 
 START = "https://test.example.com/start"   # 설계 문서 1번 단계의 전체 주소
-OUT = "/절대/경로/증거폴더"
+OUT = "/절대/경로/이미지폴더"
 CASE, WIDTH, WAIT = "TC-801", 1440, 10_000  # WAIT = 설계 문서의 기본 기다림
 
 DEFAULT = None  # 기본 브라우저 값(위 표). Chrome이 안 될 때만 쓴다
