@@ -2,7 +2,8 @@
 name: test-run
 description: >-
   Run the test cases of a test-design document (or any written test cases) and
-  write one new result file per run: the scenario conclusion first (works /
+  write one new result file per run under docs/test-run/: the scenario
+  conclusion first (works /
   does not work / not yet known), then each case as pass, fail or not verified.
   Reads the scenario goal, sub-goals, expected results, preparation steps and
   screen widths from the document, asks only what blocks the run, and runs
@@ -22,7 +23,7 @@ description: >-
 1. 설계 문서를 읽는다(아래 「설계 문서에서 읽을 것」).
 2. 시작할 수 있는지 확인하고, 막히는 것만 **한 번에** 묻는다.
 3. 실행한다([references/browser.md](references/browser.md)).
-4. 결과 파일을 새로 만든다([references/result-template.md](references/result-template.md)).
+4. 결과 파일을 `docs/test-run/`에 새로 만든다([references/result-template.md](references/result-template.md)).
 5. 결론, 실패·확인 못 한 것, 파일 경로를 짧게 알린다.
 
 ## 설계 문서에서 읽을 것
@@ -132,9 +133,9 @@ description: >-
 ## 결과 파일
 
 - **실행할 때마다 새 파일을 처음부터 쓴다.** 덮어쓰거나, 이전 결과를 복사해 고치지 않는다. 설계 문서 1개당 결과 1개다.
-- **위치:** 설계 문서와 같은 폴더(사용자가 정한 곳이 있으면 거기).
+- **위치:** 프로젝트 맨 위 폴더의 `docs/test-run/`(없으면 만든다). 설계 문서가 어느 폴더에 있든 여기다. 사용자가 정한 곳이 있으면 거기.
 - **이름:** `YYYYMMDD_HHMMSS_{이름}_TESTRUN.md`. `{이름}`은 설계 파일의 시각과 `_TESTDESIGN`을 뺀 부분(예: `20261223_014429_STORE_JOIN_TESTDESIGN.md` → `…_STORE_JOIN_TESTRUN.md`). 그런 이름이 아니면 TS ID를 쓴다.
-- **증거:** 같은 폴더의 `evidence/{결과 파일 이름}/`. 개인정보가 찍힐 수 있으므로 git 저장소면 `git check-ignore`로 제외를 확인하고, 안 되면 `.gitignore`에 그 `evidence/` 폴더 한 줄을 추가한 뒤 알린다. 비밀값·개인정보가 보이는 부분은 가린다.
+- **증거:** 결과 파일이 있는 폴더의 `evidence/{결과 파일 이름}/`(기본 `docs/test-run/evidence/…`). 개인정보가 찍힐 수 있으므로 git 저장소면 `git check-ignore`로 제외를 확인하고, 안 되면 `.gitignore`에 그 `evidence/` 폴더 한 줄을 추가한 뒤 알린다. 비밀값·개인정보가 보이는 부분은 가린다.
 - 시작도 못 했어도 결과 파일을 만든다(모두 `확인 못 함`). 파일을 쓸 수 없으면 같은 양식으로 대화에 보고한다.
 
 ## 올릴 파일
