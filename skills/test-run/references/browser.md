@@ -1,6 +1,6 @@
 # 브라우저로 돌리기
 
-`webapp-testing` 스킬의 방법(화면을 먼저 보고 → 누를 것을 찾고 → 한다)으로 돌린다. 브라우저는 **에고가 기본**이고, 에고를 못 쓰면 **묻지 않고** 다음 브라우저로 넘어간다.
+`webapp-testing` 스킬의 방법(화면을 먼저 보고 → 누를 것을 찾고 → 한다)으로 돌린다. 브라우저는 **에고가 기본**이고, 에고를 못 쓰면 **묻지 않고** 다음 브라우저로 넘어간다. 로그인하지 않은 상태를 보는 케이스는 빈 브라우저(아래 3)로 한다.
 
 ## 1. 준비 (실행마다 한 번)
 
@@ -32,6 +32,7 @@
 - 기본 브라우저도 못 쓰면(이미 실패한 것이거나 열리지 않으면) 마지막으로 **Playwright에 든 Chromium**을 쓴다.
 - `webkit`·`firefox`처럼 내려받지 않은 것이 필요하면 `playwright install`로 내려받아도 되는지 한 번 묻는다.
 - 사용자가 브라우저를 정했으면 그것을 쓴다.
+- **로그인하지 않은 상태를 보는 케이스**(사전 조건이 비로그인·로그아웃)는 에고를 쓰지 않고 3의 스크립트로 한다(Chrome부터). `new_context()`는 늘 빈 상태라 사용자의 로그인을 풀지 않아도 된다.
 - 실행 중에 에고가 멈추거나 꺼지면 그 케이스를 **처음부터** 다음 브라우저로 다시 한다. 이미 끝난 케이스는 그대로 둔다.
 - 사용자가 에고 화면을 직접 잡으면 넘어가지 않고 멈춘 뒤 묻는다.
 - 쓴 브라우저를 결과 문서 머리의 `브라우저`에 적는다. 에고가 아니면 이유도 적는다.
@@ -137,7 +138,7 @@ ego-browser nodejs -e 'const t = await useTaskSpace("TS-EXAMPLE-001 1223-1530");
 
 ## 3. 다른 브라우저로 돌리기 (에고를 못 쓸 때)
 
-`webapp-testing`의 Playwright 스크립트를 쓴다. 이미 떠 있는 브라우저에 붙지 않고 매번 빈 상태로 새로 연다.
+`webapp-testing`의 Playwright 스크립트를 쓴다. 이미 떠 있는 브라우저에 붙지 않고 매번 빈 상태로 새로 연다(직접 받은 로그인은 저장해 두고 넣는다, 5).
 
 ```python
 from playwright.sync_api import sync_playwright
@@ -213,10 +214,10 @@ with sync_playwright() as p:
 
 | 설계 문서 | 에고 | 다른 브라우저 |
 |---|---|---|
-| 새 시크릿 창에서 연다 | 시크릿 창이 없다. 시험 전용 로그인 화면이면 그 화면에서 계정을 다시 골라 로그인한다. 아니면 사이트의 로그아웃을 누르고 로그아웃된 화면을 확인한다. 그래도 로그아웃이 안 되면 그 케이스만 다음 브라우저로 한다 | `new_context()`마다 빈 상태다 |
-| 계정 바꾸기 | 위와 같다. 한 번에 한 계정만 로그인된다 | 계정마다 `new_context()` |
+| 새 시크릿 창에서 연다 | 시크릿 창이 없다. 로그인하려고 여는 것이면, 같은 계정의 로그인이 남아 있을 때 그대로 쓴다. 비로그인 상태가 필요하면 에고를 쓰지 않는다(1) | `new_context()`마다 빈 상태다. 직접 받은 로그인은 저장한 것을 넣어 연다(5) |
+| 계정 바꾸기 | 자리 하나에는 한 계정이다. 시험 로그인 화면·계정 파일 계정은 다시 로그인한다. 직접 로그인 계정이 둘 이상이면 계정별 자리를 쓴다(5) | 계정마다 `new_context()` |
 | `.test-accounts.json` 값으로 로그인 | 스크립트 안에서 파일을 읽어 칸에 넣는다. 값을 출력하지 않고, 값이 보이는 화면은 찍지 않는다 | 〃 |
-| 사용자가 직접 로그인 | `await task.handOff()` 뒤 요청한다. 끝났다고 하면 `takeOverTaskSpace(이름)`로 잇는다 | `open_browser(p, headless=False)`로 창을 띄우고 준비 끝 표시를 기다린다. 로그인과 케이스를 한 스크립트에서 한다 |
+| 사용자가 직접 로그인 | `await task.handOff()` 뒤 요청한다. 끝났다고 하면 `takeOverTaskSpace(이름)`로 잇고, 로그인됐는지 화면으로 확인한다 | 창을 띄워 로그인을 받고 저장해 둔다(5) |
 | 파일을 올린다 | `page.setInputFiles(선택자, 절대 경로)` | `set_input_files()` |
 | 짧게 보였다 사라지는 안내 | 누르기와 `see()`를 한 스크립트에서 바로 잇는다 | 누르기 바로 다음 줄에서 확인한다 |
 | 브라우저 기본 확인 창 | `page.acceptDialog()` / `page.dismissDialog()` | 누르기 전에 `page.on("dialog", …)` |
@@ -237,3 +238,64 @@ with sync_playwright() as p:
 - `gone`의 '화면이 다 나온 표시'는 그 목록·화면이 다 불려야 보이는 것으로 고른다.
 - 화면 안의 다른 틀(iframe)은 `see`가 읽지 못한다. 그 틀의 snapshot(에고)이나 `frame_locator()`(Playwright)로 다룬다.
 - `networkidle`은 기다리지 않는다. `보여야 할 것`을 기다린다.
+
+## 5. 계정별 로그인 자리 (직접 로그인할 계정이 둘 이상일 때)
+
+계정마다 한 번만 로그인받으려면 로그인이 서로 덮어쓰지 않아야 한다. 케이스를 시작하기 전에 모든 계정의 로그인을 받아 둔다.
+
+### 에고: 계정마다 프로필
+
+```js
+console.log(JSON.stringify(await profiles()));   // 있는 프로필과 이름
+```
+
+- 계정마다 프로필 하나를 쓴다. 모자라면 사용자에게 에고에서 만들어 달라고 한다(이름 예: `test-member`, `test-admin`).
+- 작업 공간도 계정마다 만든다: `createTaskSpace(`${SPACE} admin`, { profileId })`. `profileId`는 만들 때만 적용된다.
+- 처음 한 번, 프로필끼리 로그인이 분리되는지 확인한다(시험 주소에 2분짜리 표시 값을 넣고 다른 프로필에서 안 보이는지 본다).
+
+```js
+const START = "https://test.example.com/start";
+const open = async (name, profileId) => {
+  const t = await createTaskSpace(name, { profileId });
+  const page = await t.newPage();
+  await page.goto(START);
+  return { t, page };
+};
+const a = await open("probe A", "프로필 A의 id"), b = await open("probe B", "프로필 B의 id");
+await a.page.evaluate(() => { document.cookie = "testrun_probe=1; path=/; max-age=120"; });
+console.log("분리됨:", !(await b.page.evaluate(() => document.cookie.includes("testrun_probe=1"))));
+await a.page.evaluate(() => { document.cookie = "testrun_probe=; path=/; max-age=0"; });
+await a.t.finish({ keep: [] });
+await b.t.finish({ keep: [] });
+```
+
+- 분리되지 않거나 프로필을 만들 수 없으면 아래 Chrome 방식으로 한다.
+
+### Chrome: 로그인을 저장해 두고 다시 쓰기
+
+```python
+import shutil, tempfile
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+
+ORIGIN, LOGIN_URL = "https://test.example.com", "https://test.example.com/login"
+STATE_DIR = tempfile.mkdtemp(prefix="testrun-login-")  # 프로젝트 밖. 한 번 만들고 케이스 스크립트에 같은 경로를 쓴다
+
+# 로그인 받기: 계정마다 한 번, 창을 띄운다 (오래 기다리므로 백그라운드로 돌린다)
+with sync_playwright() as p:
+    browser = p.chromium.launch(channel="chrome", headless=False)
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto(LOGIN_URL)
+    page.wait_for_url(lambda u: u.startswith(ORIGIN) and not urlparse(u).path.startswith("/login"), timeout=600_000)
+    context.storage_state(path=f"{STATE_DIR}/admin.json")
+    browser.close()
+
+# 케이스 스크립트: context = browser.new_context(storage_state=f"{STATE_DIR}/admin.json", viewport=...)
+# 실행이 모두 끝나면: shutil.rmtree(STATE_DIR)
+```
+
+- 저장한 파일은 로그인 값과 같다. 프로젝트 안에 두지 않고, 내용을 출력하지 않고, 실행이 끝나면 폴더를 지운다.
+- 로그인 뒤 주소는 **경로**로 본다. 주소 전체에서 `/login`을 찾으면 `https://login.…` 같은 주소에서 끝없이 기다린다. 기다린 뒤 로그인해야만 보이는 것도 확인한다.
+- 로그인을 `sessionStorage`에 두는 사이트는 저장되지 않는다. 그때는 로그인과 그 계정의 케이스를 한 스크립트에서 한다.
+- 자동화로 연 브라우저에서 소셜 로그인이 거절될 수 있다. 그러면 다른 로그인 방법을 쓰게 하거나 에고 프로필로 돌아간다.
